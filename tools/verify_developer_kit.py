@@ -64,6 +64,13 @@ def main():
         location = run([python, "-I", "-c", "import opensmell; print(opensmell.__file__)"]).stdout.strip()
         if not Path(location).is_relative_to(environment):
             raise ValueError("Python import did not resolve to the installed kit wheel")
+        # Normal archive entry advertises the wheel-owned Python-only path.
+        if not (kit/'QUANTITATIVE_STARTER.md').is_file() or 'init-quantitative-workspace' not in (kit/'START_HERE.md').read_text():
+            raise ValueError('Kit must expose the quantitative workspace entry')
+        quantitative = work/'quantitative-workspace'
+        initialized = json.loads(run([python, '-I', '-m', 'opensmell', 'init-quantitative-workspace', quantitative]).stdout)
+        if initialized['execution'] != 'not_attempted' or not (quantitative/'associations.csv').is_file():
+            raise ValueError('Installed kit quantitative workspace must remain passive and complete')
         run([npm, "install", "--offline", "--ignore-scripts", "--no-save", "--no-audit", "--no-fund", "--package-lock=false", *packages])
         # Exercise the documented passive perceptual entry using only included
         # payloads and installed packages, not checkout paths or an app importer.

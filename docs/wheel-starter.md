@@ -1,7 +1,7 @@
 # Start from the installed wheel alone (experimental)
 
 For the quantitative CSV/cohort/per-trial path, use the separate
-[quantitative workspace](quantitative-starter.md). The semantic entry below and
+[quantitative workspace](https://github.com/YAAASSS/OpenSmell/blob/main/docs/quantitative-starter.md). The semantic entry below and
 its API/files remain unchanged.
 
 The SDK now contains a minimal synthetic software workspace and a JSON-lines

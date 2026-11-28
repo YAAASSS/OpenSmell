@@ -30,6 +30,7 @@ PAYLOADS = {
     "RUN_EXPERIMENT.md": "docs/run-experiment.md",
     "TRANSPORT_SEQUENCES.md": "docs/transport-sequences.md",
     "WHEEL_STARTER.md": "docs/wheel-starter.md",
+    "QUANTITATIVE_STARTER.md": "docs/quantitative-starter.md",
     "CORE_PLANNING.md": "docs/core-planning.md",
     "data/core_semantic_only.osmell": "examples/core_semantic_only.osmell",
     "LSL_MARKERS.md": "docs/lsl-markers.md",

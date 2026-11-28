@@ -4,7 +4,7 @@ An external developer can now try the quantitative data-to-dossier path using
 only the installed SDK and its normal dependencies. No checkout fixtures, Node,
 browser or optional scientific library is needed. This is a declared synthetic
 software walkthrough, not new participant data, calibrated odor delivery or
-independent adoption. The historical [semantic starter](wheel-starter.md) remains.
+independent adoption. The historical semantic `init-workspace` starter remains.
 
 ```sh
 opensmell init-quantitative-workspace my-quantitative-workspace
@@ -12,7 +12,7 @@ cd my-quantitative-workspace
 ```
 
 Open the generated `README.md` and follow its installed commands. It includes
-the full [packaged walkthrough](../src/opensmell/quantitative_starter/README.md):
+the full installed walkthrough:
 streaming selection of original records2,1,3,4 -> cohort import -> observation
 table -> three explicit per-trial plans -> separately selected installed simulator.
 Expected:3 accepted observations (one unmeasured),1 refusal,6 numeric measurements;
@@ -46,6 +46,11 @@ recoverable; `extract-keller-source` recovers only the small selected CSV.
 Existing selector/cohort/table/dossier/frame/live bounds apply independently;
 this tiny fixture makes no dataset-scale, hardware or outside-adoption claim.
 Core/device contracts and Draft RFC maturity are unchanged.
+
+The developer-kit archive includes this guide as `QUANTITATIVE_STARTER.md` and
+advertises the same installed command in `START_HERE.md`. The wheel supplies all
+workspace inputs; the kit does not need another copied template tree. Use the
+Python-only path without npm, or keep the separate Python/Node kit trials.
 
 SDK initialization is equally passive:
 

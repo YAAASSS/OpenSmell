@@ -6,6 +6,21 @@ there. The archive contains only the declared synthetic CSV fixture, source
 manifest, illustrative profile, software endpoint, local packages and trial scripts.
 No external corpus, board command, flashing or odor diffusion is included.
 
+For the **Python-only quantitative walkthrough**, install the local wheel and its
+normal dependencies (or use the optional clean offline installer below), then:
+
+```sh
+opensmell init-quantitative-workspace my-quantitative-workspace
+```
+
+Follow the generated `my-quantitative-workspace/README.md` and the included
+`QUANTITATIVE_STARTER.md`: explicit CSV selection/cohort/table, three per-trial
+policies, separately selected installed simulator and historical-data analysis.
+No Node/npm, copied repository fixtures or optional scientific package is required
+for that path. Initialization only copies declared synthetic inputs; it never
+imports, plans or launches a process. The Node/npm requirements above apply to
+the interlanguage kit trials, not this installed Python path.
+
 The archive also includes `PERCEPTUAL_IMPORT.md`, a synthetic prepared
 psychophysical CSV/declaration in `data/synthetic_keller*`, and
 `profiles/perceptual.json`. After installation, try the separate passive entry:
