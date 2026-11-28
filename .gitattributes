@@ -1,0 +1,3 @@
+# These authored templates bind fixed trial IDs to exact CSV/source bytes.
+# Preserve packaged bytes when a developer builds with core.autocrlf=true.
+src/opensmell/quantitative_starter/* -text

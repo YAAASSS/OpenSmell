@@ -2,6 +2,7 @@ import hashlib
 import json
 from pathlib import Path
 import socket
+import shutil
 import subprocess
 import sys
 
@@ -127,3 +128,14 @@ def test_cli_initializer_and_collision(tmp_path):
     assert first.returncode == 0 and json.loads(first.stdout)['execution'] == 'not_attempted'
     second = subprocess.run(command, capture_output=True)
     assert second.returncode == 2 and json.loads(second.stderr)['status'] == 'error'
+
+
+def test_authored_source_bytes_survive_autocrlf_checkout(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    if shutil.which('git') is None or subprocess.run(['git', 'rev-parse', '--show-toplevel'], cwd=root, capture_output=True).returncode:
+        pytest.skip('Byte-preserving checkout proof requires the Git source checkout')
+    resources = root/'src/opensmell/quantitative_starter'
+    paths = [p.relative_to(root).as_posix() for p in resources.iterdir() if p.is_file()]
+    subprocess.run(['git', '-c', 'core.autocrlf=true', 'checkout-index', '--prefix='+tmp_path.as_posix()+'/', '--', *paths],
+                   cwd=root, check=True, capture_output=True)
+    assert all((root/path).read_bytes() == (tmp_path/path).read_bytes() for path in paths)

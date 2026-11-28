@@ -39,6 +39,8 @@ The fixed trial resource IDs belong to the exact packaged CSV basename/bytes,
 source declaration and documented selection order. After edits, re-import and
 explicitly choose accepted observation IDs, durations and profiles before
 repreparing into a new dossier. Hashes are consistency checks, not signatures.
+The authored starter resources are marked byte-preserving in Git attributes so
+automatic checkout line-ending conversion does not silently invalidate those IDs.
 The selector's full-input fingerprint does not make an unembedded source
 recoverable; `extract-keller-source` recovers only the small selected CSV.
 Existing selector/cohort/table/dossier/frame/live bounds apply independently;
