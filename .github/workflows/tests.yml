@@ -249,6 +249,15 @@ jobs:
           name: clean-wheel-starter-proof
           path: dist/starter-proof
           retention-days: 14
+      - name: Verify clean wheel-only quantitative walkthrough with no network interfaces
+        run: sudo --preserve-env=PATH unshare --net "$(command -v python)" -m tools.verify_installed_quantitative_starter dist/opensmell-0.1.0-py3-none-any.whl --dependency-directory "$RUNNER_TEMP/offline-dependencies" --evidence-directory dist/quantitative-starter-proof
+      - name: Retain clean quantitative workspace evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: clean-wheel-quantitative-starter-proof
+          path: dist/quantitative-starter-proof
+          retention-days: 14
       - name: Build optional offline target without publishing
         run: python -m tools.build_developer_kit --wheelhouse "$RUNNER_TEMP/offline-dependencies" --output dist/opensmell-offline-linux-cp312.zip
       - name: Verify clean installation and full trials with no network namespace interfaces
