@@ -2,8 +2,17 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-11-28",
   "last_processed_main_sha": "26d2ab56b3207281342b5bd39dbf0cf8bd527a2f",
-  "lease": null,
-  "open_work": null,
+  "lease": {
+    "owner": "quantitative-starter-20261128-1795885136991-5b908b9202bb38",
+    "acquired_at": "2026-11-28T17:00:00.001Z",
+    "expires_at": "2026-11-28T21:00:00.001Z"
+  },
+  "open_work": {
+    "branch": "feat/quantitative-starter-20261128",
+    "base_sha": "26d2ab56b3207281342b5bd39dbf0cf8bd527a2f",
+    "objective": "Wheel-only quantitative workspace: passive packaged synthetic inputs -> existing selected cohort/table/per-trial dossier -> separately selected installed simulator",
+    "next_action": "Implement and verify normal installed quantitative initializer and complete clean wheel workflow"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-11-28T06:00",
@@ -419,6 +428,6 @@
     "delivered": "Whole experimental kit includes installed data/SDK/interoperability, semantic wheel starter, cohort/Core/analysis, reusable lifecycle/sequences/multiprofile dossiers and Linux/Windows native source bench. #53 adds installed bounded streaming prepared CSV selection, exact chosen records/whole-input fingerprint/row mapping, and verified10.3MB installed SDK/CLI -> cohort/Node/Core/table/plans path. Existing consumer limits preserved. Human electrical/olfactory and independent adoption evidence unobserved.",
     "next": "Close #53 first bounded CSV selector after exact-head CI/main/installed proof. No format catalog, selection-history diagnostics, consumer-limit raising or unembedded-source recovery by default. Next whole-kit adoption gap confirmed in src/opensmell/experimental/starter.py: wheel-only init-workspace copies only README/sample.osmell/profile.json (semantic Core). The newly usable quantitative CSV/cohort/per-trial paths still require checkout examples/manual fixture assembly. Deliver the first quantitative workspace usable from the installed wheel alone (explicit separate entry or clearly selected mode; choose after targeted packaging/starter read, not a template catalog). Package declared synthetic prepared CSV, source declaration, explicit profiles/trial choices and runnable English steps; retain unmeasured/refused rows/missing versus zero and unknown/provenance context. Keep initialization passive and exclusive; no plan/send/child process or physical default. Exit: clean installed wheel outside checkout, no Node/repository fixtures/network required, generate workspace -> normal selector/cohort/table/explicit per-trial prepare -> separately selected installed simulator completion/Stop/unknown, retained sources/collision/stale guards; preserve current semantic starter/API. Reuse existing clean-offline target dependencies and demonstrate actual entry, not just bundling/docs. Keep general SDK/format,data/hardware/adoption goal; human electrical/olfactory and independent adoption evidence unobserved."
   },
-  "session_slot": null,
+  "session_slot": "2026-11-28T18:00",
   "last_completed_slot": "2026-11-28T06:00"
 }
