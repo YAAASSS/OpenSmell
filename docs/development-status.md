@@ -5,6 +5,27 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Wheel-only quantitative workspace — 2026-11-28 evening
+
+The first bounded streaming selector (#53) is closed after installed/main proof.
+The active whole-kit adoption slice is the [quantitative workspace](quantitative-starter.md):
+installed wheel-only passive synthetic CSV/source, explicit trial profiles/choices
+and historical observation associations, with a complete English walkthrough.
+No checkout fixtures, Node or optional scientific package is required.
+
+Exit: clean normal-dependency-only wheel outside checkout -> actual generated
+walkthrough selection/cohort/table -> explicit three-trial dossier -> separately
+chosen installed simulator completion/Stop/unknown -> passive historical analysis
+and CSV export. Retain3 accepted/1 refused,6 numeric values, an unmeasured
+observation, missing/zero/unknown context, exact sources, collision/stale guards
+and unattempted uncertain tail. CI runs without network interfaces. Semantic
+starter/API and existing protocol/schema bounds remain unchanged.
+
+Close this first quantitative onboarding slice after its installed/CI proof;
+no template catalog, inferred policy, automatic dispatch or further starter
+diagnostics by default. Whole SDK/format,data,hardware/adoption kit stays active.
+Human electrical/olfactory observations and independent adoption remain unobserved.
+
 ## Bounded prepared CSV selection — 2026-11-28
 
 The first per-trial policy dossier (#52) is closed. The active SDK/data slice is

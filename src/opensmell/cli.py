@@ -364,9 +364,10 @@ def _encode_frame_command(args):
 
 
 def _init_workspace_command(args):
-    from .experimental.starter import init_workspace
+    from .experimental.starter import init_workspace, init_quantitative_workspace
     try:
-        print(json.dumps(init_workspace(args.directory),allow_nan=False)); return 0
+        initialize = init_quantitative_workspace if args.command == "init-quantitative-workspace" else init_workspace
+        print(json.dumps(initialize(args.directory),allow_nan=False)); return 0
     except OSError as error:
         print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr); return 2
 
@@ -658,6 +659,8 @@ def main(argv: list[str] | None = None) -> int:
         subparser.add_argument("--json", action="store_true", help="Print one JSON report for all inputs")
     workspace = commands.add_parser("init-workspace", help="Create a new passive synthetic software starter using only installed resources")
     workspace.add_argument("directory", help="New workspace directory; never overwrite")
+    quantitative_workspace = commands.add_parser("init-quantitative-workspace", help="Create a passive synthetic CSV, explicit trial profiles and walkthrough using only installed resources")
+    quantitative_workspace.add_argument("directory", help="New workspace directory; never overwrite")
     commands.add_parser("simulate-device", help="Serve the SDK software simulator over bounded stdin/stdout JSON lines; no hardware")
     core_planning = commands.add_parser("plan-core", help="Plan one explicitly selected Core semantic/perceptual representation passively")
     core_planning.add_argument("file", help="Core0.1 file or stdin (-); max4MiB")
@@ -763,7 +766,7 @@ def main(argv: list[str] | None = None) -> int:
     reference.add_argument("file", help="Generic ResourceGraph file or stdin (-); 8 MiB maximum")
     reference.add_argument("--output-directory", required=True, help="New bundle directory; never overwrite")
     args = parser.parse_args(argv)
-    if args.command == "init-workspace":
+    if args.command in {"init-workspace", "init-quantitative-workspace"}:
         return _init_workspace_command(args)
     if args.command == "simulate-device":
         from .experimental.stdio_simulator import main as serve_simulator

@@ -1,0 +1,4 @@
+trial_id,resource_id,duration,note
+first,85c5b289-1a50-535b-a96e-deb57eb8f281,5,explicit-original-record-1-policy-A
+second,61f99441-e874-5be8-9a57-0b05e76fbc74,0.1,explicit-original-record-2-policy-B
+third,85c5b289-1a50-535b-a96e-deb57eb8f281,0.2,explicit-repeat-of-original-record-1

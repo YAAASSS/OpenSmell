@@ -1695,6 +1695,18 @@ an English walkthrough, without launching a device. The installed
 software execution commands. No checkout examples, Node or optional scientific
 runtime is needed; no physical output is claimed.
 
+For quantitative CSV data, the [installed quantitative workspace](docs/quantitative-starter.md)
+adds a complete synthetic selection/cohort/table/per-trial dossier walkthrough:
+
+```sh
+opensmell init-quantitative-workspace my-quantitative-workspace
+```
+
+Follow its generated English README to prepare distinct explicit policies, then
+separately choose installed simulator completion, Stop and uncertain link closure.
+Initialization only copies declared synthetic inputs; missing ratings, zero,
+refused rows and provenance remain distinct. No checkout fixtures or Node needed.
+
 With the current checkout installed (`python -m pip install .`):
 
 ```sh
