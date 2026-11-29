@@ -3,8 +3,8 @@
 The optional experimental offline kit includes a pinned Python runtime dependency
 wheelhouse, hashes, source URLs and license texts. First target: **CPython 3.12,
 Linux x86_64, glibc >=2.28**. Python with venv/ensurepip and Node.js 22+/npm must
-already exist on the consumer machine; their installers are not bundled. No
-Windows, macOS, ARM or other Python version compatibility is implied.
+already exist on the consumer machine; their installers are not bundled. The separate Windows x64/CPython3.12 target below is explicit. No macOS, ARM or
+other Python version compatibility is implied.
 
 ## Prepare explicitly while connected
 
@@ -76,3 +76,44 @@ It is not an independent third-party adoption trial. The artifact is retained fo
 This closes the first clean/offline target slice; expanding platform coverage or
 adding dependencies needs its own clean trial. SDK/format experiments and manual
 hardware/olfactory validation remain separate work.
+
+## Explicit Windows x64 / CPython3.12 target
+
+Prepare while connected (build tools and Node/npm are development prerequisites):
+
+```sh
+python -m tools.offline_dependencies --target windows-cp312 --output /new/windows-dependencies
+python -m tools.build_developer_kit --offline-target windows-cp312 --wheelhouse /new/windows-dependencies --output dist/opensmell-offline-windows-cp312.zip
+```
+
+The explicit selector downloads only binary win_amd64/universal wheels for the
+same pinned normal dependency closure; URLs, release digests, metadata and license
+texts remain in the inventory. The builder does not acquire anything. Default
+acquisition/build behavior remains Linux; a mismatched inventory refuses.
+
+Extract on Windows x64 with CPython3.12 and venv/ensurepip installed:
+
+```powershell
+python install_offline.py --venv .venv
+.\.venv\Scripts\opensmell.exe init-quantitative-workspace my-quantitative-workspace
+```
+
+Activate the venv using PowerShell's normal command, then follow the generated
+README. Its child command must name that installed Python (use its absolute path
+in the JSON array if needed). Node/npm and optional scientific packages are not
+required for this quantitative data/dossier/simulator/CSV-analysis path. The
+separate native/interlanguage kit paths retain their own prerequisites.
+
+The installer checks manifest, exact declared target, inventory and hashes before
+creating a new clean venv. Existing paths including dangling symlinks refuse.
+Windows uses Scripts/python.exe; pip is isolated, local-only, binary-only and
+requires hashes, followed by pip check. No online fallback. A failed later pip
+operation can leave an incomplete venv; choose a new destination after diagnosis.
+
+The existing Windows runner builds/extracts this real archive and invokes its
+installer, then runs the actual packaged quantitative README without Node on PATH
+or optional imports. Completion, Stop, deliberately lost second reply/unattempted
+tail, historical analysis, original-path removal and stale/collision guards are
+retained as software evidence. This is an observed local-wheel/no-index path,
+not OS-enforced network isolation on Windows or physical/olfactory validation.
+The existing Linux namespace-isolated proof remains separate.

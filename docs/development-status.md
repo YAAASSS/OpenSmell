@@ -5,6 +5,18 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Clean Windows installation target — 2026-11-29
+
+The quantitative starter (#54) is closed. The next whole-kit adoption slice is
+an explicitly selected Windows x64/CPython3.12 offline artifact, pinned binary
+dependency provenance and fail-closed new-venv installer. Linux remains default.
+Exit: actual existing Windows runner extracts the kit, installs only local hashed
+normal dependencies and runs the quantitative data/dossier/simulator/analysis
+walkthrough without Node or optional imports, including uncertainty and stale/
+collision guards. No OS-level network isolation or physical validation claim.
+Close this first Windows clean target after its actual runner proof; no platform
+catalog expansion by default. Human bench and independent adoption remain separate.
+
 ## Wheel-only quantitative workspace — 2026-11-28 evening
 
 The first bounded streaming selector (#53) is closed after installed/main proof.

@@ -6,24 +6,25 @@ import subprocess
 import venv
 
 from try_kit import check_manifest, ROOT
-from offline_dependencies import require_target, load_wheelhouse, TARGET
+from offline_dependencies import require_target, load_wheelhouse, TARGET, WINDOWS_TARGET, TARGETS
 
 
 def install(destination):
-    require_target()
     manifest = check_manifest()
-    if manifest.get('offline_target') != TARGET:
+    target = manifest.get("offline_target")
+    require_target(target)
+    if target not in TARGETS.values():
         raise ValueError('This kit has no supported offline dependency bundle')
-    load_wheelhouse(ROOT/'wheelhouse')
-    if destination.exists():
+    load_wheelhouse(ROOT/'wheelhouse', target)
+    if destination.exists() or destination.is_symlink():
         raise ValueError('Environment path already exists; choose a new path')
     venv.EnvBuilder(with_pip=True, system_site_packages=False).create(destination)
-    python=destination/'bin/python'
+    python=destination/('Scripts/python.exe' if target == WINDOWS_TARGET else 'bin/python')
     subprocess.run([python,'-I','-m','pip','--isolated','install','--no-index','--no-cache-dir',
                     '--find-links',ROOT/'wheelhouse','--find-links',ROOT/'packages',
                     '--only-binary=:all:','--require-hashes','-r',ROOT/'offline-requirements.txt'],check=True)
     subprocess.run([python,'-I','-m','pip','--isolated','check'],check=True)
-    return {'status':'installed','python':str(python),'target':TARGET,'network_index':'disabled',
+    return {'status':'installed','python':str(python),'target':target,'network_index':'disabled',
             'system_site_packages':False,'physical_validation':False}
 
 

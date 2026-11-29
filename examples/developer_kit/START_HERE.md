@@ -39,9 +39,11 @@ cohort contract; it does not guess the kind of scientific input.
 ## Optional offline target
 
 If this archive includes `install_offline.py` and `offline-requirements.txt`,
-follow `OFFLINE_INSTALL.md`: CPython3.12/Linux x86_64/glibc>=2.28 only. Run
+follow `OFFLINE_INSTALL.md`: the manifest explicitly selects CPython3.12/Linux
+x86_64/glibc>=2.28 or Windows x64. Run
 `python install_offline.py --venv .venv` instead of the pip command below,
-then activate that venv and install the two local npm packages offline.
+then activate that venv (Windows: `.venv\Scripts\Activate.ps1`) and install the
+two local npm packages offline only for the interlanguage trials.
 Python/venv and Node/npm must already be installed. The ordinary kit below has
 no bundled Python dependency closure.
 

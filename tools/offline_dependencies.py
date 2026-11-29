@@ -15,11 +15,20 @@ PINS = {'jsonschema':'4.26.0', 'attrs':'26.1.0', 'jsonschema-specifications':'20
         'referencing':'0.37.0', 'rpds-py':'2026.9.1', 'typing-extensions':'4.16.0'}
 TARGET = {'implementation':'CPython', 'python':'3.12', 'system':'Linux', 'machine':'x86_64', 'minimum_glibc':'2.28'}
 
+WINDOWS_TARGET = {'implementation':'CPython', 'python':'3.12', 'system':'Windows', 'machine':'AMD64'}
+TARGETS = {'linux-cp312':TARGET, 'windows-cp312':WINDOWS_TARGET}
 
-def require_target():
+
+def require_target(target=TARGET):
+    if target not in TARGETS.values():
+        raise ValueError('Unsupported offline target')
+    common = platform.python_implementation() == 'CPython' and sys.version_info[:2] == (3,12)
+    if target == WINDOWS_TARGET:
+        if not common or platform.system() != 'Windows' or platform.machine().upper() != 'AMD64' or sys.maxsize <= 2**32:
+            raise ValueError('Offline Windows target requires CPython3.12 Windows x64')
+        return
     libc, version = platform.libc_ver()
-    if (platform.python_implementation() != 'CPython' or sys.version_info[:2] != (3,12)
-            or platform.system() != 'Linux' or platform.machine() != 'x86_64'
+    if (not common or platform.system() != 'Linux' or platform.machine() != 'x86_64'
             or libc != 'glibc' or tuple(map(int,version.split('.')[:2])) < (2,28)):
         raise ValueError('Offline kit first target requires CPython3.12, Linux x86_64, glibc>=2.28')
 
@@ -39,9 +48,11 @@ def metadata(raw):
             'license_texts':licenses}
 
 
-def load_wheelhouse(path):
+def load_wheelhouse(path, target=TARGET):
+    if target not in TARGETS.values():
+        raise ValueError("Unsupported offline target")
     inventory = json.loads((path/'inventory.json').read_bytes())
-    if inventory.get('format') != 'org.opensmell.experimental.offline-dependencies' or inventory.get('version') != '0.1' or inventory.get('target') != TARGET or inventory.get('pins') != PINS:
+    if inventory.get('format') != 'org.opensmell.experimental.offline-dependencies' or inventory.get('version') != '0.1' or inventory.get('target') != target or inventory.get('pins') != PINS:
         raise ValueError('Unsupported offline dependency inventory/target/pins')
     entries = inventory.get('wheels', [])
     if len(entries) != len(PINS) or len({e['filename'] for e in entries}) != len(entries):
@@ -72,11 +83,14 @@ def load_wheelhouse(path):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',required=True,type=Path,help='New dependency directory; explicit network acquisition')
+    parser.add_argument("--target", choices=TARGETS, default="linux-cp312")
     args=parser.parse_args()
+    target=TARGETS[args.target]
+    platforms = ["win_amd64"] if target == WINDOWS_TARGET else ["manylinux_2_28_x86_64", "manylinux_2_17_x86_64"]
     args.output.mkdir(parents=True,exist_ok=False)
     subprocess.run([sys.executable,'-m','pip','--isolated','download','--index-url','https://pypi.org/simple',
-                    '--no-cache-dir','--only-binary=:all:','--no-deps','--platform','manylinux_2_28_x86_64',
-                    '--platform','manylinux_2_17_x86_64','--python-version','312','--implementation','cp',
+                    '--no-cache-dir','--only-binary=:all:','--no-deps',
+                    *[value for item in platforms for value in ('--platform',item)],'--python-version','312','--implementation','cp',
                     '--abi','cp312','--abi','abi3','--abi','none','--dest',args.output,
                     *[f'{n}=={v}' for n,v in PINS.items()]],check=True)
     entries=[]
@@ -92,12 +106,12 @@ def main():
         entries.append({'filename':wheel.name,'byte_length':len(raw),'sha256':digest,
                         'release_metadata_url':url,'download_url':published['url'],'metadata':meta})
     inventory={'format':'org.opensmell.experimental.offline-dependencies','version':'0.1',
-               'target':TARGET,'pins':PINS,'wheels':entries,
+               'target':target,'pins':PINS,'wheels':entries,
                'limits':['Explicit acquisition from public PyPI; hashes identify bytes, not signatures.',
-                         'Only the declared Linux/CPython target; no universal compatibility or security audit claim.']}
+                         'Only the explicitly declared OS/CPython target; no universal compatibility or security audit claim.']}
     (args.output/'inventory.json').write_text(json.dumps(inventory,indent=2)+'\n',encoding='utf-8')
-    load_wheelhouse(args.output)
-    print(json.dumps({'status':'prepared','target':TARGET,'wheel_count':len(entries)}))
+    load_wheelhouse(args.output,target)
+    print(json.dumps({'status':'prepared','target':target,'wheel_count':len(entries)}))
 
 if __name__=='__main__':
     main()

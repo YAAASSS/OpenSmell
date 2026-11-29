@@ -12,20 +12,26 @@ import shutil
 import subprocess
 import tempfile
 import venv
+import zipfile
 
-from .offline_dependencies import load_wheelhouse, require_target, TARGET, PINS
+from .offline_dependencies import load_wheelhouse, require_target, TARGET, TARGETS, WINDOWS_TARGET, PINS
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('wheel', type=Path)
-    parser.add_argument('--dependency-directory', required=True, type=Path)
+    parser.add_argument('wheel', type=Path, nargs='?')
+    parser.add_argument('--kit', type=Path, help='Extract and install the actual offline kit instead of a bare wheel')
+    parser.add_argument('--target', choices=TARGETS, default='linux-cp312')
+    parser.add_argument('--dependency-directory', type=Path)
     parser.add_argument('--evidence-directory', required=True, type=Path)
-    args = parser.parse_args(); require_target()
-    wheel = args.wheel.resolve(strict=True)
-    dependencies = args.dependency_directory.resolve(strict=True); load_wheelhouse(dependencies)
+    args = parser.parse_args(); target = TARGETS[args.target]; require_target(target)
+    if bool(args.kit) == bool(args.wheel) or (args.wheel and not args.dependency_directory):
+        parser.error('Choose either --kit or a wheel with --dependency-directory')
+    wheel = args.wheel.resolve(strict=True) if args.wheel else None
+    dependencies = args.dependency_directory.resolve(strict=True) if args.dependency_directory else None
+    if dependencies: load_wheelhouse(dependencies,target)
     evidence = args.evidence_directory.resolve(); evidence.mkdir(parents=True, exist_ok=False)
-    result = {'result':'incomplete', 'physical_validation':False, 'target':TARGET, 'dependency_pins':PINS,
+    result = {'result':'incomplete', 'physical_validation':False, 'target':target, 'dependency_pins':PINS,
               'scope':'Clean venv, SDK and verified normal dependencies only; no checkout fixture copied; PATH excludes Node',
               'commands':[]}
     def save():
@@ -33,8 +39,10 @@ def main():
     save()
     with tempfile.TemporaryDirectory(prefix='opensmell-clean-quantitative-') as temporary:
         work = Path(temporary)
-        venv.EnvBuilder(with_pip=True, system_site_packages=False).create(work/'venv')
-        python = work/'venv/bin/python'; console = python.parent/'opensmell'
+        if not args.kit:
+            venv.EnvBuilder(with_pip=True, system_site_packages=False).create(work/'venv')
+        python = work/'venv'/('Scripts/python.exe' if target == WINDOWS_TARGET else 'bin/python')
+        console = python.parent/('opensmell.exe' if target == WINDOWS_TARGET else 'opensmell')
         env = {k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME'}}
         env['PATH'] = str(python.parent)
         def run(command, expected=0, *, cwd=work):
@@ -45,7 +53,21 @@ def main():
             if completed.returncode != expected:
                 raise RuntimeError(f'{command}: {completed.returncode} {completed.stdout[-2000:]!r} {completed.stderr[-2000:]!r}')
             return completed.stdout
-        run([python, '-I', '-m', 'pip', 'install', '--no-index', '--no-deps', wheel, *sorted(dependencies.glob('*.whl'))])
+        if args.kit:
+            import sys
+            kit = work/'kit'; kit.mkdir()
+            with zipfile.ZipFile(args.kit.resolve(strict=True)) as archive:
+                names = archive.namelist()
+                if len(names) != len(set(names)) or any(not (kit/name).resolve().is_relative_to(kit) for name in names):
+                    raise ValueError('Unsafe/duplicate kit paths')
+                archive.extractall(kit)
+            # The trusted kit installer checks manifest/target/inventory before creating the clean venv.
+            installer = [sys.executable, kit/'install_offline.py', '--venv', work/'venv']
+            run(installer)
+            run(installer,1)  # Existing environment is never replaced.
+            result['installation'] = 'Actual extracted kit installer; local hashed wheels; pip check; collision refused'
+        else:
+            run([python, '-I', '-m', 'pip', 'install', '--no-index', '--no-deps', wheel, *sorted(dependencies.glob('*.whl'))])
         runtime = json.loads(run([python, '-I', '-c',
             'import importlib.util as u,importlib.metadata as m,json,opensmell,sys,site,shutil;print(json.dumps({"sdk":opensmell.__file__,"prefix":sys.prefix,"user_site":site.ENABLE_USER_SITE,"optional":{x:u.find_spec(x) is not None for x in ("pandas","numpy","networkx","rdkit","serial","pylsl")},"node":shutil.which("node"),"versions":{d.metadata["Name"]:d.version for d in m.distributions()}}))']))
         assert Path(runtime['sdk']).is_relative_to(work/'venv') and not runtime['user_site']

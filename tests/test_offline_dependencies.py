@@ -63,3 +63,20 @@ def test_unsupported_target_refused(monkeypatch):
     monkeypatch.setattr('tools.offline_dependencies.platform.machine',lambda:'aarch64')
     with pytest.raises(ValueError,match='first target'):
         require_target()
+
+
+def test_windows_target_is_explicit_and_inventory_scoped(wheelhouse, monkeypatch):
+    from tools.offline_dependencies import WINDOWS_TARGET
+    path, manifest = wheelhouse
+    manifest['target'] = WINDOWS_TARGET
+    (path/'inventory.json').write_text(json.dumps(manifest))
+    with pytest.raises(ValueError): load_wheelhouse(path)
+    assert load_wheelhouse(path, WINDOWS_TARGET)
+    monkeypatch.setattr('tools.offline_dependencies.platform.python_implementation', lambda:'CPython')
+    monkeypatch.setattr('tools.offline_dependencies.sys.version_info', (3,12))
+    monkeypatch.setattr('tools.offline_dependencies.platform.system', lambda:'Windows')
+    monkeypatch.setattr('tools.offline_dependencies.platform.machine', lambda:'AMD64')
+    require_target(WINDOWS_TARGET)
+    monkeypatch.setattr('tools.offline_dependencies.platform.machine', lambda:'ARM64')
+    with pytest.raises(ValueError): require_target(WINDOWS_TARGET)
+    with pytest.raises(ValueError): require_target({'system':'Windows'})
