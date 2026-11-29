@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/windows-offline-20261129",
-    "commit": "d9428b81d2d94c85ece44f095d4fb04f4670997a",
+    "commit": "4ed8eff40364527de74dec06b17f6cd22dc5b25e",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/55",
-    "next_action": "24 targeted tests and full Linux extracted quantitative proof passed; await exact Windows runner proof/CI, merge and repeat main proof"
+    "next_action": "Windows short temporary-path comparison corrected and every PowerShell native command explicitly gates exit code. Previous green job did NOT prove quantitative success; await new exact-head Windows logs/result passed and all CI before merge. Local2652 full,24 targeted,Linux kit actual workflow and Windows binary acquisition pass."
   },
   "last_result": {
     "session_kind": "scheduled",
