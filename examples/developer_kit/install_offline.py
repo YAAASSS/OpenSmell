@@ -32,7 +32,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--venv',type=Path,required=True,help='New environment directory')
     args=parser.parse_args()
-    print(json.dumps(install(args.venv.resolve())))
+    print(json.dumps(install(args.venv.absolute())))
 
 if __name__=='__main__':
     main()

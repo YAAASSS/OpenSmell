@@ -108,6 +108,8 @@ def main():
     parser.add_argument('--native-arduinojson', type=Path, help='Opt-in native sketch and pinned local committed ArduinoJson headers; no download/build/run')
     parser.add_argument("--offline-target", choices=["linux-cp312","windows-cp312"], default="linux-cp312")
     args = parser.parse_args()
+    if args.offline_target != "linux-cp312" and not args.wheelhouse:
+        parser.error("An explicit Windows offline target requires --wheelhouse")
     native = {}
     if args.native_arduinojson:
         from .native_kit import native_payloads
