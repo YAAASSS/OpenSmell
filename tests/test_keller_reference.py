@@ -90,3 +90,21 @@ def test_returned_source_selection_is_caller_owned(monkeypatch):
     source['original']['selected_source_columns'].clear()
     again,second=reference.prepare_keller_reference(raw)
     assert again==csv and second['original']['selected_source_columns']==expected
+
+
+@pytest.mark.parametrize('indices',[[],[-1],[True],[0,0],list(range(101)),[1.5],'0'])
+def test_invalid_caller_indices_refuse_before_output(tmp_path,monkeypatch,indices):
+    raw=workbook();pin_fixture(monkeypatch,raw)
+    with pytest.raises(ValueError):reference.write_keller_reference(raw,tmp_path/'no-output',observations=indices)
+    assert not (tmp_path/'no-output').exists()
+
+
+def test_explicit_caller_order_and_missing_selection(tmp_path,monkeypatch):
+    raw=workbook();pin_fixture(monkeypatch,raw)
+    chosen=[0,2500];csv,source=reference.prepare_keller_reference(raw,observations=chosen)
+    assert csv.splitlines()[1].startswith(b'4,5,') and csv.splitlines()[2].startswith(b'2504,2505,')
+    assert [r['source_zero_based_index'] for r in source['selected_observations']]==chosen
+    assert 'observations 0,2500 in that order' in source['preparation']
+    with pytest.raises(ValueError,match='incomplete'):
+        reference.write_keller_reference(raw,tmp_path/'no-output',observations=[1])
+    assert not (tmp_path/'no-output').exists()

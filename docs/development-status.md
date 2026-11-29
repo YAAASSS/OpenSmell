@@ -9,11 +9,11 @@ Operational checkpoints and the short session log live in `state.json` on the
 
 The first clean Windows target (#55) is closed. The active data/SDK slice is
 [installed Keller reference preparation](installed-keller-reference.md): caller's
-local exact pinned publisher XLSX -> passive selected CSV/source/inventory ->
+local exact pinned publisher XLSX -> passive caller-selected CSV/source/inventory ->
 normal cohort/table/explicit plan. No script copying, optional Excel/scientific
 runtime, download, formula evaluation, data redistribution or general importer.
 Exit: clean installed wheel outside checkout consumes actual pinned publisher
-bytes, matches historical618-byte CSV/source selection, retains missing/zero,
+bytes, matches historical618-byte CSV/source selection and a different explicit caller order, retains missing/zero,
 provenance and familiarity omission, and reaches separately selected software
 completion/Stop/unknown. Wrong hash/selected formula/collision refuse. CI tests
 structural fixtures and installed negative entry without downloading the corpus;

@@ -73,6 +73,22 @@ def main():
             receipt=json.loads(run([console,'lifecycle-trial',plan,'--software-command-json',json.dumps([str(python),'-I','-m','opensmell','simulate-device']),
                 '--expected-device-id','opensmell-local-simulator-001','--output',work/'receipt.json']))
             assert receipt['status']=='passed' and [receipt['results'][key]['state'] for key in ('completion','stop','disconnect')]==['completed','stopped','unknown']
+            # A caller chooses a real observation outside the historical three.
+            custom=work/'custom'
+            shutil.copyfile(args.workbook.resolve(strict=True),source)
+            choice=[1,2500,2501]
+            selected=json.loads(run([console,'prepare-keller-reference',source,'--observations',*map(str,choice),'--output-directory',custom]))
+            assert [r['source_zero_based_index'] for r in selected['selected']]==choice
+            assert (custom/'observations.csv').read_bytes()!=raw
+            run([console,'import-keller-cohort',custom/'observations.csv','--source',custom/'source.json','--rows','1','2','3','--output',work/'custom.osmell'])
+            custom_graph=json.loads((work/'custom.osmell').read_bytes())['org.opensmell.experimental.perceptual-csv-cohort']
+            assert custom_graph['counts']=={'accepted':3,'refused':0}
+            policy_plan=json.loads(run([console,'plan',work/'custom.osmell','--resource-id',custom_graph['results'][1]['observation_id'],'--profile',policy,'--duration','5']))
+            assert {c['channel']:c['intensity'] for c in policy_plan['plan']['commands']}=={0:.26,1:.38,2:.89}
+            run([console,'prepare-keller-reference',source,'--observations','999999','--output-directory',work/'missing-row'],1)
+            assert not (work/'missing-row').exists()
+            source.unlink()
+            result['custom_source_indices']=choice;result['custom_cohort_accepted']=3;result['missing_observation_no_output']=True
             result.update(public_trial='passed',csv_sha256=hashlib.sha256(raw).hexdigest(),csv_bytes=len(raw),
                 observations=3,measurement_counts=[8,0,3],commands_by_channel={0:.26,1:.38,2:.89},
                 lifecycle=['completed','stopped','unknown'],original_paths_removed=True,exact_csv_recovery=True,

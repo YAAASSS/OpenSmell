@@ -27,7 +27,7 @@ and worksheet selection, plus a passive inventory with hashes/lengths and limits
 The original workbook is fingerprinted, **not embedded or recoverable**. These
 hashes identify bytes, not authenticated authorship or scientific validity.
 
-Selection stays source observations2500,2501,0 in that order, worksheet
+Default selection stays source observations2500,2501,0 in that order, worksheet
 rows2504,2505,4, header row3; only columns C,D,E,F,M,N,P,Q,S:AL. Header padding is
 stripped; numeric XML text remains text, missing cells stay blank, never zero.
 Selected formulas refuse instead of evaluating cached values. ColumnR familiarity
@@ -49,12 +49,24 @@ For planning, inspect the cohort context's explicit observation IDs and follow
 its expected identity must be chosen separately through the normal execution
 entries. Preparation itself never plans, launches a child or opens a device.
 
+For another explicit selection within that exact workbook:
+
+```sh
+opensmell prepare-keller-reference /path/to/12868_2016_287_MOESM1_ESM.xlsx --observations 1 2500 2501 --output-directory caller-prepared
+```
+
+Select1..100 unique nonnegative zero-based source indices, in caller order.
+Missing source rows, duplicate/invalid indices or a projected CSV over512KiB
+refuse before output; existing downstream graph/context bounds still apply.
+No sample eligibility, person/chemical equivalence or missing values are inferred.
+Default CSV digest above describes only the historical selection, not every choice.
+
 SDK:
 
 ```python
 from opensmell.experimental.keller_reference import prepare_keller_reference, write_keller_reference
-csv_bytes, declaration = prepare_keller_reference(workbook_bytes)
-report = write_keller_reference(workbook_bytes, 'new-public-preparation')
+csv_bytes, declaration = prepare_keller_reference(workbook_bytes, observations=[1,2500,2501])
+report = write_keller_reference(workbook_bytes, 'new-public-preparation', observations=[1,2500,2501])
 assert report['execution'] == 'not_attempted'
 ```
 

@@ -482,7 +482,7 @@ def _prepare_keller_reference_command(args):
     try:
         with Path(args.file).open('rb') as source:
             raw = source.read(MAX_XLSX_BYTES+1)
-        report = write_keller_reference(raw, args.output_directory)
+        report = write_keller_reference(raw, args.output_directory, observations=args.observations)
         print(json.dumps(report, allow_nan=False))
         return 0
     except OSError as error:
@@ -713,6 +713,7 @@ def main(argv: list[str] | None = None) -> int:
     selection.add_argument("--output-directory", required=True, help="New selection directory; never overwrite")
     reference_preparation = commands.add_parser("prepare-keller-reference", help="Passively prepare the exact pinned publisher workbook; no download or general Excel import")
     reference_preparation.add_argument("file", help="Local pinned XLSX, at most20MiB")
+    reference_preparation.add_argument("--observations", nargs="+", type=int, help="Explicit unique zero-based source indices in caller order,1..100; default2500,2501,0")
     reference_preparation.add_argument("--output-directory", required=True, help="New preparation directory; never overwrite")
     cohort = commands.add_parser("import-keller-cohort", help="Import explicitly selected quantitative CSV observations and retain refusals")
     cohort.add_argument("file", help="Prepared UTF-8 CSV or '-'; 512 KiB maximum, whole source retained")
