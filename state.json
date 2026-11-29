@@ -2,8 +2,15 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-11-29",
   "last_processed_main_sha": "2daa5a9eba702958696f361321b053c535d44434",
-  "lease": null,
-  "open_work": null,
+  "lease": {
+    "owner": "keller-installed-1795971543756-9ca5964b4e8608",
+    "acquired_at": "2026-11-29T17:00:01.260Z",
+    "expires_at": "2026-11-29T21:00:01.261Z"
+  },
+  "open_work": {
+    "branch": "feat/installed-keller-reference-20261129",
+    "objective": "Installed pinned publisher workbook preparation API/CLI and real data cohort/plan proof"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-11-29T06:00",
@@ -430,6 +437,6 @@
     "delivered": "Installed whole kit spans data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, wheel-only semantic and quantitative starters, Linux/Windows source bench. PR55 adds clean explicitly targeted Windowsx64/CPython3.12 offline kit with pinned binary closure, actual Windows installed no-Node quantitative proof and native file identity fix; Linux compatibility/post-main kit proof retained. Physical electrical/olfactory and independent adoption unobserved.",
     "next": "Close PR55 first clean Windows x64/CPython3.12 distribution target after actual clean installed Windows quantitative proof and identical main tree; do not expand platform catalogs or Windows diagnostics by default. Next concrete SDK/data gap: examples/perceptual_import/prepare_reference.py is standard-library-only pinned Keller/Vosshall publisher workbook preparation shipped as a checkout/kit script, not an installed SDK/CLI entry. Deliver first explicit installed reference preparation API/command consuming a caller-provided exact pinned XLSX and producing exclusive prepared CSV/source declaration for existing cohort/table/plan commands, without copying scripts, auto-download, formula evaluation, dataset redistribution or new dialect catalog. Preserve workbook SHA/source/license/provenance, exact existing selected rows/scale policy and explicit omitted familiarity columnR discrepancy; no inferred joins/normalization/odor evidence. Exit: clean installed wheel outside checkout consumes locally supplied pinned publisher file -> preparation -> cohort/table and explicit software plan, wrong hash/formula/collision refusal and source-context retention. If source unavailable, ship useful independent SDK slice with reproducible fixture refusal proof and mark publisher proof not run; inspect source availability before coding. Whole-kit SDK/format,data,hardware/adoption goal remains; manual electrical/olfactory and independent adoption evidence unobserved."
   },
-  "session_slot": null,
+  "session_slot": "2026-11-29T18:00",
   "last_completed_slot": "2026-11-29T06:00"
 }
