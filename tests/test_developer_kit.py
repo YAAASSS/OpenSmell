@@ -38,3 +38,12 @@ def test_builder_entry_refuses_existing_output_before_build(tmp_path):
     assert result.returncode == 2
     assert "Output already exists" in result.stderr
     assert target.read_bytes() == b"keep this artifact"
+
+
+def test_windows_builder_requires_explicit_dependency_bundle(tmp_path):
+    target = tmp_path/'must-not-exist.zip'
+    result = subprocess.run([sys.executable, '-m', 'tools.build_developer_kit',
+        '--offline-target', 'windows-cp312', '--output', str(target)],
+        cwd=ROOT, capture_output=True, text=True)
+    assert result.returncode == 2 and '--wheelhouse' in result.stderr
+    assert not target.exists()

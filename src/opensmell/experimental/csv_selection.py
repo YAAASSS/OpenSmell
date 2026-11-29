@@ -53,6 +53,39 @@ def _identity(value):
     return (value.st_dev, value.st_ino, value.st_size, value.st_mtime_ns, value.st_ctime_ns)
 
 
+def _windows_handle_identity(stream):
+    """Compare native handle metadata; Windows3.12 stat(path)/fstat IDs differ."""
+    import ctypes
+    import msvcrt
+    from ctypes import wintypes
+    class Info(ctypes.Structure):
+        _fields_ = [('attributes',wintypes.DWORD), ('created',wintypes.FILETIME),
+                    ('accessed',wintypes.FILETIME), ('written',wintypes.FILETIME),
+                    ('volume',wintypes.DWORD), ('size_high',wintypes.DWORD),
+                    ('size_low',wintypes.DWORD), ('links',wintypes.DWORD),
+                    ('index_high',wintypes.DWORD), ('index_low',wintypes.DWORD)]
+    kernel = ctypes.WinDLL('kernel32',use_last_error=True)
+    query = kernel.GetFileInformationByHandle
+    query.argtypes = [wintypes.HANDLE,ctypes.POINTER(Info)]
+    query.restype = wintypes.BOOL
+    info = Info()
+    if not query(msvcrt.get_osfhandle(stream.fileno()),ctypes.byref(info)):
+        raise ctypes.WinError(ctypes.get_last_error())
+    return (info.volume, info.index_high, info.index_low, info.size_high, info.size_low,
+            info.created.dwHighDateTime, info.created.dwLowDateTime,
+            info.written.dwHighDateTime, info.written.dwLowDateTime)
+
+
+def _matches_open_path(stream, path, expected):
+    if os.name != 'nt':
+        return _identity(os.fstat(stream.fileno())) == _identity(expected)
+    # Query both opened handles through the same native API, while independently
+    # preserving the original path-stat snapshot. Do not drop file identity checks.
+    with path.open('rb') as probe:
+        return (_windows_handle_identity(stream) == _windows_handle_identity(probe)
+                and _identity(path.stat()) == _identity(expected))
+
+
 def select_keller_csv(path, *, rows, source_raw, directory):
     """Scan a local prepared UTF8 CSV to EOF, then create a small passive selection.
 
@@ -77,8 +110,9 @@ def select_keller_csv(path, *, rows, source_raw, directory):
     retained, retained_size, count = {}, 0, 0
     with path.open('rb') as binary:
         before = os.fstat(binary.fileno())
-        if _identity(before) != _identity(initial):
+        if not _matches_open_path(binary, path, initial):
             raise ValueError('CSV changed before scanning')
+        native_before = _windows_handle_identity(binary) if os.name == 'nt' else None
         with io.TextIOWrapper(binary, encoding='utf-8', errors='strict', newline='') as text:
             lines = _Lines(text)
             reader = csv.reader(lines, strict=True)
@@ -105,7 +139,9 @@ def select_keller_csv(path, *, rows, source_raw, directory):
                         raise ValueError('Selected CSV exceeds 512 KiB')
                     retained[count] = (raw, offset)
             after = os.fstat(binary.fileno())
-            if (_identity(before) != _identity(after) or _identity(after) != _identity(path.stat())
+            if (not _matches_open_path(binary, path, initial)
+                    or (os.name == 'nt' and _windows_handle_identity(binary) != native_before)
+                    or (os.name != 'nt' and _identity(before) != _identity(after))
                     or lines.byte_count != before.st_size):
                 raise ValueError('CSV changed while scanning; no selection prepared')
             digest, byte_count = lines.digest.hexdigest(), lines.byte_count
