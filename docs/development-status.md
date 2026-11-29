@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed pinned scientific preparation — 2026-11-29 evening
+
+The first clean Windows target (#55) is closed. The active data/SDK slice is
+[installed Keller reference preparation](installed-keller-reference.md): caller's
+local exact pinned publisher XLSX -> passive caller-selected CSV/source/inventory ->
+normal cohort/table/explicit plan. No script copying, optional Excel/scientific
+runtime, download, formula evaluation, data redistribution or general importer.
+Exit: clean installed wheel outside checkout consumes actual pinned publisher
+bytes, matches historical618-byte CSV/source selection and a different explicit caller order, retains missing/zero,
+provenance and familiarity omission, and reaches separately selected software
+completion/Stop/unknown. Wrong hash/selected formula/collision refuse. CI tests
+structural fixtures and installed negative entry without downloading the corpus;
+actual publisher trial is separate and explicitly recorded. Close this bounded
+preparation after proof; no new dialect or source catalog by default. Human
+hardware/olfactory and independent adoption evidence remain separate.
+
 ## Clean Windows installation target — 2026-11-29
 
 The quantitative starter (#54) is closed. The next whole-kit adoption slice is

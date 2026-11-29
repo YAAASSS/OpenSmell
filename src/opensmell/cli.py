@@ -477,6 +477,22 @@ def _select_keller_command(args):
         print(json.dumps({'status':'invalid','error':str(error)}), file=sys.stderr); return 1
 
 
+def _prepare_keller_reference_command(args):
+    from .experimental.keller_reference import write_keller_reference, MAX_XLSX_BYTES
+    try:
+        with Path(args.file).open('rb') as source:
+            raw = source.read(MAX_XLSX_BYTES+1)
+        report = write_keller_reference(raw, args.output_directory, observations=args.observations)
+        print(json.dumps(report, allow_nan=False))
+        return 0
+    except OSError as error:
+        print(json.dumps({'status':'error','error':str(error)}),file=sys.stderr)
+        return 2
+    except (ValueError, TypeError) as error:
+        print(json.dumps({'status':'invalid','error':str(error)}),file=sys.stderr)
+        return 1
+
+
 def _perceptual_cohort_command(args):
     import csv
     from .experimental.perceptual_cohort import import_keller_cohort, extract_keller_source, MAX_CSV_BYTES, MAX_GRAPH_BYTES
@@ -695,6 +711,10 @@ def main(argv: list[str] | None = None) -> int:
     selection.add_argument("--source", required=True, help="Explicit source declaration JSON")
     selection.add_argument("--rows", nargs="+", required=True, type=int, help="Unique one-based logical data records in requested order")
     selection.add_argument("--output-directory", required=True, help="New selection directory; never overwrite")
+    reference_preparation = commands.add_parser("prepare-keller-reference", help="Passively prepare the exact pinned publisher workbook; no download or general Excel import")
+    reference_preparation.add_argument("file", help="Local pinned XLSX, at most20MiB")
+    reference_preparation.add_argument("--observations", nargs="+", type=int, help="Explicit unique zero-based source indices in caller order,1..100; default2500,2501,0")
+    reference_preparation.add_argument("--output-directory", required=True, help="New preparation directory; never overwrite")
     cohort = commands.add_parser("import-keller-cohort", help="Import explicitly selected quantitative CSV observations and retain refusals")
     cohort.add_argument("file", help="Prepared UTF-8 CSV or '-'; 512 KiB maximum, whole source retained")
     cohort.add_argument("--rows", nargs="+", type=int, required=True, help="1..100 unique logical data records, caller order")
@@ -791,6 +811,8 @@ def main(argv: list[str] | None = None) -> int:
         return _observation_table_command(args)
     if args.command == "select-keller-csv":
         return _select_keller_command(args)
+    if args.command == "prepare-keller-reference":
+        return _prepare_keller_reference_command(args)
     if args.command in {"import-keller-cohort", "extract-keller-source"}:
         return _perceptual_cohort_command(args)
     if args.command == "import-keller":

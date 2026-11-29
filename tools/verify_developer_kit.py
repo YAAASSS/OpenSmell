@@ -67,6 +67,13 @@ def main():
         # Normal archive entry advertises the wheel-owned Python-only path.
         if not (kit/'QUANTITATIVE_STARTER.md').is_file() or 'init-quantitative-workspace' not in (kit/'START_HERE.md').read_text():
             raise ValueError('Kit must expose the quantitative workspace entry')
+        if not (kit/'INSTALLED_KELLER_REFERENCE.md').is_file():
+            raise ValueError('Kit must expose installed scientific reference preparation')
+        wrong_workbook = work/'not-reference.xlsx'; wrong_workbook.write_bytes(b'not the pinned source')
+        run([python,'-I','-m','opensmell','prepare-keller-reference',wrong_workbook,
+             '--output-directory',work/'must-not-prepare'],expected=1)
+        if (work/'must-not-prepare').exists():
+            raise ValueError('Wrong reference source must refuse before output')
         quantitative = work/'quantitative-workspace'
         initialized = json.loads(run([python, '-I', '-m', 'opensmell', 'init-quantitative-workspace', quantitative]).stdout)
         if initialized['execution'] != 'not_attempted' or not (quantitative/'associations.csv').is_file():

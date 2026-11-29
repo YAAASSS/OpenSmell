@@ -258,6 +258,15 @@ jobs:
           name: clean-wheel-quantitative-starter-proof
           path: dist/quantitative-starter-proof
           retention-days: 14
+      - name: Verify installed pinned workbook entry without a publisher download
+        run: sudo --preserve-env=PATH unshare --net "$(command -v python)" -m tools.verify_installed_keller_reference dist/opensmell-0.1.0-py3-none-any.whl --dependency-directory "$RUNNER_TEMP/offline-dependencies" --output dist/keller-reference-proof
+      - name: Retain installed reference negative proof (public source not supplied)
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: installed-keller-reference-negative-proof
+          path: dist/keller-reference-proof
+          retention-days: 14
       - name: Build optional offline target without publishing
         run: python -m tools.build_developer_kit --wheelhouse "$RUNNER_TEMP/offline-dependencies" --output dist/opensmell-offline-linux-cp312.zip
       - name: Verify clean installation and full trials with no network namespace interfaces
