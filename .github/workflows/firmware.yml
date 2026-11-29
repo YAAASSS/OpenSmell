@@ -211,9 +211,13 @@ jobs:
         shell: pwsh
         run: |
           python -m tools.offline_dependencies --target windows-cp312 --output "$env:RUNNER_TEMP\windows-dependencies"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m tools.build_developer_kit --offline-target windows-cp312 --wheelhouse "$env:RUNNER_TEMP\windows-dependencies" --native-arduinojson "$env:RUNNER_TEMP\ArduinoJson" --output dist/windows-native-kit.zip
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m tools.verify_installed_quantitative_starter --kit dist/windows-native-kit.zip --target windows-cp312 --evidence-directory dist/windows-quantitative-proof
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python -m tools.verify_native_kit dist/windows-native-kit.zip --compiler "$env:NATIVE_COMPILER" --output 'dist/windows native proof'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Retain Windows kit and software evidence
         if: always() && runner.os == 'Windows'
         uses: actions/upload-artifact@v7.0.2

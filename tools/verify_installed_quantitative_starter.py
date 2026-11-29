@@ -38,7 +38,7 @@ def main():
         (evidence/'result.json').write_text(json.dumps(result, indent=2)+'\n')
     save()
     with tempfile.TemporaryDirectory(prefix='opensmell-clean-quantitative-') as temporary:
-        work = Path(temporary)
+        work = Path(temporary).resolve()
         if not args.kit:
             venv.EnvBuilder(with_pip=True, system_site_packages=False).create(work/'venv')
         python = work/'venv'/('Scripts/python.exe' if target == WINDOWS_TARGET else 'bin/python')
