@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/windows-offline-20261129",
-    "commit": "823b2b21616ea67ab2f5e3e0a556de7f8e28d323",
+    "commit": "d9428b81d2d94c85ece44f095d4fb04f4670997a",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/55",
-    "next_action": "Inspect actual Windows clean kit CI, fix any failures, merge only after exact-head checks and repeat Linux compatibility proof"
+    "next_action": "24 targeted tests and full Linux extracted quantitative proof passed; await exact Windows runner proof/CI, merge and repeat main proof"
   },
   "last_result": {
     "session_kind": "scheduled",
