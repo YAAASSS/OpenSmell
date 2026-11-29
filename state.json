@@ -11,7 +11,8 @@
     "branch": "feat/installed-keller-reference-20261129",
     "commit": "86652bd3d57258bbcaba8fe020acf682dab92942",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/56",
-    "next_action": "Final explicit caller indices1..100/default parity shipped on PR56. Actual clean installed default+custom public proof passed (custom1/2500/2501 ->3accepted, second plan.26/.38/.89; missing index no output). Wait exact-head CI/full final suite, merge/repeat main actual proof and save handoff."
+    "next_action": "PR56 merged after20 final exact-head checks; finish actual rebuilt main default+caller-index clean public proof and Work handoff/release",
+    "merged_main_sha": "f13f2a00a03b3d2213c79606241db0a720877b33"
   },
   "last_result": {
     "session_kind": "scheduled",
