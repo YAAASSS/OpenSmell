@@ -3,7 +3,9 @@
 `opensmell prepare-keller-reference` and the experimental SDK prepare three
 explicit observations from the exact documented Keller/Vosshall2016 publisher
 supplement. A user with the wheel and normal dependencies needs no checkout,
-copied script, Node or optional Excel/scientific library. This is one frozen
+copied script, Node or optional Excel/scientific library. The developer kit
+includes this guide as `INSTALLED_KELLER_REFERENCE.md` and links it from
+`START_HERE.md`. This is one frozen
 reference preparation, not a general Excel importer or source catalog.
 
 Obtain Additional file1 explicitly from the publication linked in the

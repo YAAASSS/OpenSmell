@@ -31,6 +31,12 @@ opensmell import-keller data/synthetic_keller.csv --row 1 \
 opensmell inspect observation.osmell --json
 ```
 
+For a separately obtained exact publisher workbook, the installed SDK now offers
+`opensmell prepare-keller-reference FILE --output-directory NEW_DIRECTORY`.
+Follow the included `INSTALLED_KELLER_REFERENCE.md`; no corpus is bundled or
+downloaded. The historical `prepare_keller_reference.py` remains usable as an
+independent standard-library script before SDK installation.
+
 Follow `PERCEPTUAL_IMPORT.md` for selection, ratings, planning and software bench
 limits. In its commands, use the kit paths above and `profiles/perceptual.json`
 in place of `offline_perceptual_profile.json`. `try_kit.py` retains its categorical

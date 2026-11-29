@@ -139,7 +139,7 @@ or the kit. Download **Additional file 1** from that article explicitly.
 | Prepared CSV bytes | 618 |
 | Prepared CSV SHA-256 | `57e9cd4b41bc69d8813726ae80442b177ae52b4e6100ac56872c546db94f991c` |
 
-The installed [`prepare-keller-reference` command](installed-keller-reference.md)
+The installed [`prepare-keller-reference` command](https://github.com/YAAASSS/OpenSmell/blob/main/docs/installed-keller-reference.md)
 and SDK API now expose the same pinned preparation. The historical standalone
 `examples/perceptual_import/prepare_reference.py` (kit:
 `prepare_keller_reference.py`) is a narrow standard-library preparation example.

@@ -55,6 +55,7 @@ PAYLOADS = {
     "CALLER_GRAPH.md": "docs/caller-graph-trial.md",
     "graph_trial.py": "examples/developer_kit/graph_trial.py",
     "PERCEPTUAL_IMPORT.md": "docs/perceptual-csv-import.md",
+    "INSTALLED_KELLER_REFERENCE.md": "docs/installed-keller-reference.md",
     "prepare_keller_reference.py": "examples/perceptual_import/prepare_reference.py",
     "data/synthetic_keller.csv": "examples/synthetic_keller.csv",
     "data/synthetic_keller_source.json": "examples/synthetic_keller_source.json",
