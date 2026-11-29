@@ -73,6 +73,22 @@ def main():
         assert Path(runtime['sdk']).is_relative_to(work/'venv') and not runtime['user_site']
         assert not any(runtime['optional'].values()) and runtime['node'] is None
         result['runtime'] = runtime; save()
+        if target == WINDOWS_TARGET:
+            run([python, '-I', '-c', """from pathlib import Path
+import sys
+from opensmell.experimental.csv_selection import _windows_handle_identity, _matches_open_path
+p=Path(sys.argv[1]);q=p.with_name('other.csv')
+p.write_bytes(b'A');q.write_bytes(b'A');initial=p.stat()
+with p.open('rb') as first,q.open('rb') as second:
+ assert _matches_open_path(first,p,initial)
+ assert _windows_handle_identity(first)!=_windows_handle_identity(second)
+ before=_windows_handle_identity(first)
+ p.write_bytes(b'BB')
+ assert not _matches_open_path(first,p,initial)
+ assert _windows_handle_identity(first)!=before
+""", work/'identity.csv'])
+            result['native_file_identity'] = 'Distinct files distinguished; unchanged opened path matches; edit invalidates snapshot'
+
         workspace = work/'quantitative'
         created = json.loads(run([console, 'init-quantitative-workspace', workspace]))
         assert created['status'] == 'created' and created['execution'] == 'not_attempted'

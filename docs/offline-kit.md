@@ -117,3 +117,10 @@ tail, historical analysis, original-path removal and stale/collision guards are
 retained as software evidence. This is an observed local-wheel/no-index path,
 not OS-enforced network isolation on Windows or physical/olfactory validation.
 The existing Linux namespace-isolated proof remains separate.
+
+Windows CSV selection compares native opened-handle identity/size/write-time with
+an independently reopened path and the original path-stat snapshot. This avoids
+mixing Windows CPython3.12 path-stat and fstat identifiers, which can disagree for
+an unchanged file. Actual clean Windows tests distinguish different files and
+reject an edited snapshot. These remain best-effort change checks, not a locked
+filesystem snapshot or an authentication guarantee.
