@@ -77,7 +77,7 @@ def prepare_keller_reference(raw):
         "scale_limitation": "Column R familiarity omitted: worksheet row 2 labels it 1..100 whereas article methods describe sliders 0..100. This preparation does not resolve that discrepancy or convert units.",
         "rating_scale": {"min": 0, "max": 100, "unit": "rating"},
         "original": {"url": SOURCE_URL, "sha256": XLSX_SHA256, "byte_count": len(raw), "sheet": "data",
-                     "header_worksheet_row": 3, "selected_source_columns": COLUMNS},
+                     "header_worksheet_row": 3, "selected_source_columns": list(COLUMNS)},
         "selected_observations": [{"prepared_data_record": i + 1, "source_zero_based_index": index,
                                    "source_worksheet_row": index + 4} for i, index in enumerate(SOURCE_INDEXES)],
         "prepared_csv": {"sha256": hashlib.sha256(prepared).hexdigest(), "byte_count": len(prepared)},

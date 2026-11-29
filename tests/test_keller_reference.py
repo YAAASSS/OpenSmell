@@ -81,3 +81,12 @@ def test_existing_destinations_are_not_replaced(tmp_path,monkeypatch,kind):
     with pytest.raises(FileExistsError):reference.write_keller_reference(raw,target)
     assert target.exists() or target.is_symlink()
     if kind=='file':assert target.read_bytes()==b'caller data'
+
+
+def test_returned_source_selection_is_caller_owned(monkeypatch):
+    raw=workbook();pin_fixture(monkeypatch,raw)
+    csv,source=reference.prepare_keller_reference(raw)
+    expected=list(reference.COLUMNS)
+    source['original']['selected_source_columns'].clear()
+    again,second=reference.prepare_keller_reference(raw)
+    assert again==csv and second['original']['selected_source_columns']==expected
