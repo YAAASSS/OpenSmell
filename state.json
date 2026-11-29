@@ -9,7 +9,9 @@
   },
   "open_work": {
     "branch": "feat/installed-keller-reference-20261129",
-    "objective": "Installed pinned publisher workbook preparation API/CLI and real data cohort/plan proof"
+    "commit": "f01421ed99d33e96d0e1248711e2d447406f6f55",
+    "pr": "https://github.com/YAAASSS/OpenSmell/pull/56",
+    "next_action": "Complete clean installed actual publisher proof, inspect exact-head CI/reviews/rules, merge/repeat main proof then save handoff/release"
   },
   "last_result": {
     "session_kind": "scheduled",
