@@ -1646,6 +1646,11 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The installed [`prepare-keller-reference` entry](docs/installed-keller-reference.md)
+prepares a caller-supplied exact pinned scientific workbook into selected CSV and
+source provenance, then reuses the cohort/table/explicit-plan commands. It does
+not download the source, evaluate formulas or choose a device.
+
 The installed [`export-observation-core` entry](docs/observation-core.md) selects
 one supplied observation result into Core with a caller-owned odor ID and exact
 recoverable graph context, then reuses the quantitative planning path.
