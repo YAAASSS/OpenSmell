@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/windows-offline-20261129",
-    "commit": "4ed8eff40364527de74dec06b17f6cd22dc5b25e",
+    "commit": "f5d8453bec2dc55648a1970a7647f0feca7a1209",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/55",
-    "next_action": "Windows short temporary-path comparison corrected and every PowerShell native command explicitly gates exit code. Previous green job did NOT prove quantitative success; await new exact-head Windows logs/result passed and all CI before merge. Local2652 full,24 targeted,Linux kit actual workflow and Windows binary acquisition pass."
+    "next_action": "Final head adds native Windows file identity checks and actual edited-snapshot probe; previous stat/fstat mixed identifiers caused false CSV change refusal. Await exact-head Windows result passed, then CI/merge/main proof. Linux final full2652 pass."
   },
   "last_result": {
     "session_kind": "scheduled",
