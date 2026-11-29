@@ -2,8 +2,15 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-11-28",
   "last_processed_main_sha": "6971e872305b749d9dd0e8beb156d237d59836be",
-  "lease": null,
-  "open_work": null,
+  "lease": {
+    "owner": "windows-offline-1795928547508",
+    "acquired_at": "2026-11-29T05:03:02.764Z",
+    "expires_at": "2026-11-29T09:03:02.764Z"
+  },
+  "open_work": {
+    "branch": "feat/windows-offline-20261129",
+    "objective": "Explicit clean offline Windows target and installed quantitative workflow"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-11-28T18:00",
@@ -428,6 +435,6 @@
     "delivered": "Experimental whole kit now spans installed data/SDK/interop, cohort/Core/analysis, reusable lifecycle/sequences/multiprofile dossiers, semantic and quantitative wheel-only starters, and Linux/Windows native source bench. PR54 adds passive quantitative resources plus actual clean installed selection/cohort/table/three-policy/dossier/software/analysis workflow, normal archive entry, byte-identity protection and no-Node/no-optional runtime proof. Human electrical/olfactory and independent adoption remain unobserved.",
     "next": "Close PR54 first quantitative wheel workspace after exact-head CI/main/installed proof, including normal extracted kit entry and passive historical analysis. No template catalog, automatic profile/eligibility inference or further starter diagnostics by default. Next concrete whole-kit adoption slice: first clean/offline Windows x64 CPython3.12 installation target, selected explicitly and independently from existing Linux/glibc target. Evidence: docs/offline-kit.md and tools/offline_dependencies.py currently restrict clean closure/installer to Linux; existing Windows native kit inherits dependencies. Deliver explicit pinned Windows dependency acquisition with URLs/licenses/digests, a locally built declared-target artifact and fail-closed clean new-venv installer (correct Scripts/python.exe paths), keeping Linux compatibility and no index fallback. Exit: actual existing Windows CI runner extracts artifact outside checkout, installs only SDK+normal local hashed wheels with system/user sites disabled, follows quantitative normal entry through data/dossier/separately selected installed simulator/CSV analysis without Node or optional imports; preserve collisions/stale/target refusal. No new workflow/schedule/service/tag/release or physical command. Scope offline flags/observed traffic accurately; do not claim OS-level network isolation on Windows without evidence. Whole SDK/format,data/hardware/adoption kit stays active; manual electrical/olfactory and independent adoption evidence remain unobserved, not implied by Windows/native receipts."
   },
-  "session_slot": null,
+  "session_slot": "2026-11-29T06:00",
   "last_completed_slot": "2026-11-28T18:00"
 }
