@@ -118,6 +118,17 @@ including opaque numeric tokens; Python's normal frame/lifecycle boundary can
 check the plan before a separately chosen software run. No physical result is
 inferred from quantitative data or channel choices.
 
+To try the complete Node-only software cycle with both local packages installed:
+
+```sh
+node try_core.cjs data/core_perceptual_only.osmell data/core_perceptual_profile.json 0 '["/absolute/path/to/node","/absolute/path/to/kit/software/device.cjs"]' opensmell-node-simulator-001 node-software-proof
+```
+
+Choose the trusted Node executable and simulator paths yourself. The new directory
+contains original plans and separate completion/Stop/unknown software receipts.
+See `NODE_PLANNING.md` for bounds, failure handling and the absence of physical
+validation. No Python process participates in this walkthrough.
+
 ## What the result means
 
 `data/source.json` declares Apache-2.0 handwritten pipeline data. Present/absent/

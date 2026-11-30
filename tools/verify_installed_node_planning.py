@@ -31,6 +31,10 @@ def main():
         packed=json.loads(run([*npm,'pack',root/'packages/javascript','--ignore-scripts','--json','--pack-destination',work]))[0]
         (work/'package.json').write_text('{"private":true}')
         run([*npm,'install','--offline','--ignore-scripts','--no-audit','--no-fund','--package-lock=false',work/packed['filename']])
+        lifecycle=json.loads(run([*npm,'pack',root/'packages/lifecycle-client','--ignore-scripts','--json','--pack-destination',work]))[0]
+        run([*npm,'install','--offline','--ignore-scripts','--no-audit','--no-fund','--package-lock=false',work/lifecycle['filename']])
+        shutil.copyfile(root/'examples/lifecycle_client/try_core.cjs',work/'try_core.cjs')
+        shutil.copyfile(root/'examples/lifecycle_adapter/device.cjs',work/'device.cjs')
         # Deliberately odd unsafe integers must survive, not merely exact powers of two.
         core=(root/'examples/core_perceptual_only.osmell').read_bytes().replace(b'36893488147419103232',b'36893488147419103233').replace(b'1180591620717411303424',b'1180591620717411303425')
         profile=(root/'examples/offline_core_perceptual_profile.json').read_bytes()
@@ -51,6 +55,23 @@ def main():
         before=(work/'node-trial.json').read_bytes();run(args,2,environment=cli_env);assert (work/'node-trial.json').read_bytes()==before
         invalid=list(args);invalid[invalid.index('--representation-index')+1]='2';invalid[-1]=work/'must-not-exist'
         run(invalid,1,environment=cli_env);assert not (work/'must-not-exist').exists()
+        # Normal standalone consumer: both packed SDKs, explicit independent Node
+        # simulator; no Python executable on PATH or repository module imports.
+        software_output=output/'node-software'
+        software_args=[node,work/'try_core.cjs',work/'core.osmell',work/'profile.json','0',json.dumps([str(node),str(work/'device.cjs')]),'opensmell-node-simulator-001',software_output]
+        software=json.loads(run(software_args,environment=node_env))
+        assert software['status']=='passed' and [r['state'] for r in software['results']]==['completed','stopped','unknown']
+        assert (software_output/'plan-0.json').read_bytes()==(work/'node-0.json').read_bytes()
+        spyflag=work/'standalone-must-not-launch'
+        spycommand=json.dumps([str(node),'-e',"require('node:fs').writeFileSync("+json.dumps(str(spyflag))+",'bad')"])
+        collision=list(software_args);collision[5]=spycommand
+        run(collision,1,environment=node_env);assert not spyflag.exists()
+        invalid_software=list(collision);invalid_software[4]='2';invalid_software[-1]=output/'invalid-software'
+        run(invalid_software,1,environment=node_env);assert not spyflag.exists() and not (output/'invalid-software').exists()
+        wrong_device=list(software_args);wrong_device[-2]='incorrect-device';wrong_device[-1]=output/'wrong-device'
+        run(wrong_device,1,environment=node_env)
+        incomplete=json.loads((output/'wrong-device/receipt.json').read_bytes())
+        assert incomplete['status']=='incomplete' and not incomplete['results']
         python_cli=[py,'-I','-m','opensmell'];caps=json.loads(profile)['capabilities'];(work/'caps.json').write_text(json.dumps(caps))
         for index in (0,1):
             run([*python_cli,'plan-core',work/'core.osmell','--representation-index',str(index),'--profile',work/'profile.json','--duration','.1','--output',work/f'python-{index}.json'])
@@ -78,7 +99,7 @@ def main():
         result.update(result='passed',installed_packed_node=True,node_planning_no_python_or_child=True,cjs_esm_cli=True,installed_bin_executed=os.name!='nt',
             exact_core_bytes=True,odd_unsafe_opaque_integer_retained=True,python_projection_plan_equal=True,
             projection_digest_scope='Different declared JSON serialization digests; original Core/profile byte hashes equal',
-            originals_removed=True,sequence=['completed','completed'],lifecycle=['completed','stopped','unknown'],
+            standalone_node_software=['completed','stopped','unknown'],standalone_collision_invalid_no_child=True,originals_removed=True,sequence=['completed','completed'],lifecycle=['completed','stopped','unknown'],
             output_collision_preserved=True,unsupported_selection_no_output=True,stale_projection_no_process=True)
         save();print(json.dumps(result,indent=2))
 
