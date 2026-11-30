@@ -9,7 +9,9 @@
   },
   "open_work": {
     "branch": "feat/node-core-planning-20261130",
-    "objective": "Installed Node-only Core quantitative planner and checked Python/software interoperability"
+    "commit": "11d2d2884df2a76ced4715a448d7c53ba9f602c8",
+    "pr": "https://github.com/YAAASSS/OpenSmell/pull/57",
+    "next_action": "Finish final installed Node/Python/kit proof and exact-head CI, inspect reviews/rules, merge and repeat main proof; save Monday weekly handoff then release"
   },
   "last_result": {
     "session_kind": "scheduled",
