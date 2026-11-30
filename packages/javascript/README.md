@@ -120,3 +120,54 @@ check that convention before downstream use. `inspected` means listed checks
 only; `partial` marks opaque/numerically limited/unavailable content. Neither is
 a certificate of source authenticity, scientific validity or device suitability.
 The same exit codes, exclusive-copy behavior and rejection rules apply to Core.
+
+## Node-only quantitative planning (experimental)
+
+The separate `@opensmell/graph-reader/planning` CJS/ESM entry and installed
+`opensmell-plan-core-js` CLI passively compile one explicit Core perceptual0.1
+selection. No Python, Explorer, child process or device is required for planning.
+The existing reader/browser API stays unchanged; this new subpath is Node-only.
+
+```js
+import {planCoreBytes} from '@opensmell/graph-reader/planning';
+import {readFile,writeFile} from 'node:fs/promises';
+const bytes = await planCoreBytes(await readFile('sample.osmell'), await readFile('profile.json'),
+                                  {representationIndex:0,duration:5});
+await writeFile('plan.json',bytes,{flag:'wx'});
+```
+
+```sh
+opensmell-plan-core-js sample.osmell --representation-index 0 --profile profile.json --duration 5 --output plan.json
+```
+
+Use an explicit ordinary perceptual mapping-profile0.1, including the existing
+`org.opensmell.experimental.core-perceptual-policy` unit-presence/scale and
+`value-minus-min-over-range` normalization policy. Bindings must exactly match
+policy properties; each bound property needs exactly one measurement. Units are
+compared, never converted. Missing values are not imputed; zero remains zero.
+Durations/channels/intensities are checked against supplied capabilities, not a
+live endpoint. No semantic mapper, implicit selection or dispatch is provided.
+
+The returned bytes are an ordinary experimental offline-plan0.1 accepted and
+recomputed by Python's normal encode-frame/lifecycle entries. Retained exact Core
+bytes, unknown representations, provenance and opaque JSON number tokens survive,
+including unsafe odd integers in unknown fields. Keep the bytes as the artifact;
+plain JSON.parse/stringify may round opaque numbers. The source projection digest
+identifies Node's compact lossless serialization, **not** Python's sorted JSON
+dump. Original Core/profile byte hashes agree; digests are not signatures.
+
+Interpreted numeric fields use conservative finite binary64 values within the
+safe integer magnitude bound; nonzero underflow and unsafe interpreted integers
+refuse. Integer channel fields require integer JSON tokens (1.0 refuses, as in
+Python). Other finite number lexemes remain opaque and unchanged. Raw Core4MiB,
+profile1MiB, result8MiB, JSON depth64/token4300 limits apply; BOM, duplicates,
+overflowed exponents, mismatched units/scales, absent/duplicate bindings and
+unsupported selections refuse before output. Existing output files refuse.
+
+Observation-export Core envelopes with reserved retained graph source are
+explicitly refused: this first Node slice does not recompute that convention and
+will not bypass stale-source protection. Use Python for those inputs. All other
+unsupported representations remain opaque in the original source snapshot.
+The reader's conservative envelope/content checks also apply; this is not full
+Python registry parity or a browser planner. No stable RFC/protocol change,
+physical output, calibrated mapping or independent adoption is claimed.

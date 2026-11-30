@@ -105,6 +105,19 @@ directory, with no source-checkout or app imports. To keep individual artifacts,
 follow the same `import-odornet-batch`, `extract-csv-record`, `bridge-core`,
 `plan` and `extract-core` commands described in the repository guides.
 
+## Explicit Node-only quantitative planning
+
+After the local JavaScript package is installed, follow `NODE_PLANNING.md`:
+
+```sh
+node node_modules/@opensmell/graph-reader/plan-cli.cjs data/core_perceptual_only.osmell --representation-index 0 --profile data/core_perceptual_profile.json --duration 5 --output node-plan.json
+```
+
+Planning does not need Python or launch an endpoint. It retains exact Core data,
+including opaque numeric tokens; Python's normal frame/lifecycle boundary can
+check the plan before a separately chosen software run. No physical result is
+inferred from quantitative data or channel choices.
+
 ## What the result means
 
 `data/source.json` declares Apache-2.0 handwritten pipeline data. Present/absent/

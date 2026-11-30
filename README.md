@@ -1646,6 +1646,11 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The installed [Node quantitative planner](docs/javascript-planning.md) compiles
+one explicit Core perceptual selection to normal offline-plan bytes without
+Python, preserving original source/provenance and checked by Python's existing
+frame/lifecycle boundary before separately chosen software execution.
+
 The installed [`prepare-keller-reference` entry](docs/installed-keller-reference.md)
 prepares a caller-supplied exact pinned scientific workbook into selected CSV and
 source provenance, then reuses the cohort/table/explicit-plan commands. It does

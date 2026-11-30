@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed Node quantitative planning — 2026-11-30
+
+The installed scientific preparation (#56) is closed. The SDK/interop slice is
+[Node-only Core quantitative planning](javascript-planning.md): an explicit
+Core index/profile/policy/duration -> normal passive offline-plan bytes, without
+Python in the Node consumer. Exact source and opaque numeric tokens are retained;
+unsupported retained observation-export conventions refuse rather than bypassing
+recomputation. Existing Python/browser/reader/protocol contracts remain unchanged.
+Exit: actual packed/installed CJS/ESM/CLI outside checkout under no-child/no-Python
+planning guard -> two selected plans -> installed Python equal projection/commands
+and normal frame/lifecycle/sequence receipts after original paths removed;
+odd unsafe opaque integer, units/null/absence/scale, stale/no-process and collision
+refusals proven. Close this first quantitative slice after proof; no mapper or
+platform catalog expansion by default. Whole SDK/data/hardware/adoption remains
+active; human electrical/olfactory and independent adoption are unobserved.
+
 ## Installed pinned scientific preparation — 2026-11-29 evening
 
 The first clean Windows target (#55) is closed. The active data/SDK slice is
