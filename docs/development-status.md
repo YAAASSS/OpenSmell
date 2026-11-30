@@ -5,6 +5,20 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Standalone Node planning and software cycle — 2026-11-30 evening
+
+Node planning (#57) is merged; its exact-head18 checks and main10 checks passed.
+The next installed-consumer slice joins the packed planner and lifecycle client
+in [one explicit software walkthrough](javascript-planning.md#standalone-node-software-walkthrough).
+Exit: outside checkout, Node-only PATH, explicit Core/profile/index/trusted command
+-> three freshly computed retained plans -> independent Node simulator completion,
+Stop and unknown; invalid selection/output collision cause no process launch.
+This sample accepts source bytes, not stale plan files; ordinary client capability,
+duration, correlation and request protections remain. No physical compatibility,
+calibration or independent adoption is inferred. Close this slice after normal
+installed proof/CI/main. Retained observation-export Core support remains deferred
+until its entire graph convention can be revalidated without Python.
+
 ## Installed Node quantitative planning — 2026-11-30
 
 The installed scientific preparation (#56) is closed. The SDK/interop slice is

@@ -68,6 +68,7 @@ PAYLOADS = {
     "START_HERE.md": "examples/developer_kit/START_HERE.md",
     "cohort_trial.py": "examples/developer_kit/cohort_trial.py",
     "try_kit.py": "examples/developer_kit/try_kit.py",
+    "try_core.cjs": "examples/lifecycle_client/try_core.cjs",
     "try_client.cjs": "examples/lifecycle_client/try_client.cjs",
     "software/python_device.py": "examples/lifecycle_adapter/python_device.py",
     "inspect.cjs": "examples/developer_kit/inspect.cjs",

@@ -78,3 +78,40 @@ these real artifacts with the existing portable proof, without new workflows.
 Exit: close this first Node quantitative planning slice after installed/CI proof.
 SDK/format, data, hardware and adoption remain distinct whole-kit axes; human
 hardware/olfactory and independent adoption remain unobserved.
+
+## Standalone Node software walkthrough
+
+The kit includes `try_core.cjs`, both private npm tarballs and `software/device.cjs`.
+Install both tarballs in a new project (Node22+, no Python runtime needed):
+
+```sh
+npm install --offline --ignore-scripts --no-audit --no-fund /kit/packages/opensmell-graph-reader-0.1.0-experimental.0.tgz /kit/packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz
+```
+
+Copy `try_core.cjs` and `software/device.cjs` from the kit into that project.
+Supply your Core/profile files explicitly, or the kit quantitative example.
+Run with an absolute trusted Node executable and copied simulator path:
+
+```sh
+node try_core.cjs sample.osmell profile.json 0 '["/absolute/path/to/node","/absolute/path/to/device.cjs"]' opensmell-node-simulator-001 new-proof
+```
+
+The profile must permit explicit durations0.1 and5 seconds. This sample computes
+three plans before creating an exclusive new output directory or launching the
+selected software command. It uses the installed planner and lifecycle SDKs;
+no Python, Explorer, network or physical port is involved. The subprocess is an
+explicit trusted software choice, not a sandbox; do not substitute hardware.
+
+`new-proof/plan-0.json` through `plan-2.json` retain original offline-plan bytes,
+including opaque numeric tokens. `receipt.json` records separately observed
+completion, Stop and unknown after close. Acceptance alone is never completion.
+Only known plan fields are parsed for sending; original artifacts are never
+re-emitted from a rounded JSON tree. Live capabilities still gate each render.
+No retries or automatic recovery occur. An execution error keeps an incomplete
+receipt and earlier evidence; choose a new directory for a deliberate new trial.
+Existing output and unsupported selections refuse before any software process.
+
+`tools.verify_installed_node_planning` executes this actual copied consumer from
+a fresh project with both packed SDKs and no Python on PATH, as well as the
+separate Python consistency proof. It compares retained plan bytes and checks
+collision/invalid-selection refusal with a must-not-launch software command.
