@@ -11,7 +11,8 @@
     "branch": "feat/node-walkthrough-20261130",
     "commit": "e69899bc47040a601e5425ad55e999c1c00a9813",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/58",
-    "next_action": "Finish final installed/extracted kit proof, exact-head CI and merge. PR57 recovered on main; morning handoff interrupted, include Monday review/recovery in evening handoff."
+    "merged_main_sha": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
+    "next_action": "Merged after20 exact-head green checks; verified main tree and rebuilt-wheel installed Node/Python proof passed. Save Monday handoff and release current evening lease. Previous morning lease expired after PR57 merge; recovered its actual main proof this session."
   },
   "last_result": {
     "session_kind": "scheduled",
