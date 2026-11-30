@@ -21,7 +21,8 @@ try {
                                path.join(root, "packages/javascript")))[0];
   const files = packed.files.map(item => item.path).sort();
   assert.deepEqual(files, ["LICENSE", "README.md", "cli.cjs", "index.cjs", "index.d.ts",
-                           "index.mjs", "package.json", "reader.cjs"].sort());
+                           "index.mjs", "package.json", "reader.cjs", "planning.cjs", "planning.mjs",
+                           "planning.d.ts", "plan-cli.cjs"].sort());
   const archive = path.join(work, packed.filename);
   fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}');
   run(npm, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",

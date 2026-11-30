@@ -79,6 +79,15 @@ def main():
         if initialized['execution'] != 'not_attempted' or not (quantitative/'associations.csv').is_file():
             raise ValueError('Installed kit quantitative workspace must remain passive and complete')
         run([npm, "install", "--offline", "--ignore-scripts", "--no-save", "--no-audit", "--no-fund", "--package-lock=false", *packages])
+        # Actual normal archive entry: compile with installed Node, verify with Python.
+        node_plan = work/'kit-node-plan.json'
+        run(['node',kit/'node_modules/@opensmell/graph-reader/plan-cli.cjs',
+            'data/core_perceptual_only.osmell','--representation-index','0',
+            '--profile','data/core_perceptual_profile.json','--duration','5','--output',node_plan])
+        capability_file = work/'kit-target.json'
+        capability_file.write_text(json.dumps(json.loads((kit/'profiles/perceptual.json').read_bytes())['capabilities']))
+        run([python,'-I','-m','opensmell','encode-frame',node_plan,'--capabilities',capability_file,
+            '--output',work/'kit-node-frame.json'])
         # Exercise the documented passive perceptual entry using only included
         # payloads and installed packages, not checkout paths or an app importer.
         perceptual = kit / "selected-observation.osmell"
