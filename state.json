@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/node-core-planning-20261130",
-    "commit": "263236e9d87f536cd45216f71f7e9cb38ad138a7",
+    "commit": "d09d469722c15844c90cc87da7753a3af653310f",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/57",
-    "next_action": "Strict old pack inventory updated to enumerate four intended new planning files; original reader regression proof passes.32 Node cases/full2670/installed CJS+ESM+CLI Python interop passed; wait final exact-head CI and extracted-kit proof, then merge/retest main and Monday handoff."
+    "next_action": "Final actual installed npm binary (Node-only PATH/no child), CJS/ESM, Python frame/sequence/lifecycle/stale proofs passed; all32 Node cases, local2670 Python tests and extracted offline kit pass. Wait exact-head CI/reviews/rules, merge/retest main; save Monday weekly handoff then release."
   },
   "last_result": {
     "session_kind": "scheduled",
