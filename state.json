@@ -2,8 +2,15 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-11-29",
   "last_processed_main_sha": "f13f2a00a03b3d2213c79606241db0a720877b33",
-  "lease": null,
-  "open_work": null,
+  "lease": {
+    "owner": "node-plan-1796014689102-9fb2c9ab08e8b8",
+    "acquired_at": "2026-11-30T05:00:00.833Z",
+    "expires_at": "2026-11-30T09:00:00.833Z"
+  },
+  "open_work": {
+    "branch": "feat/node-core-planning-20261130",
+    "objective": "Installed Node-only Core quantitative planner and checked Python/software interoperability"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-11-29T18:00",
@@ -447,6 +454,6 @@
     "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved.",
     "next": "Close PR56 installed bounded caller-selected pinned scientific preparation after exact-head CI/main actual public proof and handoff; default historical3 and explicit1..100 source indices are delivered, no Keller source/dialect/catalog expansion or further preparation diagnostics by default. Next whole-kit SDK/interoperability gap observed in packages/javascript/README.md and packages/lifecycle-client/README.md: JS SDK inspects/copies Core and the client accepts explicit plans, but mapping/planning is Python-only. Choose the first Node-only passive Core quantitative planner API/CLI after reading the actual Python core_planning/frame consistency boundary and JS lossless-number handling. Keep scope one existing Core perceptual0.1 selection, explicit index/profile/unit/scale/normalization/duration/capabilities; no mapper catalog, implicit selection, child execution or protocol/RFC maturity change. Aim a normal packed/installed Node entry outside checkout producing the existing offline-plan artifact consumed/recomputed by installed Python frame/lifecycle entries, with equal commands/provenance, retained exact original bytes/unknown fields (or explicit safe refusal before output when lossless support unavailable), missing/zero/unsafe-number/unsupported/stale/collision refusal. Test real installed JS -> Python normal boundary -> separately selected software receipts, not only a planning doc or diagnostics. Build/interop proof may use Python; JS consumer planning must not depend on Python or Explorer. Preserve whole data/SDK/hardware/adoption milestone; physical electrical/olfactory and independent adoption remain unobserved."
   },
-  "session_slot": null,
+  "session_slot": "2026-11-30T06:00",
   "last_completed_slot": "2026-11-29T18:00"
 }
