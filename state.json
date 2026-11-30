@@ -1,125 +1,98 @@
 {
   "schema_version": 1,
-  "last_completed_brussels_date": "2026-11-29",
-  "last_processed_main_sha": "f13f2a00a03b3d2213c79606241db0a720877b33",
-  "lease": {
-    "owner": "node-walkthrough-1796058023769-c49bcb3c7fd4e8",
-    "acquired_at": "2026-11-30T17:00:23.769Z",
-    "expires_at": "2026-11-30T21:00:23.769Z"
-  },
-  "open_work": {
-    "branch": "feat/node-walkthrough-20261130",
-    "commit": "e69899bc47040a601e5425ad55e999c1c00a9813",
-    "pr": "https://github.com/YAAASSS/OpenSmell/pull/58",
-    "merged_main_sha": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
-    "next_action": "Merged after20 exact-head green checks; verified main tree and rebuilt-wheel installed Node/Python proof passed. Save Monday handoff and release current evening lease. Previous morning lease expired after PR57 merge; recovered its actual main proof this session."
-  },
+  "last_completed_brussels_date": "2026-11-30",
+  "last_processed_main_sha": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
+  "lease": null,
+  "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
-    "slot": "2026-11-29T18:00",
-    "completed_at": "2026-11-29T17:21:08.701Z",
-    "objective": "Installed pinned scientific workbook preparation API/CLI with bounded caller-selected observations, normal kit entry and actual clean public-data-to-plan/software proof",
-    "commit": "f13f2a00a03b3d2213c79606241db0a720877b33",
-    "tested_commit": "86652bd3d57258bbcaba8fe020acf682dab92942",
-    "tested_tree": "f23e4720358fb3e41345f7a6f9fc2f8e28131733",
+    "slot": "2026-11-30T18:00",
+    "completed_at": "2026-11-30T17:09:52.101Z",
+    "objective": "Standalone installed Node Core quantitative planning to independent software lifecycle walkthrough, normal extracted kit entry and recovery of merged PR57",
+    "commit": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
+    "tested_commit": "e69899bc47040a601e5425ad55e999c1c00a9813",
+    "tested_tree": "cb0a8a01b5fd139f44677304efd98ea166ca690d",
     "merged": true,
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/56",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/58",
     "checks": {
-      "focused": 52,
-      "new_tests": 18,
-      "focused_seconds": 0.24,
-      "counts_overlap": true,
-      "python_full_local": 2670,
-      "python_full_local_seconds": 100.43,
-      "ci_python312": "2664 passed, 6 skipped in 109.70s (0:01:49) ==================",
-      "ci_result": "All20 exact-head push/PR checks successful; Python3.10-3.13, RDKit/LSL, installed/clean offline kit/interlanguage/native Linux+Windows/3ESP32 compile gates retained. Rules/reviews/threads inspected, no blocking requirement.",
-      "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46288310970",
-      "push_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46288304713",
-      "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46288310998",
-      "actual_public": "Fresh installed normal-dependency-only venv outside checkout, no inherited sites/Node/optional imports, consumes caller-provided exact publisher XLSX. Historical2500/2501/0 yields exact618-byte CSV digest57e9cd4b41bc69d8813726ae80442b177ae52b4e6100ac56872c546db94f991c;3accepted observations with8/0/3measurements -> explicit first CH0=.26/CH1=.38/CH2=.89 plan -> installed simulator completion/Stop/unknown. API/CLI parity, CSV recovery after copied originals/preparation paths removed, unmeasured plan refusal and collision preservation pass.",
-      "caller_selection": "Actual different source indices1/2500/2501 ->3accepted in caller order, different CSV, explicit second plan same expected values; nonexistent999999 no output. SDK1..100unique nonnegative indices; historical default unchanged,512KiB CSV bound, no selection/eligibility inference.",
-      "source_sha256": "efcb1b07558431c869c5578abcd3fa1e4405a38cc68a8b1c1621594c673d9f62",
-      "source_local_path": "/workspace/scratch/1c74c93706c7/keller-primary-20261116.xlsx",
-      "ci_public_scope": "No workbook supplied/downloaded in CI. Structural/formula/refusal unit fixtures plus clean installed negative-only proof under no network interfaces explicitly report passed-negative-only/public_trial:not_run. Actual public proof separate locally executed, no corpus redistributed.",
-      "kit": "Normal START_HERE includes new installed command and INSTALLED_KELLER_REFERENCE.md; actual extracted offline kit proof including wrong-hash/no-output and existing full trials passed locally and final CI.",
-      "post_merge": "Actual main fetched/fast-forwarded, tree identical to tested; rebuilt wheel and repeated whole actual clean default+custom public source/cohort/table/plan/simulator/refusal proof successfully.",
-      "artifact": 15321127405,
-      "artifact_digest": "sha256:761b728105845064fcff925109cbc18e123e6110ee0c7e97fd8c88688f257fd0",
-      "kit_artifact": 15320762216,
-      "kit_artifact_digest": "sha256:51c0b83d76f599d11f2bb02094c4b47c77395893051cf66511ab583b35241e8d",
-      "main_ci_at_report": "9of10 main-triggered checks success, remainder pending, no failure observed.20 exact-head checks green, identical tree, actual public post-main proof passed.",
+      "node_cases": 32,
+      "focused_kit_tests": 3,
+      "ci_exact_head": "20/20 successful",
+      "ci_python312": "2026-11-30T17:06:21.1494218Z ================= 2664 passed, 6 skipped in 104.29s (0:01:44) ==================",
+      "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46469074000",
+      "local": "Actual packed CJS/ESM/bin and copied standalone consumer outside checkout on Node-only PATH; retained same plan bytes; completion/stopped/unknown; collision/invalid selection no spy; wrong-device incomplete receipt. Existing installed Python equality/opaque-int/exact-original/frame/sequence/lifecycle/stale proofs passed. Extracted clean offline kit full suite and actual new Node entry passed. Main tree identical; rebuilt wheel and complete installed proof repeated successfully.",
+      "artifacts": [
+        {
+          "id": 15401698106,
+          "name": "opensmell-local-developer-kit",
+          "digest": "sha256:76041e4550f4a80f60c63f8db10f812b7f44cee3fa93f294d5f7d7426c183157",
+          "expires_at": "2026-12-14T17:06:13Z"
+        },
+        {
+          "id": 15400969169,
+          "name": "core-planning-proof",
+          "digest": "sha256:7599b006951b460938457b56d779c1f0b4711af6f5a2fbb90b8b1e59dfc9c8be",
+          "expires_at": "2026-12-14T17:05:12Z"
+        }
+      ],
+      "main_ci_at_report": {
+        "total": 10,
+        "success": 4,
+        "remaining": [
+          {
+            "name": "Python 3.10",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Python 3.13",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Python 3.11",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Python 3.12",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "compile-and-bench (ubuntu-latest)",
+            "status": "in_progress",
+            "conclusion": null
+          },
+          {
+            "name": "Portable Python / JavaScript interoperability",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      "recovered_morning": "PR57 already merged1603ec0 with10 main checks success. Expired previous lease not renewed; post-main installed proof recovered this evening. Morning2670 local Python tests and18 exact-head checks succeeded; no new full local Python rerun for example-only evening delta.",
       "physical_access": false
     },
     "limitations": [
-      "Experimental installed API/preparation manifest; Core/device/RFC maturity unchanged. One pinned source, explicit caller indices, no generic Excel/dialect/mapper/source catalog.",
-      "Exact publisher SHA required, raw20MiB max,1..100 unique nonnegative source indices; incomplete/formula/duplicate/header/hash/CSVbound errors before output. CLI0prepared/1invalid/2IOcollision; later IO can leave incomplete directory. Source workbook fingerprinted/unembedded/unrecoverable; no hash override exposed.",
-      "Source attribution/license/scale context retained as existing declarations, not authentication. FamiliarityR omitted for documented1..100 versus0..100 discrepancy. Numeric XML text/blanks retained; no imputation/averaging/joins/demographic/detection/physical outcome inference.",
-      "Legacy independent standalone script remains unchanged; frozen default CSV/declaration parity checked. Returned selected-column metadata copied to prevent caller mutation affecting future parser calls.",
-      "Initial verifier mistakenly passed unsupported plan --output; corrected to existing stdout entry with no runtime weakening. Final actual publisher and main proofs pass. CI public_trial not_run explicitly, structural synthetic fixtures never called public proof.",
-      "Clean dependency proof targetLinuxx86_64/CPython3.12/glibc>=2.28; no new per-platform public-source or independent adoption claim. Human electrical/olfactory evidence unobserved; simulated/native completion not measured odor.",
-      "No physical port/GPIO/flash/order/diffusion/media/tag/release/registry publication/paid service/third-party messaging/new automation."
+      "Runnable explicit trusted software consumer, not sandbox/physical command. No measured odor, hardware or independent adoption claim.",
+      "Fresh plans computed before transport; original artifacts retained; no stale arbitrary plan file accepted as authority. Ordinary lifecycle capability/duration/correlation/request guards preserved.",
+      "Observation-export Core still refuses until full source graph/selection/projection validation. Node/Python projection serialization digests may differ; semantic plans and Core/profile hashes agree.",
+      "No API/schema/protocol/RFC maturity change, no flash/tag/release/media/spend/third-party message/new automation."
     ],
-    "handoff_library_file_id": "libfile_2dc06fe808e881919c369b2bb227afc9",
-    "lease_acquired_at": "2026-11-29T17:00:01.260Z",
+    "handoff_library_file_id": "libfile_4f51682c19cc8191be93be0eec3befc2",
+    "lease_acquired_at": "2026-11-30T17:00:23.769Z",
     "coordination": {
       "initial_lease_acquired": true,
-      "acquisition_confirmed_remote_sha": "a28ad7964c50a689f5f5f95140ed206a52190b49",
-      "helpers_initialized_and_asserted_this_run": true,
-      "no_renewal": true
+      "owner_confirmed_remote_before_project_writes": true,
+      "no_renewal": true,
+      "previous_expired_owner": "node-plan-1796014689102-9fb2c9ab08e8b8"
     },
-    "elapsed_under_lease_minutes": 21,
+    "elapsed_under_lease_minutes": 9,
+    "weekly_review": "2026-11-30 completed in handoff and report",
     "platform_blocker": null
   },
   "recent_sessions": [
-    {
-      "session_kind": "scheduled",
-      "slot": "2026-11-26T18:00",
-      "completed_at": "2026-11-26T17:20:54.110Z",
-      "objective": "Installed independent JavaScript Core inspection with loss-preserving numeric views and exact Python/Node source transfer",
-      "commit": "5a20b7689bc7bcecf60fa143b17c226a04d14726",
-      "tested_commit": "7547ffc47047e8f1c5b48867cac84e1a4f15534f",
-      "tested_tree": "62329cf1667ac9c1c6ecd70ab821730fd6436eaa",
-      "merged": true,
-      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/50",
-      "checks": {
-        "node_focused": 68,
-        "node_new": 32,
-        "node_seconds": 0.495,
-        "python_full_local": 2562,
-        "python_full_local_seconds": 113.06,
-        "python_full_local_scope": "PYTHONPATH explicitly current src; full counts overlap existing suites. No new Python runtime code.",
-        "installed": "Fresh wheel/venv and actual npm pack/offline install outside checkout, CJS/ESM/installed CLI. Python synthetic CSV import/explicit quantitative result Core export, originals removed -> Node exact Core copy -> installed Python exact graph recovery and plan .26/0/.89. Separate unsafe/exponent numeric tokens, opaque data, missing/null/zero/unit fields; invalid/ambiguous/duplicate/oversize/collision guards pass.",
-        "guide": "Exact installed npx --no-install --core fixture copy then both installed Python selections: .25/.5/1 and .75/.5/1; partial exit3 expected.",
-        "legacy_npm": "Existing actual local pack/offline install CJS/ESM/bin graph exchange proof passed.",
-        "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/45866082964",
-        "push_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/45866074807",
-        "ci_result": "All16 exact corrected-head push/PR checks passed. Python3.10-3.13, portable Python/JS interoperability, dedicated RDKit/LSL and clean offline kit. No rules/reviews/threads blocking merge.",
-        "ci_python312": "2556passed,6skipped,107.97s",
-        "artifact": 15139927965,
-        "artifact_digest": "sha256:78ae18786eedd0da4dd3fae1ead1abaee1c9288b8789373e8a13ab3c11831b11",
-        "main_tree_matches_tested": true,
-        "post_merge": "Fetched actual main/exact tree, rebuilt wheel from identical main sources and repeated fresh installed Python/npm full proof successfully; checkout then normally fast-forwarded to main and clean.",
-        "main_ci_at_report": "3 of8 completed success; remaining main-triggered checks in progress at report; exact PR-head all16 successful, identical tree. No main failure observed.",
-        "physical_access": false
-      },
-      "limitations": [
-        "Explicit Core4MiB entry, graph default1MiB, depth64. Quantitative triplet only, safe integral ranges only; other numeric tokens displayed verbatim. Unknown type/scheme/version/data and original bytes retained, no editing/normalization/identity inference/planning inside JS.",
-        "Limited independent inspection, not full Python Core/scheme registry conformance, scientific validity/authenticity or reserved export-marker consistency. JS does not decode embedded Base64. Python extraction/planning remains source-consistency boundary. RFC0005/0015 Draft unchanged, npm package private/local pack only.",
-        "Initial verifier assertion accidentally included additional intensity measurement, corrected to explicit profile properties; first CI proof-root collision corrected by ordering after exclusive directory creation. CLI executable mode restored on branch. Final exact head and installed/main proofs pass; no weakened gates.",
-        "Python dependencies inherited for new proof, no new clean closure or third-party adoption claim. Firmware unchanged/not recompiled this lot. Human electrical/olfactory evidence NOT RUN.",
-        "No physical port/GPIO/flash, orders/spend/paid service/diffusion/media/tag/release/registry publication/third-party messages/new automation."
-      ],
-      "handoff_library_file_id": "libfile_fde3_f-e1be8bfe5d408191b17fb33a0737fc41_44ff1f20787081919dd91de18843de02",
-      "lease_acquired_at": "2026-11-26T17:06:36.899Z",
-      "coordination": {
-        "initial_lease_acquired": true,
-        "acquisition_confirmed_remote_sha": "ab34aba164456b5310f9ab699e03b616c0f7c8f5",
-        "current_run_helpers_initialized_and_asserted": true,
-        "no_renewal": true
-      },
-      "elapsed_under_lease_minutes": 14,
-      "platform_blocker": null
-    },
     {
       "session_kind": "scheduled",
       "slot": "2026-11-27T06:00",
@@ -435,9 +408,97 @@
       },
       "elapsed_under_lease_minutes": 21,
       "platform_blocker": null
+    },
+    {
+      "session_kind": "scheduled",
+      "slot": "2026-11-30T18:00",
+      "completed_at": "2026-11-30T17:09:52.101Z",
+      "objective": "Standalone installed Node Core quantitative planning to independent software lifecycle walkthrough, normal extracted kit entry and recovery of merged PR57",
+      "commit": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
+      "tested_commit": "e69899bc47040a601e5425ad55e999c1c00a9813",
+      "tested_tree": "cb0a8a01b5fd139f44677304efd98ea166ca690d",
+      "merged": true,
+      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/58",
+      "checks": {
+        "node_cases": 32,
+        "focused_kit_tests": 3,
+        "ci_exact_head": "20/20 successful",
+        "ci_python312": "2026-11-30T17:06:21.1494218Z ================= 2664 passed, 6 skipped in 104.29s (0:01:44) ==================",
+        "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46469074000",
+        "local": "Actual packed CJS/ESM/bin and copied standalone consumer outside checkout on Node-only PATH; retained same plan bytes; completion/stopped/unknown; collision/invalid selection no spy; wrong-device incomplete receipt. Existing installed Python equality/opaque-int/exact-original/frame/sequence/lifecycle/stale proofs passed. Extracted clean offline kit full suite and actual new Node entry passed. Main tree identical; rebuilt wheel and complete installed proof repeated successfully.",
+        "artifacts": [
+          {
+            "id": 15401698106,
+            "name": "opensmell-local-developer-kit",
+            "digest": "sha256:76041e4550f4a80f60c63f8db10f812b7f44cee3fa93f294d5f7d7426c183157",
+            "expires_at": "2026-12-14T17:06:13Z"
+          },
+          {
+            "id": 15400969169,
+            "name": "core-planning-proof",
+            "digest": "sha256:7599b006951b460938457b56d779c1f0b4711af6f5a2fbb90b8b1e59dfc9c8be",
+            "expires_at": "2026-12-14T17:05:12Z"
+          }
+        ],
+        "main_ci_at_report": {
+          "total": 10,
+          "success": 4,
+          "remaining": [
+            {
+              "name": "Python 3.10",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Python 3.13",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Python 3.11",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Python 3.12",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "compile-and-bench (ubuntu-latest)",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "name": "Portable Python / JavaScript interoperability",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ]
+        },
+        "recovered_morning": "PR57 already merged1603ec0 with10 main checks success. Expired previous lease not renewed; post-main installed proof recovered this evening. Morning2670 local Python tests and18 exact-head checks succeeded; no new full local Python rerun for example-only evening delta.",
+        "physical_access": false
+      },
+      "limitations": [
+        "Runnable explicit trusted software consumer, not sandbox/physical command. No measured odor, hardware or independent adoption claim.",
+        "Fresh plans computed before transport; original artifacts retained; no stale arbitrary plan file accepted as authority. Ordinary lifecycle capability/duration/correlation/request guards preserved.",
+        "Observation-export Core still refuses until full source graph/selection/projection validation. Node/Python projection serialization digests may differ; semantic plans and Core/profile hashes agree.",
+        "No API/schema/protocol/RFC maturity change, no flash/tag/release/media/spend/third-party message/new automation."
+      ],
+      "handoff_library_file_id": "libfile_4f51682c19cc8191be93be0eec3befc2",
+      "lease_acquired_at": "2026-11-30T17:00:23.769Z",
+      "coordination": {
+        "initial_lease_acquired": true,
+        "owner_confirmed_remote_before_project_writes": true,
+        "no_renewal": true,
+        "previous_expired_owner": "node-plan-1796014689102-9fb2c9ab08e8b8"
+      },
+      "elapsed_under_lease_minutes": 9,
+      "weekly_review": "2026-11-30 completed in handoff and report",
+      "platform_blocker": null
     }
   ],
-  "next_objective": "Close PR56 installed bounded caller-selected pinned scientific preparation after exact-head CI/main actual public proof and handoff; default historical3 and explicit1..100 source indices are delivered, no Keller source/dialect/catalog expansion or further preparation diagnostics by default. Next whole-kit SDK/interoperability gap observed in packages/javascript/README.md and packages/lifecycle-client/README.md: JS SDK inspects/copies Core and the client accepts explicit plans, but mapping/planning is Python-only. Choose the first Node-only passive Core quantitative planner API/CLI after reading the actual Python core_planning/frame consistency boundary and JS lossless-number handling. Keep scope one existing Core perceptual0.1 selection, explicit index/profile/unit/scale/normalization/duration/capabilities; no mapper catalog, implicit selection, child execution or protocol/RFC maturity change. Aim a normal packed/installed Node entry outside checkout producing the existing offline-plan artifact consumed/recomputed by installed Python frame/lifecycle entries, with equal commands/provenance, retained exact original bytes/unknown fields (or explicit safe refusal before output when lossless support unavailable), missing/zero/unsafe-number/unsupported/stale/collision refusal. Test real installed JS -> Python normal boundary -> separately selected software receipts, not only a planning doc or diagnostics. Build/interop proof may use Python; JS consumer planning must not depend on Python or Explorer. Preserve whole data/SDK/hardware/adoption milestone; physical electrical/olfactory and independent adoption remain unobserved.",
+  "next_objective": "Close standalone installed Node Core-to-software walkthrough (#58) after exact-head CI, identical main tree, installed/extracted kit proof and Monday handoff. Do not refine client diagnostics or add planner catalogs by default. Next whole-kit SDK/data gap: retained observation-export Core is refused by Node planner. Read experimental/observation_core.py export/revalidation, core_planning.py, interchange registry and JS reader validation; implement graph byte hash/length/selection/full projection recomputation and required graph/result validation, or explicit unsupported refusal. Never strip the export convention. Exit actual installed Python cohort -> export-observation-core -> installed packed Node plan without Python/child planning -> independent Node software client and normal Python frame/lifecycle after originals removed, preserving opaque exact data and refusing stale/hash-consistent invalid inputs before output/transport. Physical electrical/olfactory evidence and independent adoption remain unobserved; keep hardware/manual/adoption as distinct whole-kit axes.",
   "automation": {
     "id": "39cc72697e048191a1ba0d3e3e9d787c",
     "title": "OpenSmell — développement autonome quotidien",
@@ -454,9 +515,10 @@
   },
   "active_product_milestone": {
     "goal": "Installable OpenSmell developer kit spanning data, SDK, device integration and reproducible hardware bench",
-    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved.",
-    "next": "Close PR56 installed bounded caller-selected pinned scientific preparation after exact-head CI/main actual public proof and handoff; default historical3 and explicit1..100 source indices are delivered, no Keller source/dialect/catalog expansion or further preparation diagnostics by default. Next whole-kit SDK/interoperability gap observed in packages/javascript/README.md and packages/lifecycle-client/README.md: JS SDK inspects/copies Core and the client accepts explicit plans, but mapping/planning is Python-only. Choose the first Node-only passive Core quantitative planner API/CLI after reading the actual Python core_planning/frame consistency boundary and JS lossless-number handling. Keep scope one existing Core perceptual0.1 selection, explicit index/profile/unit/scale/normalization/duration/capabilities; no mapper catalog, implicit selection, child execution or protocol/RFC maturity change. Aim a normal packed/installed Node entry outside checkout producing the existing offline-plan artifact consumed/recomputed by installed Python frame/lifecycle entries, with equal commands/provenance, retained exact original bytes/unknown fields (or explicit safe refusal before output when lossless support unavailable), missing/zero/unsafe-number/unsupported/stale/collision refusal. Test real installed JS -> Python normal boundary -> separately selected software receipts, not only a planning doc or diagnostics. Build/interop proof may use Python; JS consumer planning must not depend on Python or Explorer. Preserve whole data/SDK/hardware/adoption milestone; physical electrical/olfactory and independent adoption remain unobserved."
+    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included.",
+    "next": "Close standalone installed Node Core-to-software walkthrough (#58) after exact-head CI, identical main tree, installed/extracted kit proof and Monday handoff. Do not refine client diagnostics or add planner catalogs by default. Next whole-kit SDK/data gap: retained observation-export Core is refused by Node planner. Read experimental/observation_core.py export/revalidation, core_planning.py, interchange registry and JS reader validation; implement graph byte hash/length/selection/full projection recomputation and required graph/result validation, or explicit unsupported refusal. Never strip the export convention. Exit actual installed Python cohort -> export-observation-core -> installed packed Node plan without Python/child planning -> independent Node software client and normal Python frame/lifecycle after originals removed, preserving opaque exact data and refusing stale/hash-consistent invalid inputs before output/transport. Physical electrical/olfactory evidence and independent adoption remain unobserved; keep hardware/manual/adoption as distinct whole-kit axes."
   },
-  "session_slot": "2026-11-30T18:00",
-  "last_completed_slot": "2026-11-29T18:00"
+  "session_slot": null,
+  "last_completed_slot": "2026-11-30T18:00",
+  "last_weekly_review_brussels_date": "2026-11-30"
 }
