@@ -21,7 +21,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='opensmell-node-planning-') as tmp:
         work=Path(tmp).resolve();venv.EnvBuilder(with_pip=True,system_site_packages=True).create(work/'venv')
         py=work/'venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
-        env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME','NODE_PATH'}}
+        env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME','NODE_PATH','NODE_OPTIONS'}}
         def run(command,expected=0,environment=env):
             r=subprocess.run(list(map(str,command)),cwd=work,env=environment,capture_output=True,timeout=90)
             assert r.returncode==expected,(command,r.returncode,r.stdout[-2000:],r.stderr[-2000:]);return r.stdout
@@ -41,11 +41,16 @@ def main():
         node_env={**env,'PATH':str(work/'no-executables-on-path')}
         run([node,'--require',guard,cjs],environment=node_env);run([node,'--require',guard,esm],environment=node_env)
         cli=work/'node_modules/@opensmell/graph-reader/plan-cli.cjs'
-        args=[node,'--require',guard,cli,work/'core.osmell','--representation-index','0','--profile',work/'profile.json','--duration','5','--output',work/'node-trial.json']
-        run(args,environment=node_env)
-        before=(work/'node-trial.json').read_bytes();run(args,2,environment=node_env);assert (work/'node-trial.json').read_bytes()==before
+        cli_command=[node,'--require',guard,cli];cli_env=node_env
+        if os.name!='nt':
+            node_bin=work/'node-only-bin';node_bin.mkdir();(node_bin/'node').symlink_to(node)
+            cli_command=[work/'node_modules/.bin/opensmell-plan-core-js']
+            cli_env={**env,'PATH':str(node_bin),'NODE_OPTIONS':'--require='+json.dumps(str(guard))}
+        args=[*cli_command,work/'core.osmell','--representation-index','0','--profile',work/'profile.json','--duration','5','--output',work/'node-trial.json']
+        run(args,environment=cli_env)
+        before=(work/'node-trial.json').read_bytes();run(args,2,environment=cli_env);assert (work/'node-trial.json').read_bytes()==before
         invalid=list(args);invalid[invalid.index('--representation-index')+1]='2';invalid[-1]=work/'must-not-exist'
-        run(invalid,1,environment=node_env);assert not (work/'must-not-exist').exists()
+        run(invalid,1,environment=cli_env);assert not (work/'must-not-exist').exists()
         python_cli=[py,'-I','-m','opensmell'];caps=json.loads(profile)['capabilities'];(work/'caps.json').write_text(json.dumps(caps))
         for index in (0,1):
             run([*python_cli,'plan-core',work/'core.osmell','--representation-index',str(index),'--profile',work/'profile.json','--duration','.1','--output',work/f'python-{index}.json'])
@@ -70,7 +75,7 @@ def main():
         run([*python_cli,'lifecycle-trial',bad,'--software-command-json',json.dumps(spy),'--expected-device-id','opensmell-local-simulator-001','--output',output/'stale.json'],1)
         assert not flag.exists()
         for name in ('node-0.json','node-1.json','node-trial.json'):shutil.copyfile(work/name,output/name)
-        result.update(result='passed',installed_packed_node=True,node_planning_no_python_or_child=True,cjs_esm_cli=True,
+        result.update(result='passed',installed_packed_node=True,node_planning_no_python_or_child=True,cjs_esm_cli=True,installed_bin_executed=os.name!='nt',
             exact_core_bytes=True,odd_unsafe_opaque_integer_retained=True,python_projection_plan_equal=True,
             projection_digest_scope='Different declared JSON serialization digests; original Core/profile byte hashes equal',
             originals_removed=True,sequence=['completed','completed'],lifecycle=['completed','stopped','unknown'],
