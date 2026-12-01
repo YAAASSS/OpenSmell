@@ -105,6 +105,14 @@ directory, with no source-checkout or app imports. To keep individual artifacts,
 follow the same `import-odornet-batch`, `extract-csv-record`, `bridge-core`,
 `plan` and `extract-core` commands described in the repository guides.
 
+## Prepared quantitative dossiers in installed Node
+
+After both npm packages are installed, follow NODE_EXPERIMENT.md for the
+installed opensmell-run-experiment-js entry. It accepts a moved Python-prepared
+Core quantitative projection dossier0.1/0.2, revalidates all trials before a lazy
+software client and preserves exact source/profile/plan bytes and caller trial IDs.
+Semantic/ordinary graph-only dossiers refuse; no fallback or physical output.
+
 ## Explicit Node-only quantitative planning
 
 After the local JavaScript package is installed, follow `NODE_PLANNING.md`:

@@ -24,6 +24,7 @@ PAYLOADS = {
     "OBSERVATION_CORE.md": "docs/observation-core.md",
     "data/observation_core_profile.json": "examples/offline_observation_core_profile.json",
     "CORE_PERCEPTUAL.md": "docs/core-perceptual-planning.md",
+    "NODE_EXPERIMENT.md": "docs/javascript-experiment.md",
     "NODE_PLANNING.md": "docs/javascript-planning.md",
     "data/core_perceptual_only.osmell": "examples/core_perceptual_only.osmell",
     "data/core_perceptual_profile.json": "examples/offline_core_perceptual_profile.json",

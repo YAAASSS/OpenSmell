@@ -5,6 +5,20 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed Node quantitative dossier consumer — 2026-12-01 evening
+
+Observation-export planning (#59) is closed; main CI8/8 green. The next installed
+SDK/interop slice is the [Node quantitative dossier consumer](javascript-experiment.md):
+Python-prepared0.1/0.2 Core perceptual projection dossiers -> moved independent
+Node loader/CLI -> explicit software client, exact input/plan snapshots and trial IDs.
+Exit: actual installed preparation and packed consumer outside checkout on Node-only
+PATH, complete shared/per-trial profiles, no child on hash-consistent invalid late
+trial/collision, Stop/refusal/unknown halting tail and all live checks before render.
+Unsupported semantic/graph-only dossiers refuse. Close this first slice after
+installed/CI/main proof; no receipt diagnostics or schema/catalog expansion by default.
+Whole data/SDK/hardware/adoption remains active; physical and independent adoption
+observations remain distinct and unobserved.
+
 ## Retained observation-export planning in Node — 2026-12-01
 
 The standalone installed Node software walkthrough (#58) is closed; main CI is
