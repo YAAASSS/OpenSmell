@@ -152,3 +152,20 @@ Existing output and unsupported selections refuse before any software process.
 a fresh project with both packed SDKs and no Python on PATH, as well as the
 separate Python consistency proof. It compares retained plan bytes and checks
 collision/invalid-selection refusal with a must-not-launch software command.
+
+## Optional actual publisher-data trial
+
+Supply the exact pinned local XLSX described in [installed scientific preparation](installed-keller-reference.md), then run:
+
+```sh
+python -m tools.verify_installed_node_planning dist/opensmell-0.1.0-py3-none-any.whl --workbook /caller/12868_2016_287_MOESM1_ESM.xlsx --output /new/public-node-proof
+```
+
+This explicitly prepares source observations2500/0/2501 in caller order, exports
+the first two measured observations and exercises the same installed Node/Python
+consistency/software path. First commands areCH0=.26,CH1=.38,CH2=.89 under the
+illustrative caller profile. These are historical ratings, not new measured
+software outcomes or calibrated delivery. The publisher workbook is never
+downloaded or bundled. A supplied invalid workbook fails; there is no synthetic
+fallback. CI supplies no workbook and reports the separate synthetic scope.
+Python is needed for preparation and independent proof, not Node planning.

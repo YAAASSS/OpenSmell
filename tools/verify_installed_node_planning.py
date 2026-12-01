@@ -13,7 +13,7 @@ from .npm_command import npm_command
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('wheel',type=Path);p.add_argument('--output',required=True,type=Path)
-    a=p.parse_args();root=Path(__file__).resolve().parents[1];wheel=a.wheel.resolve(strict=True)
+    p.add_argument('--workbook',type=Path,help='Optional caller-supplied exact pinned publisher XLSX; no download or synthetic fallback');a=p.parse_args();root=Path(__file__).resolve().parents[1];wheel=a.wheel.resolve(strict=True)
     output=a.output.resolve();output.mkdir(parents=True,exist_ok=False)
     result={'result':'incomplete','physical_validation':False,'python_dependency_scope':'Build dependencies inherited; not a new clean Python closure proof'}
     def save():(output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -102,6 +102,12 @@ def main():
         from copy import deepcopy
         (work/'caller.csv').write_bytes((root/'examples/synthetic_keller.csv').read_bytes())
         (work/'caller-source.json').write_bytes((root/'examples/synthetic_keller_source.json').read_bytes())
+        if a.workbook:
+            prepared=work/'public-prepared'
+            run([*python_cli,'prepare-keller-reference',a.workbook.resolve(strict=True),'--observations','2500','0','2501','--output-directory',prepared])
+            shutil.copyfile(prepared/'observations.csv',work/'caller.csv');shutil.copyfile(prepared/'source.json',work/'caller-source.json')
+            shutil.rmtree(prepared)
+        result['observation_export_source']='actual pinned publisher, explicit2500/0/2501' if a.workbook else 'declared synthetic fixture; public trial not run'
         cohort=work/'cohort.osmell'
         run([*python_cli,'import-keller-cohort',work/'caller.csv','--source',work/'caller-source.json','--rows','1','2','3','--output',cohort])
         graph=json.loads(cohort.read_bytes())
@@ -116,7 +122,7 @@ def main():
             run([*python_cli,'export-observation-core',cohort,'--observation-id',obs['id'],'--result-index',str(selected),'--odor-id',f'urn:caller:{i}','--output',core_file])
             exported=json.loads(core_file.read_bytes());measurements=exported['odor']['representations'][0]['data']['measurements']
             explicit=json.loads((root/'examples/offline_perceptual_profile.json').read_bytes())
-            if i==1:explicit['bindings']=explicit['bindings'][:2]
+            if i==1:explicit['bindings']=([{'property':'intensity','channel':0},{'property':'pleasantness','channel':1}] if a.workbook else explicit['bindings'][:2])
             bound={b['property'] for b in explicit['bindings']}
             explicit['org.opensmell.experimental.core-perceptual-policy']={'version':'0.1','normalization':'value-minus-min-over-range',
                 'measurements':[{k:deepcopy(v) for k,v in m.items() if k in {'property','unit','scale'}} for m in measurements if m['property'] in bound]}
@@ -127,6 +133,7 @@ def main():
             py_plan=work/f'export-python-{i}.json';run([*python_cli,'plan-core',core_file,'--representation-index','0','--profile',profile_file,'--duration','5','--output',py_plan])
             artifact=json.loads(plan_file.read_bytes());reference=json.loads(py_plan.read_bytes())
             assert artifact['plan']==reference['plan'] and artifact['source']['document']==reference['source']['document']
+            if a.workbook and i==0:assert [c['intensity'] for c in artifact['plan']['commands']]==[.26,.38,.89]
             retained=base64.b64decode(artifact['source']['document']['org.opensmell.experimental.core-perceptual-selection']['source']['data'])
             assert retained==core_file.read_bytes()
             snapshot=json.loads(retained)['org.opensmell.experimental.observation-core-export']['source']

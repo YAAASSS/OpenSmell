@@ -106,5 +106,21 @@ const encoded=x=>Buffer.from(JSON.stringify(x));
     g=>g.resources[0].results[1].data.measurements[0].value=null
   ]) {const g=JSON.parse(JSON.stringify(graph));change(g);await invalid(exportDoc(g));}
 
+
+  const known=JSON.parse(JSON.stringify(graph));known.resources.push(
+    {id:'m',type:'org.opensmell.molecule',type_version:'0.1',identifiers:[{scheme:'caller',value:'declared'}]},
+    {id:'a',type:'org.opensmell.annotation',type_version:'0.1',subject:{resource_id:'unresolved'},scheme:{id:'unknown',version:'future'},data:{opaque:true}},
+    {id:'s',type:'stimulus',conditions:[{property:'duration',value:null,unit:null}]},
+    {id:'t',type:'observation_target',identifiers:[]},
+    {id:'future-observation',type:'observation',type_version:'9',context:null});
+  await planCoreBytes(encoded(exportDoc(known)),rawProfile,{representationIndex:0,duration:5});cases++;
+  await planCoreBytes(Buffer.from(JSON.stringify(exportDoc()).replace('"value":2.5','"value":2.500')),rawProfile,{representationIndex:0,duration:5});cases++;
+  const floatGraph=JSON.parse(JSON.stringify(graph));floatGraph.resources[0].results[1].float=1;
+  const floatDoc=exportDoc(floatGraph),floatRaw=Buffer.from(JSON.stringify(floatGraph).replace('"float":1','"float":1.0'));
+  floatDoc[E].source={encoding:'base64',data:floatRaw.toString('base64'),sha256:hash(floatRaw),byte_count:floatRaw.length};
+  floatDoc.odor.representations[0].provenance.source_graph_sha256=hash(floatRaw);
+  await invalid(floatDoc); // Integer Core context cannot stand in for source float.
+  await planCoreBytes(Buffer.from(JSON.stringify(floatDoc).replace('"float":1','"float":1.00')),rawProfile,{representationIndex:0,duration:5});cases++;
+
   console.log(JSON.stringify({result:'passed',cases,physical_validation:false}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
