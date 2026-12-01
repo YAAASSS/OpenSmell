@@ -110,3 +110,12 @@ This is an opt-in application projection, not a Core wire change or promotion of
 RFC-0005/0015 beyond Draft. Export/planning/receipts do not establish physical
 execution, calibrated diffusion or measured odor reproduction. The module opens
 no transport; hardware, human observations and their provenance remain independent.
+
+## Installed Node consumer
+
+The exported Core can also be planned with the installed
+`opensmell-plan-core-js` entry and an explicit matching quantitative profile.
+The Node-only planner revalidates the retained graph structure and complete
+export before mapping; no Python runtime participates in that consumer. See
+[retained export planning and proof](javascript-planning.md#retained-observation-exports).
+Software receipts, consistency and source authenticity remain distinct.

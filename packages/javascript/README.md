@@ -164,10 +164,12 @@ profile1MiB, result8MiB, JSON depth64/token4300 limits apply; BOM, duplicates,
 overflowed exponents, mismatched units/scales, absent/duplicate bindings and
 unsupported selections refuse before output. Existing output files refuse.
 
-Observation-export Core envelopes with reserved retained graph source are
-explicitly refused: this first Node slice does not recompute that convention and
-will not bypass stale-source protection. Use Python for those inputs. All other
-unsupported representations remain opaque in the original source snapshot.
+Observation-export Core envelopes now revalidate the retained exact graph,
+all registered structural graph contracts and the complete expected export before
+planning. Unknown type/version/result payloads remain opaque. Hash-consistent
+invalid known resources and stale export metadata refuse; integer/float JSON
+values remain distinct. This is graph/export consistency, not cohort/CSV
+re-import or source authentication. See the [retained-export guide](../../docs/javascript-planning.md#retained-observation-exports).
 The reader's conservative envelope/content checks also apply; this is not full
 Python registry parity or a browser planner. No stable RFC/protocol change,
 physical output, calibrated mapping or independent adoption is claimed.

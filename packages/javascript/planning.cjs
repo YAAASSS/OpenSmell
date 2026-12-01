@@ -76,13 +76,101 @@ function scale(x) {
 }
 function unit(x) { need(!own(x,'unit') || x.unit === null || (string(x.unit) && x.unit.trim()), 'Invalid unit'); }
 
+const EXPORT = 'org.opensmell.experimental.observation-core-export';
+const RESULT_CONTEXT = 'org.opensmell.experimental.observation-result-context';
+// Compare the Python JSON value model: integers remain exact, floats use
+// binary64, and integer/float tokens remain distinct (as in Python dumps).
+function same(a,b) {
+  if (a instanceof NumericToken || b instanceof NumericToken) {
+    if (!(a instanceof NumericToken && b instanceof NumericToken)) return false;
+    const ai = /^-?\d+$/.test(a.raw), bi = /^-?\d+$/.test(b.raw);
+    return ai === bi && (ai ? BigInt(a.raw) === BigInt(b.raw) : Object.is(Number(a.raw),Number(b.raw)));
+  }
+  if (Array.isArray(a) || Array.isArray(b)) return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((v,i)=>same(v,b[i]));
+  if (object(a) || object(b)) return object(a) && object(b) && Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k=>own(b,k) && same(a[k],b[k]));
+  return a === b;
+}
+function validateExportGraph(graph) {
+  need(object(graph) && !own(graph,'opensmell') && graph.format === 'org.opensmell.experimental.generic-resource-graph' && graph.version === '0.1' && Array.isArray(graph.resources), 'Expected unambiguous graph0.1');
+  const ids = new Set();
+  const ref = x => need(object(x) && string(x.resource_id), 'Structural resource reference required');
+  const scheme = x => need(object(x) && string(x.id) && string(x.version), 'Versioned result scheme required');
+  function list(o,k,check) {
+    if (!own(o,k)) return;
+    need(Array.isArray(o[k]), k+' requires array'); o[k].forEach(check);
+  }
+  const identifiers = o => list(o,'identifiers',x=>need(object(x) && string(x.scheme) && string(x.value),'External identifier requires scheme/value'));
+  for (const r of graph.resources) {
+    need(object(r) && string(r.id) && string(r.type) && !ids.has(r.id), 'Unique graph resource id/type required'); ids.add(r.id);
+    need(!own(r,'type_version') || string(r.type_version), 'Explicit type_version requires text');
+    if (r.type === 'org.opensmell.molecule' && r.type_version === '0.1') {
+      identifiers(r);
+      need(!own(r,'smiles') || string(r.smiles), 'Molecule SMILES requires text when present');
+      need(own(r,'smiles') || (r.identifiers || []).length > 0, 'Molecule requires chemical identifier'); continue;
+    }
+    if (r.type === 'org.opensmell.annotation' && r.type_version === '0.1') {
+      ref(r.subject); scheme(r.scheme); need(object(r.data),'Annotation data requires object'); continue;
+    }
+    if (own(r,'type_version') || !['stimulus','observation_target','observation'].includes(r.type)) continue;
+    identifiers(r);
+    if (r.type === 'stimulus') {
+      if (own(r,'source') && r.source !== null) ref(r.source);
+      list(r,'conditions',c=>{need(object(c) && string(c.property) && own(c,'value'),'Condition property/value required'); need(!own(c,'unit') || c.unit === null || string(c.unit),'Condition unit requires text/null');});
+    } else if (r.type === 'observation') {
+      ref(r.stimulus); if (own(r,'target') && r.target !== null) ref(r.target);
+      need(!own(r,'context') || object(r.context), 'Observation context requires object');
+      list(r,'results',x=>{need(object(x) && object(x.data),'Result/data require objects');scheme(x.scheme);});
+    }
+  }
+}
+function validateObservationExport(doc) {
+  if (!own(doc,EXPORT)) return;
+  const c = doc[EXPORT];
+  need(object(c) && c.version === '0.1' && object(c.selection) && object(c.source), 'Supported observation export convention required');
+  const source = c.source, selection = c.selection, encoded = source.data;
+  need(source.encoding === 'base64' && typeof encoded === 'string' && encoded.length <= 4*Math.ceil(2097152/3)
+    && encoded.length % 4 === 0 && /^[A-Za-z0-9+/]*={0,2}$/.test(encoded), 'Bounded strict Base64 graph required');
+  const raw = Buffer.from(encoded,'base64');
+  need(raw.toString('base64') === encoded, 'Canonical Base64 graph required');
+  need(raw.length <= 2097152 && number(source.byte_count,'graph byte_count',true) === raw.length && source.sha256 === sha(raw), 'Graph integrity mismatch');
+  const graph = parse(raw); validateExportGraph(graph);
+  for (const k of ['observation_id','odor_id']) need(string(selection[k]) && selection[k].trim() && Array.from(selection[k]).length <= 128, 'Explicit bounded export selection IDs required');
+  const observation = graph.resources.find(r=>r.id === selection.observation_id);
+  need(observation && observation.type === 'observation' && !own(observation,'type_version'), 'Select recognized Observation contract');
+  const index = number(selection.result_index,'result index',true);
+  const selected = (observation.results || [])[index];
+  need(object(selected) && selected.scheme.id === 'org.opensmell.perceptual.measurements' && selected.scheme.version === '0.1', 'Select quantitative result0.1; no fallback');
+  need(Array.isArray(selected.data.measurements) && selected.data.measurements.length > 0, 'Selected quantitative measurements required');
+  for (const m of selected.data.measurements) {
+    need(object(m) && string(m.property) && m.property.trim(), 'Selected measurement property required');
+    const bounds = scale(m.scale), value = number(m.value,'source measurement.value'); unit(m);
+    need(bounds.min <= value && value <= bounds.max, 'Selected source measurement outside scale');
+  }
+  // Compare every projected/context field before consuming.
+  const context = Object.create(null);
+  for (const k of Object.keys(selected)) if (!['scheme','data'].includes(k)) context[k] = selected[k];
+  const expected = {opensmell:'0.1',odor:{id:selection.odor_id,
+    representations:[{type:'perceptual',scheme:selected.scheme,data:selected.data,
+      provenance:{source_graph_sha256:source.sha256,observation_id:selection.observation_id,result_index:selection.result_index,
+        scope:'Explicit selected supplied result; no authenticated or inferred odor equivalence'},[RESULT_CONTEXT]:context}],
+    metadata:{description:'Explicit projection of one supplied observation result; not inferred chemistry or presentation.'}},
+    [EXPORT]:{version:'0.1',operation:'passive-result-selection',selection:{observation_id:selection.observation_id,result_index:selection.result_index,odor_id:selection.odor_id},
+      source:{encoding:'base64',data:encoded,sha256:source.sha256,byte_count:source.byte_count},
+      limits:['Caller odor ID is not a chemical identity or stimulus/participant equivalence claim.',
+        'Only selected result is projected; exact entire graph retains context, other results and unknown data.',
+        'No unit conversion, normalization, averaging, transport, execution or measured odor result is established.',
+        'Integrity/content identifiers are not source authentication.']}};
+  need(same(doc,expected), 'Core export differs from source graph/selection; re-export');
+}
+
 async function planCoreBytes(coreInput, profileInput, options) {
   const core = bytes(coreInput,CORE_LIMIT), profileRaw = bytes(profileInput,1048576);
   const {representationIndex:index,duration} = options || {};
   need(Number.isSafeInteger(index) && index >= 0, 'Explicit representation index required');
   need(typeof duration === 'number' && Number.isFinite(duration) && duration > 0, 'Positive finite duration required');
   const doc = parse(core), profile = parse(profileRaw);
-  need(object(doc) && !own(doc,'org.opensmell.experimental.observation-core-export'), 'Observation-export consistency requires Python; revalidation is not bypassed');
+  need(object(doc), 'Core object required');
+  validateObservationExport(doc);
   const inspection = await inspectCoreBytes(core);
   need(inspection.report.status !== 'rejected', 'Core envelope/quantitative content rejected');
   const selected = doc.odor.representations[index];

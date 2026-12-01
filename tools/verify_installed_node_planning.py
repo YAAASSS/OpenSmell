@@ -96,8 +96,74 @@ def main():
         run([*python_cli,'lifecycle-trial',bad,'--software-command-json',json.dumps(spy),'--expected-device-id','opensmell-local-simulator-001','--output',output/'stale.json'],1)
         assert not flag.exists()
         for name in ('node-0.json','node-1.json','node-trial.json'):shutil.copyfile(work/name,output/name)
+
+        # Installed Python cohort -> exported Core -> no-Python Node planning.
+        import hashlib
+        from copy import deepcopy
+        (work/'caller.csv').write_bytes((root/'examples/synthetic_keller.csv').read_bytes())
+        (work/'caller-source.json').write_bytes((root/'examples/synthetic_keller_source.json').read_bytes())
+        cohort=work/'cohort.osmell'
+        run([*python_cli,'import-keller-cohort',work/'caller.csv','--source',work/'caller-source.json','--rows','1','2','3','--output',cohort])
+        graph=json.loads(cohort.read_bytes())
+        observations=[r for r in graph['resources'] if r['type']=='observation']
+        for obs in observations:
+            for item in obs['results']:item['future']={'opaque':2**65+1,'float':1.0}
+        graph_raw=(json.dumps(graph,indent=3)+'\r\n').encode();cohort.write_bytes(graph_raw)
+        exports=[]
+        for i,obs in enumerate(observations[:2]):
+            selected=next(j for j,r in enumerate(obs['results']) if r['scheme']['id']=='org.opensmell.perceptual.measurements')
+            core_file=work/f'export-{i}.osmell'
+            run([*python_cli,'export-observation-core',cohort,'--observation-id',obs['id'],'--result-index',str(selected),'--odor-id',f'urn:caller:{i}','--output',core_file])
+            exported=json.loads(core_file.read_bytes());measurements=exported['odor']['representations'][0]['data']['measurements']
+            explicit=json.loads((root/'examples/offline_perceptual_profile.json').read_bytes())
+            if i==1:explicit['bindings']=explicit['bindings'][:2]
+            bound={b['property'] for b in explicit['bindings']}
+            explicit['org.opensmell.experimental.core-perceptual-policy']={'version':'0.1','normalization':'value-minus-min-over-range',
+                'measurements':[{k:deepcopy(v) for k,v in m.items() if k in {'property','unit','scale'}} for m in measurements if m['property'] in bound]}
+            profile_file=work/f'export-profile-{i}.json';profile_file.write_text(json.dumps(explicit))
+            plan_file=work/f'export-plan-{i}.json'
+            export_args=[*cli_command,core_file,'--representation-index','0','--profile',profile_file,'--duration','5','--output',plan_file]
+            run(export_args,environment=cli_env)
+            py_plan=work/f'export-python-{i}.json';run([*python_cli,'plan-core',core_file,'--representation-index','0','--profile',profile_file,'--duration','5','--output',py_plan])
+            artifact=json.loads(plan_file.read_bytes());reference=json.loads(py_plan.read_bytes())
+            assert artifact['plan']==reference['plan'] and artifact['source']['document']==reference['source']['document']
+            retained=base64.b64decode(artifact['source']['document']['org.opensmell.experimental.core-perceptual-selection']['source']['data'])
+            assert retained==core_file.read_bytes()
+            snapshot=json.loads(retained)['org.opensmell.experimental.observation-core-export']['source']
+            assert base64.b64decode(snapshot['data'])==graph_raw
+            assert artifact['source']['document']['resources'][0]['core_representation_context']['org.opensmell.experimental.observation-result-context']['future']['opaque']==2**65+1
+            if i==0:
+                software=list(software_args);software[2]=core_file;software[3]=profile_file;software[-1]=output/'export-node-software'
+                assert json.loads(run(software,environment=node_env))['status']=='passed'
+                # Hash-consistent source mutations in unprojected known fields:
+                # only full graph validation catches these, projection remains equal.
+                for name,change in [('context',lambda g:g['resources'].__setitem__(next(j for j,r in enumerate(g['resources']) if r['type']=='observation'),{**obs,'context':[]})),
+                                    ('molecule',lambda g:next(r for r in g['resources'] if r['type']=='org.opensmell.molecule').update(identifiers=[],smiles=None)),
+                                    ('duplicate',lambda g:g['resources'].append(deepcopy(g['resources'][0])))]:
+                    bad=deepcopy(exported);g=deepcopy(graph);change(g);raw=json.dumps(g).encode();digest=hashlib.sha256(raw).hexdigest()
+                    bad['org.opensmell.experimental.observation-core-export']['source'].update(data=base64.b64encode(raw).decode(),sha256=digest,byte_count=len(raw))
+                    bad['odor']['representations'][0]['provenance']['source_graph_sha256']=digest
+                    bad_file=work/f'bad-export-{name}.osmell';bad_file.write_text(json.dumps(bad))
+                    args=list(export_args);args[1]=bad_file;args[-1]=output/f'bad-{name}'
+                    run(args,1,environment=cli_env);assert not Path(args[-1]).exists()
+                    spyargs=list(software);spyargs[2]=bad_file;spyargs[5]=spycommand;spyargs[-1]=output/f'bad-software-{name}'
+                    run(spyargs,1,environment=node_env);assert not spyflag.exists() and not Path(spyargs[-1]).exists()
+                stale=deepcopy(exported);stale['odor']['representations'][0]['data']['measurements'][0]['value']=99
+                bad_file=work/'stale-export.osmell';bad_file.write_text(json.dumps(stale))
+                args=list(export_args);args[1]=bad_file;args[-1]=output/'stale-export-plan'
+                run(args,1,environment=cli_env);assert not Path(args[-1]).exists()
+            shutil.copyfile(core_file,output/core_file.name);shutil.copyfile(plan_file,output/plan_file.name)
+            exports.append((plan_file,profile_file,core_file))
+        cohort.unlink();(work/'caller.csv').unlink();(work/'caller-source.json').unlink()
+        for plan_file,profile_file,core_file in exports:
+            caps_file=work/'export-caps.json';caps_file.write_text(json.dumps(json.loads(profile_file.read_bytes())['capabilities']))
+            profile_file.unlink();core_file.unlink()
+            run([*python_cli,'encode-frame',plan_file,'--capabilities',caps_file,'--output',output/(plan_file.stem+'-frame.json')])
+            completed=json.loads(run([*python_cli,'lifecycle-trial',plan_file,'--software-command-json',json.dumps(command),'--expected-device-id','opensmell-local-simulator-001','--output',output/(plan_file.stem+'-lifecycle.json')]))
+            assert completed['status']=='passed'
+
         result.update(result='passed',installed_packed_node=True,node_planning_no_python_or_child=True,cjs_esm_cli=True,installed_bin_executed=os.name!='nt',
-            exact_core_bytes=True,odd_unsafe_opaque_integer_retained=True,python_projection_plan_equal=True,
+            observation_export_node_planning=True,hash_consistent_invalid_graph_no_child=True,exact_core_bytes=True,odd_unsafe_opaque_integer_retained=True,python_projection_plan_equal=True,
             projection_digest_scope='Different declared JSON serialization digests; original Core/profile byte hashes equal',
             standalone_node_software=['completed','stopped','unknown'],standalone_collision_invalid_no_child=True,originals_removed=True,sequence=['completed','completed'],lifecycle=['completed','stopped','unknown'],
             output_collision_preserved=True,unsupported_selection_no_output=True,stale_projection_no_process=True)

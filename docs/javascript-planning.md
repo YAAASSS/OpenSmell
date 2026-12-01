@@ -51,12 +51,47 @@ differ for equivalent projection objects; original Core/profile byte hashes and
 semantic projection/commands agree. Python's boundary recomputes consistency,
 not authentication of these declarations. No new normative hash contract.
 
-Retained `org.opensmell.experimental.observation-core-export` inputs refuse in
-this first slice because Node does not recompute their source graph convention.
-Use Python for those inputs. No stripping/guessing occurs. Other unknown source
-representations/fields remain in the original byte snapshot. Core4MiB/profile1MiB/
-artifact8MiB, depth64/numeric-token4300 and framing/live bounds are independent;
-no global limits are raised. This is a conservative subset, not full registry parity.
+## Retained observation exports
+
+The same installed planner now accepts Core exported by the installed Python
+`export-observation-core` command. It validates canonical Base64, the retained
+exact graph byte count/hash (2MiB bound), graph0.1 envelope, unique resource IDs
+and all registered structural contracts: unversioned stimulus/target/observation,
+Molecule0.1 and Annotation0.1. Unknown types/versions, result schemes and extensions
+stay opaque, as in Python's interchange registry. Structural references may be
+unresolved; this does not authenticate identity or provenance. Molecule identifiers
+and opaque SMILES are not chemical verification. Annotation/result payloads are
+not interpreted merely because their containers are recognized.
+
+Node selects the declared recognized Observation/result and validates the selected
+quantitative measurements under its conservative numeric subset. It reconstructs
+and compares the **entire** expected Core export, including metadata, provenance,
+result context, operation and limits. A changed known field in an unrelated graph
+resource refuses even if source hashes were recalculated. Unknown source fields
+remain retained. JSON integer values compare exactly; float values compare in
+binary64 with integer/float distinction, matching Python's JSON value model.
+Outer key order and equivalent float spellings may differ without losing original
+Core/graph bytes. Hash consistency is not authentication.
+
+```sh
+opensmell export-observation-core cohort.osmell --observation-id YOUR_OBSERVATION_ID --result-index 0 --odor-id urn:caller:odor --output selected.osmell
+opensmell-plan-core-js selected.osmell --representation-index 0 --profile explicit-profile.json --duration 5 --output node-plan.json
+```
+
+The caller must supply a profile matching the selected measurements' properties,
+unit presence, scales, normalization, capabilities and duration. No profile, result
+or chemical identity is inferred. Then use the ordinary frame/lifecycle boundary
+or the explicit standalone Node software example below. The entire original graph
+is retained inside Core inside the plan, so separate source paths can be removed.
+Missing/unmeasured results refuse rather than becoming zero. See
+[observation export](observation-core.md) for initial selection and source recovery.
+
+The graph cohort/CSV extensions remain declarations: just like Python's export
+boundary, this validates graph structure and export consistency, **not** a cohort
+re-import, empirical truth, source license authenticity or inferred equivalence.
+Use `extract-keller-source` for the separate cohort recomputation. No global limit,
+Core contract, wire protocol or RFC maturity changes. Existing Core4MiB/profile1MiB/
+artifact8MiB, depth64/token4300 bounds remain; browser inspection stays unchanged.
 
 ## Reproduce the actual installed interop proof
 
@@ -65,6 +100,8 @@ node tools/test_node_core_planning.cjs
 python -m build --wheel
 python -m tools.verify_installed_node_planning dist/opensmell-0.1.0-py3-none-any.whl --output /new/node-planning-proof
 ```
+
+The proof also imports a supplied synthetic cohort with installed Python, exports two selected results, and runs Node planning with no Python/child planning. It checks exact nested graph/Core bytes and an odd opaque integer, same Python projection/plan, Node completion/Stop/unknown, original-path removal, Python frames/lifecycle, and hash-consistent invalid-context/molecule/duplicate refusals before output or process.
 
 The proof packs/installs the real dependency-free Node package outside checkout,
 uses CJS/ESM/CLI with no executables on PATH and child-process methods forbidden,
@@ -75,7 +112,7 @@ mutated retained projection/no-child refusal are recorded. Python verification
 inherits build dependencies, not a new clean Python closure claim. CI retains
 these real artifacts with the existing portable proof, without new workflows.
 
-Exit: close this first Node quantitative planning slice after installed/CI proof.
+Exit: close retained observation-export planning after installed cohort/export/Node/software/Python proof.
 SDK/format, data, hardware and adoption remain distinct whole-kit axes; human
 hardware/olfactory and independent adoption remain unobserved.
 
