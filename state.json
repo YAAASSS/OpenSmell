@@ -2,7 +2,11 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-11-30",
   "last_processed_main_sha": "e98c1904bcebb0d48ec5d9ae5304bf084bde3f2f",
-  "lease": null,
+  "lease": {
+    "owner": "node-export-1796101548273-9f49eb52c1d0f",
+    "acquired_at": "2026-12-01T05:05:48.273Z",
+    "expires_at": "2026-12-01T09:05:48.273Z"
+  },
   "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
@@ -518,7 +522,7 @@
     "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included.",
     "next": "Close standalone installed Node Core-to-software walkthrough (#58) after exact-head CI, identical main tree, installed/extracted kit proof and Monday handoff. Do not refine client diagnostics or add planner catalogs by default. Next whole-kit SDK/data gap: retained observation-export Core is refused by Node planner. Read experimental/observation_core.py export/revalidation, core_planning.py, interchange registry and JS reader validation; implement graph byte hash/length/selection/full projection recomputation and required graph/result validation, or explicit unsupported refusal. Never strip the export convention. Exit actual installed Python cohort -> export-observation-core -> installed packed Node plan without Python/child planning -> independent Node software client and normal Python frame/lifecycle after originals removed, preserving opaque exact data and refusing stale/hash-consistent invalid inputs before output/transport. Physical electrical/olfactory evidence and independent adoption remain unobserved; keep hardware/manual/adoption as distinct whole-kit axes."
   },
-  "session_slot": null,
+  "session_slot": "2026-12-01T06:00",
   "last_completed_slot": "2026-11-30T18:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
