@@ -11,7 +11,8 @@
     "branch": "feat/node-dossier-20261201",
     "commit": "431cf44c802a5898cc6b1780f7bd159f986669dd",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/60",
-    "next_action": "Final source and installed proof pass, final proof summary now records actual Stop receipt states (late completion remains distinct). Wait exact final-head CI, merge/main proof, handoff/release. No product mutations beyond reviewed dossier slice."
+    "merged_main_sha": "c2d0b688a77b6f7d32ac7b4219889d606024bc2d",
+    "next_action": "Merged after18 final exact-head successful checks; main tree verified; rebuilt-wheel installed dossier proof passes. Finish post-main extracted kit guide recipe and offline check, durable handoff and release. Next native source dry-load bench integration, no physical access."
   },
   "last_result": {
     "session_kind": "scheduled",
