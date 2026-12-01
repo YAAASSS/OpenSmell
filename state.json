@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/node-dossier-20261201",
-    "commit": "d87d35ba2625689eb1599b3b209c4588141cc08b",
+    "commit": "8d525ea41b73a802133ab3ee2d3464e313b4010f",
     "pr": "https://github.com/YAAASSS/OpenSmell/pull/60",
-    "next_action": "Installed Node dossier proof and old reader proof pass; finish regression/kit/error tests and exact-head CI, review, merge/main proof, handoff/release. Scope Core quantitative projection dossiers0.1/0.2; unsupported sources refuse."
+    "next_action": "Final installed dossier proof passes including callbacks and completion/Stop race; 2670 Python and65 planner cases pass; old packed reader inventory17files passes. Build/execute extracted normal kit walkthrough, final CI and merge/main proof, handoff/release."
   },
   "last_result": {
     "session_kind": "scheduled",
