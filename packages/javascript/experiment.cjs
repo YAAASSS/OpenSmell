@@ -101,9 +101,8 @@ async function prepare(directory) {
     need(object(a.plan)&&Array.isArray(a.plan.commands),'Plan commands required');
     a.plan.commands.forEach(c=>number(c.channel,'command.channel',true));
     need(numericSame(a.request,recomputed.request)&&numericSame(a.plan,recomputed.plan),'Plan/request differs from recomputed mapping');
-    const asFloat=n=>new NumericToken(Number.isInteger(n)?n.toFixed(1):n.toString());
-    const normalized=JSON.parse(encode(recomputed.plan));
-    const frame={protocol_version:'0.1',type:'render',duration:asFloat(duration),commands:normalized.commands.map(c=>({channel:new NumericToken(String(c.channel)),intensity:asFloat(c.intensity)}))};
+    const asFloat=n=>new NumericToken(Object.is(n,-0)?'-0.0':Number.isInteger(n)?n.toFixed(1):n.toString());
+    const frame={protocol_version:'0.1',type:'render',duration:asFloat(number(a.plan.duration,'frame duration')),commands:a.plan.commands.map(c=>({channel:new NumericToken(String(number(c.channel,'frame channel',true))),intensity:asFloat(number(c.intensity,'frame intensity'))}))};
     need(Buffer.byteLength(pyCompact(frame))<=1024,'Prepared plan exceeds existing1024-byte frame bound');
     const expectedTrial={ordinal:parse(Buffer.from(String(i+1))),record,table_sha256:sha(inputs['trials.csv'])};
     need(same(a[TRIAL],expectedTrial),'Plan trial/table binding mismatch');

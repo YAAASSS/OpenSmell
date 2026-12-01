@@ -58,6 +58,12 @@ bundle=json.dumps(profiles,indent=3,ensure_ascii=True).encode()
 prepare_experiment_profiles(table,graph_raw,bundle,'original')
 shutil.move('original','moved dossier');load_prepared_experiment('moved dossier')
 prepare_experiment(table,graph_raw,json.dumps(profile).encode(),'shared')
+ordinary={'format':graph['format'],'version':'0.1','resources':[{'id':'ordinary','type':'observation','stimulus':{'resource_id':'unresolved'},'results':[{'scheme':graph['resources'][0]['scheme'],'data':graph['resources'][0]['data']}]}]}
+prepare_experiment(table.replace(subject.encode(),b'ordinary'),json.dumps(ordinary).encode(),json.dumps(profile).encode(),'graph-only')
+load_prepared_experiment('graph-only')
+import os
+if os.name!='nt':
+ shutil.copytree('moved dossier','symlink');Path('symlink/plan-003.json').unlink();Path('symlink/plan-003.json').symlink_to('../moved dossier/plan-003.json')
 # Extra passive root metadata, including a large odd integer, remains retained.
 m=Path('moved dossier/experiment.json');d=json.loads(m.read_bytes());d['org.example.future']={'odd':2**65+1};m.write_text(json.dumps(d,indent=2))
 for name,modify in [
@@ -97,10 +103,11 @@ const {loadPreparedExperiment,runPreparedExperiment}=require('@opensmell/graph-r
  assert.deepEqual(Buffer.from(x.plans[0]),fs.readFileSync('moved dossier/plan-001.json'));
  const before=x.plans[0][0];x.plans[0][0]=0;assert.equal((await loadPreparedExperiment('moved dossier')).plans[0][0],before);
  await loadPreparedExperiment('shared');
- for(const name of ['stale','float-channel','profile','source','trial','request','path','hash']){
+ const invalid=['stale','float-channel','profile','source','trial','request','path','hash','graph-only'];if(fs.existsSync('symlink'))invalid.push('symlink');
+ for(const name of invalid){
    let calls=0;await assert.rejects(runPreparedExperiment(name,async()=>{calls++;throw Error('must not connect')},{expectedDeviceId:'opensmell-node-simulator-001'}));assert.equal(calls,0);
  }
- console.log(JSON.stringify({preflight:'passed',invalid_before_factory:8,shared_and_per_trial:true}));
+ console.log(JSON.stringify({preflight:'passed',invalid_before_factory:invalid.length,shared_and_per_trial:true}));
 })().catch(e=>{console.error(e);process.exitCode=1;});
 ''')
         node_env={**env,'PATH':str(work/'no-python-on-path')}
@@ -150,7 +157,7 @@ const {runPreparedExperiment}=require('@opensmell/graph-reader/experiment');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 ''')
         run([node,work/'stop.cjs',node,work/'device.cjs',output/'stop-renders.log',output/'stop.json'],environment=node_env)
-        result.update(result='passed',installed_python_preparation=True,installed_packed_node_no_python=True,shared_per_trial=True,cjs_esm_cli=True,invalid_before_factory=8,
+        result.update(result='passed',installed_python_preparation=True,installed_packed_node_no_python=True,shared_per_trial=True,cjs_esm_cli=True,invalid_before_factory=10 if os.name!='nt' else 9,
             completion=['completed']*3,stop=['completed','stopped','not_attempted'],refusal=['completed','rejected','not_attempted'],unknown=['completed','unknown','not_attempted'],
             exact_snapshots=True,original_paths_removed=True,collision_no_child=True,late_live_mismatch_no_render=True,callback_failure_scope=True,stop_completion_race_halts_tail=True)
         save();print(json.dumps(result,indent=2))
