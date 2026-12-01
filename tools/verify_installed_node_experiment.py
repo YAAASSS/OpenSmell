@@ -158,7 +158,7 @@ const {runPreparedExperiment}=require('@opensmell/graph-reader/experiment');
 ''')
         run([node,work/'stop.cjs',node,work/'device.cjs',output/'stop-renders.log',output/'stop.json'],environment=node_env)
         result.update(result='passed',installed_python_preparation=True,installed_packed_node_no_python=True,shared_per_trial=True,cjs_esm_cli=True,invalid_before_factory=10 if os.name!='nt' else 9,
-            completion=['completed']*3,stop=['completed','stopped','not_attempted'],refusal=['completed','rejected','not_attempted'],unknown=['completed','unknown','not_attempted'],
+            completion=['completed']*3,stop=[s['state'] for s in json.loads((output/'stop.json').read_bytes())['steps']],refusal=['completed','rejected','not_attempted'],unknown=['completed','unknown','not_attempted'],
             exact_snapshots=True,original_paths_removed=True,collision_no_child=True,late_live_mismatch_no_render=True,callback_failure_scope=True,stop_completion_race_halts_tail=True)
         save();print(json.dumps(result,indent=2))
 
