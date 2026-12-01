@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-01T05:05:48.273Z",
     "expires_at": "2026-12-01T09:05:48.273Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/node-export-planning-20261201",
+    "commit": "4dcbf708236f5dcf299af288bc169e27789a9aab",
+    "pr": "https://github.com/YAAASSS/OpenSmell/pull/59",
+    "next_action": "Final installed export proof/kit compatibility and exact-head CI; review then merge/verify main and persist handoff. 61 Node cases and actual installed cohort-export-Node/Python proofs pass."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-11-30T18:00",
