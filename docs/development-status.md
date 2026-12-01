@@ -5,6 +5,20 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Retained observation-export planning in Node — 2026-12-01
+
+The standalone installed Node software walkthrough (#58) is closed; main CI is
+10/10 green. The next SDK/data slice accepts exported quantitative observations
+through the normal installed Node planner, reconstructing the entire reserved
+export from a structurally validated exact source graph. Unknowns remain opaque;
+this is not cohort CSV re-import/authentication or measured outcome validation.
+Exit: actual installed Python cohort/export -> packed installed Node planning on
+Node-only PATH/no-child guard -> same Python plan/projection, exact nested source
+bytes and odd opaque integers -> explicit Node software receipts and normal Python
+frames/lifecycle after original paths removed; stale export/hash-consistent invalid
+known graph fields refuse before output/transport. Close this interoperability gap
+after proof. No planner catalog, diagnostics chain or physical compatibility claim.
+
 ## Standalone Node planning and software cycle — 2026-11-30 evening
 
 Node planning (#57) is merged; its exact-head18 checks and main10 checks passed.
