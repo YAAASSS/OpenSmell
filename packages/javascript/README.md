@@ -173,3 +173,14 @@ re-import or source authentication. See the [retained-export guide](../../docs/j
 The reader's conservative envelope/content checks also apply; this is not full
 Python registry parity or a browser planner. No stable RFC/protocol change,
 physical output, calibrated mapping or independent adoption is claimed.
+
+## Prepared quantitative experiments (Node-only, experimental)
+
+The @opensmell/graph-reader/experiment subpath exports CJS/ESM loadPreparedExperiment
+and runPreparedExperiment. The installed opensmell-run-experiment-js command
+uses both private SDKs with an explicitly chosen trusted software command.
+Core quantitative projection dossiers0.1/0.2 are fully preflighted before any
+client factory. Other dossier source conventions refuse. Exact snapshots and
+trial IDs are retained; Stop/refusal/unknown halts the tail. No Python consumer
+runtime, physical device or new protocol is implied. See the
+[installed consumer guide](https://github.com/YAAASSS/OpenSmell/blob/main/docs/javascript-experiment.md).

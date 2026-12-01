@@ -22,11 +22,17 @@
       "types": "./planning.d.ts",
       "import": "./planning.mjs",
       "require": "./planning.cjs"
+    },
+    "./experiment": {
+      "types": "./experiment.d.ts",
+      "import": "./experiment.mjs",
+      "require": "./experiment.cjs"
     }
   },
   "bin": {
     "opensmell-inspect-js": "./cli.cjs",
-    "opensmell-plan-core-js": "./plan-cli.cjs"
+    "opensmell-plan-core-js": "./plan-cli.cjs",
+    "opensmell-run-experiment-js": "./experiment-cli.cjs"
   },
   "files": [
     "index.cjs",
@@ -39,7 +45,12 @@
     "planning.cjs",
     "planning.mjs",
     "planning.d.ts",
-    "plan-cli.cjs"
+    "plan-cli.cjs",
+    "json.cjs",
+    "experiment.cjs",
+    "experiment.mjs",
+    "experiment.d.ts",
+    "experiment-cli.cjs"
   ],
   "repository": {
     "type": "git",

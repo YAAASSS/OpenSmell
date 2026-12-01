@@ -1646,6 +1646,11 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The installed [Node quantitative dossier consumer](docs/javascript-experiment.md)
+checks moved Python-prepared Core quantitative dossiers and runs them through an
+explicit software client without Python in the Node consumer, retaining trial IDs
+and original bytes and halting the tail on Stop/refusal/uncertainty.
+
 The installed [Node quantitative planner](docs/javascript-planning.md) compiles
 one explicit Core perceptual selection to normal offline-plan bytes without
 Python, preserving original source/provenance and checked by Python's existing

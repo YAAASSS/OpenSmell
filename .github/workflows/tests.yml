@@ -82,6 +82,7 @@ jobs:
       - name: Verify installed explicit Core planning path
         run: |
           python -m tools.verify_installed_core_plan dist/opensmell-0.1.0-py3-none-any.whl --evidence-directory dist/core-plan-proof
+          python -m tools.verify_installed_node_experiment dist/opensmell-0.1.0-py3-none-any.whl --output dist/core-plan-proof/node-experiment
           python -m tools.verify_installed_node_planning dist/opensmell-0.1.0-py3-none-any.whl --output dist/core-plan-proof/node-planning
           python -m tools.verify_installed_keller_cohort dist/opensmell-0.1.0-py3-none-any.whl --output dist/core-plan-proof/keller-cohort
           python -m tools.verify_installed_csv_selection dist/opensmell-0.1.0-py3-none-any.whl --output dist/core-plan-proof/csv-selection
