@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-01T17:00:27.362Z",
     "expires_at": "2026-12-01T21:00:27.362Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/node-dossier-20261201",
+    "commit": "d87d35ba2625689eb1599b3b209c4588141cc08b",
+    "pr": "https://github.com/YAAASSS/OpenSmell/pull/60",
+    "next_action": "Installed Node dossier proof and old reader proof pass; finish regression/kit/error tests and exact-head CI, review, merge/main proof, handoff/release. Scope Core quantitative projection dossiers0.1/0.2; unsupported sources refuse."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-01T06:00",
