@@ -120,6 +120,7 @@ const {loadPreparedExperiment,runPreparedExperiment}=require('@opensmell/graph-r
             assert [s['trial_id'] for s in report['steps']]==['first','second','third']
             assert base64.b64decode(report['prepared_experiment']['manifest']['data'])==(work/'moved dossier/experiment.json').read_bytes()
             assert base64.b64decode(report['prepared_experiment']['retained_inputs']['source.osmell']['data'])==(work/'moved dossier/source.osmell').read_bytes()
+            assert base64.b64decode(report['prepared_experiment']['retained_inputs']['profiles.json']['data'])==(work/'moved dossier/profiles.json').read_bytes()
             assert base64.b64decode(report['steps'][0]['input']['data'])==(work/'moved dossier/plan-001.json').read_bytes()
             assert len(log.read_text().splitlines())==(3 if mode=='complete' else 2)
         spy=output/'must-not-launch';spy_command=json.dumps([str(node),'-e',"require('node:fs').writeFileSync("+json.dumps(str(spy))+",'bad')"])
@@ -139,12 +140,19 @@ const {runPreparedExperiment}=require('@opensmell/graph-reader/experiment');
  fs.writeFileSync(out,JSON.stringify(r));
  const live=await runPreparedExperiment('live',()=>LifecycleClient.connect(new ProcessTransport([node,device,'complete',log+'.live']),{expectedDeviceId:'opensmell-node-simulator-001'}),{expectedDeviceId:'opensmell-node-simulator-001'});
  if(live.status!=='incompatible'||fs.existsSync(log+'.live'))throw Error('Late live mismatch sent a render');
+ const connect=suffix=>()=>LifecycleClient.connect(new ProcessTransport([node,device,'complete',log+suffix]),{expectedDeviceId:'opensmell-node-simulator-001'});
+ const pending=await runPreparedExperiment('moved dossier',connect('.pending'),{expectedDeviceId:'opensmell-node-simulator-001',onProgress:r=>{if(r.steps[1].state==='pending')throw Error('deliberate persistence failure before second send');}});
+ if(pending.status!=='incomplete'||pending.steps[1].state!=='not_attempted'||pending.steps[1].execution||fs.readFileSync(log+'.pending','utf8').trim()!=='1')throw Error('Pending callback misattributed prior execution');
+ const accepted=await runPreparedExperiment('moved dossier',connect('.accepted'),{expectedDeviceId:'opensmell-node-simulator-001',onProgress:r=>{if(r.steps[0].state==='accepted')throw Error('deliberate persistence failure after acceptance');}});
+ if(accepted.status!=='unknown'||accepted.steps[0].state!=='unknown'||accepted.steps[1].state!=='not_attempted')throw Error('Accepted callback falsely completed');
+ const raced=await runPreparedExperiment('moved dossier',async()=>{const c=await connect('.race')();const stop=c.stop.bind(c);c.stop=async id=>{await new Promise(r=>setTimeout(r,1100));return stop(id);};return c;},{expectedDeviceId:'opensmell-node-simulator-001',stopRequested:r=>r.steps[1].state==='accepted'});
+ if(raced.status!=='stopped'||raced.steps[1].state!=='completed'||raced.steps[2].state!=='not_attempted')throw Error('Stop race sent tail or rewrote observed completion');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 ''')
         run([node,work/'stop.cjs',node,work/'device.cjs',output/'stop-renders.log',output/'stop.json'],environment=node_env)
         result.update(result='passed',installed_python_preparation=True,installed_packed_node_no_python=True,shared_per_trial=True,cjs_esm_cli=True,invalid_before_factory=8,
             completion=['completed']*3,stop=['completed','stopped','not_attempted'],refusal=['completed','rejected','not_attempted'],unknown=['completed','unknown','not_attempted'],
-            exact_snapshots=True,original_paths_removed=True,collision_no_child=True,late_live_mismatch_no_render=True)
+            exact_snapshots=True,original_paths_removed=True,collision_no_child=True,late_live_mismatch_no_render=True,callback_failure_scope=True,stop_completion_race_halts_tail=True)
         save();print(json.dumps(result,indent=2))
 
 

@@ -1,14 +1,30 @@
-/** Experimental Node-only Core quantitative dossier subset; no transport in load. */
-export interface PreparedExperiment {
-  trials: Array<{ordinal:number;trial_id:string;record:Record<string,string>;plan_file:string}>;
-  totalRequestedDuration: number;
-  context: unknown;
-  plans: Uint8Array[];
+/** Experimental Node-only Core quantitative dossier subset. */
+export interface Snapshot {encoding:'base64';data:string;sha256:string;byte_count:number}
+export interface Trial {ordinal:number;trial_id:string;record:Record<string,string>;plan_file:string}
+export interface Execution {request_id:string;execution_id:string|null;state:'accepted'|'running'|'completed'|'stopped'|'rejected'|'unknown';[key:string]:unknown}
+export interface Plan {duration:number;commands:Array<{channel:number;intensity:number}>;extra?:unknown}
+export interface ExperimentClient {
+  readonly deviceId:string;
+  readonly capabilities:{min_duration:number;max_duration:number;channels:Array<{channel:number;min_intensity:number;max_intensity:number}>};
+  readonly execution:Execution|null;
+  render(plan:Plan,options:{requestId:string}):Promise<Execution>;
+  status(id:string|null):Promise<Execution>;
+  stop(id:string|null):Promise<Execution>;
+  close():void;
 }
+export interface Context {manifest:Snapshot;retained_inputs:Record<string,Snapshot>;trial_order:Trial[]}
+export interface PreparedExperiment {trials:Trial[];totalRequestedDuration:number;context:Context;plans:Uint8Array[]}
+export interface ExperimentReport {
+  format:'org.opensmell.experimental.node-experiment';version:'0.1';experimental:true;physical_validation:false;
+  status:string;stop_requested:boolean;scope:string;detail?:string;capabilities?:ExperimentClient['capabilities'];
+  prepared_experiment:Context;
+  steps:Array<Trial & {input:Snapshot;state:string;request_id?:string;execution?:Execution|null}>;
+}
+/** Passive regular-file snapshots only; no client or transport. */
 export function loadPreparedExperiment(directory:string):Promise<PreparedExperiment>;
-/** Explicit trusted factory returns the installed LifecycleClient contract. */
-export function runPreparedExperiment(directory:string,connect:()=>Promise<unknown>,options:{
+/** All trials preflight before an explicit trusted, lazy LifecycleClient factory. */
+export function runPreparedExperiment(directory:string,connect:()=>Promise<ExperimentClient>,options:{
   expectedDeviceId:string;
-  onProgress?:(report:any)=>void|Promise<void>;
-  stopRequested?:(report:any)=>boolean|Promise<boolean>;
-}):Promise<any>;
+  onProgress?:(report:ExperimentReport)=>void|Promise<void>;
+  stopRequested?:(report:ExperimentReport)=>boolean|Promise<boolean>;
+}):Promise<ExperimentReport>;

@@ -52,6 +52,36 @@ the runner's private plans. Callbacks receive independent report copies. The cal
 owns progress persistence. Client factories are trusted, lazy choices and must
 return the installed LifecycleClient contract.
 
+## Prepare a first kit dossier with the installed Python SDK
+
+From the extracted kit root with its Python SDK installed, this complete example
+uses the declared quantitative fixture and explicit policies. It only prepares:
+
+    import csv, io, json
+    from copy import deepcopy
+    from pathlib import Path
+    from opensmell.experimental.core_planning import project_core_selection
+    from opensmell.experimental.experiment import prepare_experiment_profiles
+
+    graph, resource_id = project_core_selection(Path('data/core_perceptual_only.osmell').read_bytes(), 0)
+    first = json.loads(Path('data/core_perceptual_profile.json').read_bytes())
+    second = deepcopy(first)
+    second['bindings'][0]['channel'] = 2
+    second['bindings'][2]['channel'] = 0
+    table = io.StringIO(newline='')
+    writer = csv.writer(table)
+    writer.writerow(['trial_id', 'resource_id', 'duration', 'caller_note'])
+    writer.writerow(['first', resource_id, '.1', 'explicit first policy'])
+    writer.writerow(['second', resource_id, '.1', 'explicit swapped channels'])
+    bundle = {'format':'org.opensmell.experimental.trial-profiles', 'version':'0.1',
+              'profiles':{'first':first, 'second':second}}
+    prepare_experiment_profiles(table.getvalue().encode(), json.dumps(graph).encode(),
+                                json.dumps(bundle).encode(), 'node-dossier')
+
+Move node-dossier into the Node project and use the CLI above with that directory.
+The original fixture/profile paths are no longer needed. Channel choices are
+illustrative application policies, not calibrated odor mappings.
+
 ## What is checked and observed
 
 Fixed regular filenames only; exact manifest inventory, byte counts and hashes;
@@ -67,7 +97,10 @@ during recomputation; **all** plans are checked against live software capabiliti
 before the first render, including a late incompatible channel. Each request uses
 a fresh ID, with the lifecycle SDK's consumed-ID/correlation/current-execution
 guards. Completion is polled; acceptance alone is not completion. Cooperative Stop,
-refusal or unknown link state halts later sends. No retry, reconnection, scheduler
+refusal or unknown link state halts later sends. A Stop arriving concurrently
+with observed completion still cancels the tail without relabeling that completed
+step as stopped. A callback failure before a send remains not_attempted; after
+acceptance, closing the link leaves that execution unknown. No retry, reconnection, scheduler
 or persistent exactly-once claim. Connection failure is incompatible/unknown
 software evidence, never measured physical execution.
 

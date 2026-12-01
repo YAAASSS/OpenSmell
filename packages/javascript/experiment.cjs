@@ -4,6 +4,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {randomUUID} = require('node:crypto');
+const {performance} = require('node:perf_hooks');
 const {own,NumericToken,object,string,need,sha,parse,encode,number,same} = require('./json.cjs');
 const {planCoreBytes} = require('./planning.cjs');
 const CORE = 'org.opensmell.experimental.core-perceptual-selection';
@@ -129,7 +130,7 @@ async function runPreparedExperiment(directory,connect,{expectedDeviceId,onProgr
   need(onProgress===undefined||typeof onProgress==='function','Progress callback required');
   need(stopRequested===undefined||typeof stopRequested==='function','Stop callback required');
   const p=await prepare(directory); // all source/profile/CSV/plan checks before factory
-  const report={format:'org.opensmell.experimental.node-experiment',version:'0.1',experimental:true,physical_validation:false,status:'incomplete',prepared_experiment:p.context,
+  const report={format:'org.opensmell.experimental.node-experiment',version:'0.1',experimental:true,physical_validation:false,status:'incomplete',stop_requested:false,prepared_experiment:p.context,
     scope:'Explicit trusted software client; observed software state is not measured odor',
     steps:p.plans.map(s=>({...s.trial,input:snapshot(s.bytes),state:'not_attempted'}))};
   const save=async()=>{if(onProgress)await onProgress(copy(report));};
@@ -144,10 +145,10 @@ async function runPreparedExperiment(directory,connect,{expectedDeviceId,onProgr
       active=i;const step=report.steps[i];step.request_id=randomUUID();step.state='pending';await save();
       let run=await client.render(p.plans[i].plan,{requestId:step.request_id});
       step.execution=run;step.state=run.state;await save();
-      const deadline=Date.now()+p.plans[i].plan.duration*1000+2000;let cancelled=false;
+      const deadline=performance.now()+p.plans[i].plan.duration*1000+2000;let cancelled=false;
       while(['accepted','running'].includes(run.state)){
         if(stopRequested&&await stopRequested(copy(report))){cancelled=true;report.stop_requested=true;run=await client.stop(run.execution_id);}
-        else if(Date.now()>deadline){client.close();run=client.execution;}
+        else if(performance.now()>deadline){client.close();run=client.execution;}
         else{await new Promise(r=>setTimeout(r,20));run=await client.status(run.execution_id);}
         step.execution=run;step.state=run.state;await save();
       }
