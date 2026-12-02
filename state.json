@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/core-selection-set-20261202",
-    "commit": "c635a19f800844bcc41158a560fc7c5c49c15bae",
+    "commit": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
-    "resume_action": "All local2697 tests,65 Node cases, final installed/native comparison and actual pinned publisher2500/2504 -> CH0.26/.39 proof pass. Check exact-head CI after packaged-guide update, merge and repeat main installed/native proof, save Work report, release."
+    "resume_action": "Final packaged guide has exact publisher command syntax. Runtime/code proofs pass; finish final exact-head CI, merge, repeat installed/native proof on main, save Work report, release."
   },
   "last_result": {
     "session_kind": "scheduled",
