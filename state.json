@@ -8,10 +8,14 @@
     "expires_at": "2026-12-02T09:02:13.806Z"
   },
   "open_work": {
-    "branch": "feat/node-native-dossier-20261202",
-    "commit": "ae7f34e5589ca292238d76768ec3f78dcec5c0e8",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/61",
-    "resume_action": "Verify Windows native compiler-runtime/Python-free PATH correction and all exact-head checks, merge and repeat extracted proof on main."
+    "branch": "feat/extracted-board-build-20261202",
+    "commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
+    "completed_in_session": {
+      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/61",
+      "main": "c538c0388ac99ae981190049081296602d558ea7"
+    },
+    "resume_action": "Verify actual extracted PlatformIO board compilation and exact-head CI, merge and repeat native proof on main. No flash."
   },
   "last_result": {
     "session_kind": "scheduled",
