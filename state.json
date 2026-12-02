@@ -8,11 +8,14 @@
     "expires_at": "2026-12-02T21:00:43.569Z"
   },
   "open_work": {
-    "branch": "feat/core-selection-set-20261202",
-    "commit": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
-    "merged_main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410",
-    "resume_action": "PR63 merged; exact tested tree matched. Finish clean main kit rebuild and installed/native + optional publisher proof, save final Work report, release without redoing feature work."
+    "branch": "fix/comparison-kit-links-20261202",
+    "commit": "7846678d0d9b20666759de42c7e93a594b68bd25",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/64",
+    "completed_feature": {
+      "pr": 63,
+      "main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410"
+    },
+    "resume_action": "Feature63 merged and post-main native/publisher proofs passed. Finish small demonstrated packaging-link correction PR, verify rebuilt archive and exact-head CI, merge, save Work, release."
   },
   "last_result": {
     "session_kind": "scheduled",
