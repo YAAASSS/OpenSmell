@@ -154,11 +154,14 @@ for row in json.loads(Path('new-publisher-cohort.osmell').read_bytes())['org.ope
     print(row['observation_id'])
 ```
 
-Pass those two IDs explicitly to prepare_comparison.py with
---cohort new-publisher-cohort.osmell, result indices1, caller odor IDs
-urn:caller:publisher:2500 and urn:caller:publisher:2504, the same
-profiles/comparison.json, --duration1 and a new output directory. The profile is
-a caller's illustrative rating0..100 -> CH0 policy, not a publisher hardware map.
+Pass those two printed IDs explicitly to the same passive recipe:
+
+```sh
+python prepare_comparison.py --cohort new-publisher-cohort.osmell --observation OBSERVATION_2500 1 urn:caller:publisher:2500 --observation OBSERVATION_2504 1 urn:caller:publisher:2504 --profile profiles/comparison.json --duration 1 --output new-publisher-comparison
+```
+
+Move and explicitly execute that dossier as above. The profile is a caller's
+illustrative rating0..100 -> CH0 policy, not a publisher hardware map.
 Expected A/B/A commands are0.26/0.39/0.26. The source CSV observed in this run has
 SHA256 `88971dd541694fdd94453b48e917c3c204b995062157baaa10a00aea364e773b`.
 
