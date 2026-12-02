@@ -11,7 +11,8 @@
     "branch": "feat/core-selection-set-20261202",
     "commit": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
-    "resume_action": "Final packaged guide has exact publisher command syntax. Runtime/code proofs pass; finish final exact-head CI, merge, repeat installed/native proof on main, save Work report, release."
+    "merged_main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410",
+    "resume_action": "PR63 merged; exact tested tree matched. Finish clean main kit rebuild and installed/native + optional publisher proof, save final Work report, release without redoing feature work."
   },
   "last_result": {
     "session_kind": "scheduled",
