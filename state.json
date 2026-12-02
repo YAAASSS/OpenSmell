@@ -2,7 +2,11 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-12-02",
   "last_processed_main_sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-  "lease": null,
+  "lease": {
+    "owner": "core-selection-set-1796230820659-c02137b246a42",
+    "acquired_at": "2026-12-02T17:00:43.569Z",
+    "expires_at": "2026-12-02T21:00:43.569Z"
+  },
   "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
@@ -620,7 +624,7 @@
     "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved.",
     "next": "SDK/data interoperability: make one portable quantitative experiment compare two explicitly selected observations with different CH0 commands, instead of repeating the same Core projection as in the now-closed native recipe. First inspect existing cohort/table/Core projection/dossier contracts and installed examples. If current APIs already support it safely, deliver the runnable installed selection-to-two-plan/native example rather than a new schema. Otherwise implement the smallest source-retaining API needed: caller-selected observations/profiles/durations, exact provenance/unknown values and missing-versus-zero retained, moved dossier, all late invalid trials refused before any send, normal installed execution and unknown/Stop tail guards. No person/chemical identity inference, calibration, property guesses or format/mapper catalog. Human electrical dry-load evidence is a separately authorized manual gate, still NOT RUN; do not flash or make physical commands autonomous. Do not redo PR61/62 or extend Explorer/native receipt diagnostics."
   },
-  "session_slot": null,
+  "session_slot": "2026-12-02T18:00",
   "last_completed_slot": "2026-12-02T06:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
