@@ -6,8 +6,9 @@ const path = require('node:path');
 const {randomUUID} = require('node:crypto');
 const {performance} = require('node:perf_hooks');
 const {own,NumericToken,object,string,need,sha,parse,encode,number,same} = require('./json.cjs');
-const {planCoreBytes} = require('./planning.cjs');
+const {planCoreBytes,_projectCoreSelection} = require('./planning.cjs');
 const CORE = 'org.opensmell.experimental.core-perceptual-selection';
+const CORES = 'org.opensmell.experimental.core-perceptual-selections';
 const TRIAL = 'org.opensmell.experimental.trial';
 const copy = x=>structuredClone(x);
 const id = x=>string(x) && x.trim() && Array.from(x).length <= 128;
@@ -72,17 +73,37 @@ function numericSame(a,b) {
   if(object(a)||object(b))return object(a)&&object(b)&&Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>own(b,k)&&numericSame(a[k],b[k]));
   return a===b;
 }
+// Validate the WHOLE composition independently of any selected trial/profile.
+async function selections(graph) {
+  need(object(graph) && !(own(graph,CORE) && own(graph,CORES)), 'Unambiguous Core projection required');
+  const multiple=own(graph,CORES),context=multiple?graph[CORES]:graph[CORE];
+  need(object(context)&&context.version==='0.1','Only explicit quantitative Core projections supported; no fallback');
+  const entries=multiple?context.selections:[context];
+  need(Array.isArray(entries)&&entries.length>=1&&entries.length<=16,'Require1..16 quantitative selections');
+  const projections=[],byId=new Map();let total=0;
+  for(const entry of entries){
+    need(object(entry)&&entry.version==='0.1'&&object(entry.source),'Explicit source selection required');
+    const source=entry.source,encoded=source.data;
+    need(source.encoding==='base64'&&typeof encoded==='string'&&encoded.length<=4*Math.ceil(4194304/3),'Bounded Core snapshot required');
+    const core=Buffer.from(encoded,'base64');total+=core.length;
+    need(core.toString('base64')===encoded&&total<=4194304&&number(source.byte_count,'Core byte_count',true)===core.length&&sha(core)===source.sha256,'Core snapshot integrity/combined4MiB mismatch');
+    const index=number(entry.representation_index,'representation_index',true);
+    const p=await _projectCoreSelection(core,index);
+    need(!byId.has(p.subject),'Duplicate selection; repeat its resource ID in trial CSV');
+    byId.set(p.subject,{core,index});projections.push(p.projection);
+  }
+  const expected=multiple?{format:'org.opensmell.experimental.generic-resource-graph',version:'0.1',
+    [CORES]:{version:'0.1',selections:projections.map(p=>p[CORE])},resources:projections.map(p=>p.resources[0])}:projections[0];
+  need(same(graph,parse(Buffer.from(encode(expected)))),'Source composition differs from complete exact selections');
+  return byId;
+}
 async function prepare(directory) {
   const root=fs.realpathSync(directory),manifestRaw=read(root,'experiment.json',1048576),m=parse(manifestRaw);
   need(object(m)&&m.format==='org.opensmell.experimental.prepared-experiment'&&['0.1','0.2'].includes(m.version)&&m.status==='prepared'&&m.execution==='not_attempted'&&m.experimental===true&&m.physical_validation===false,'Prepared experiment0.1/0.2 required');
   const profileName=m.version==='0.2'?'profiles.json':'profile.json';
   const inputs={'trials.csv':read(root,'trials.csv',65536),'source.osmell':read(root,'source.osmell',8*1048576),[profileName]:read(root,profileName,1048576)};
   const records=table(inputs['trials.csv']),graph=parse(inputs['source.osmell']),profiles=parse(inputs[profileName]);
-  need(object(graph)&&object(graph[CORE])&&graph[CORE].version==='0.1'&&object(graph[CORE].source),'Only explicit Core quantitative projection dossiers supported; no fallback');
-  const original=graph[CORE].source,raw=original.data;
-  need(original.encoding==='base64'&&typeof raw==='string'&&raw.length<=4*Math.ceil(4194304/3),'Bounded Core snapshot required');
-  const core=Buffer.from(raw,'base64');need(core.toString('base64')===raw&&core.length<=4194304&&number(original.byte_count,'Core byte_count',true)===core.length&&sha(core)===original.sha256,'Core snapshot integrity mismatch');
-  const index=number(graph[CORE].representation_index,'representation_index',true);
+  const sources=await selections(graph);
   if(m.version==='0.2')need(object(profiles)&&profiles.format==='org.opensmell.experimental.trial-profiles'&&profiles.version==='0.1'&&object(profiles.profiles)&&Object.keys(profiles.profiles).length===records.length&&Object.keys(profiles.profiles).every(id),'Explicit per-trial profile bundle required');
   const ids=new Set(),trials=[],plans=[],files={...inputs};let total=0,size=0;
   for(let i=0;i<records.length;i++) {
@@ -91,8 +112,9 @@ async function prepare(directory) {
     const duration=Number(text);need(Number.isFinite(duration)&&duration>0,'Positive duration required');total+=duration;need(total<=120,'Total duration exceeds120s');
     const selected=m.version==='0.2'?profiles.profiles[record.trial_id]:profiles;need(object(selected),'Explicit trial profile required');
     const profileRaw=m.version==='0.2'?Buffer.from(pyCompact(selected)):inputs[profileName];
-    const recomputed=parse(await planCoreBytes(core,profileRaw,{representationIndex:index,duration}));
-    need(same(graph,recomputed.source.document)&&record.resource_id===recomputed.request.resource_id,'Source graph/selection/trial binding mismatch');
+    const source=sources.get(record.resource_id);need(source,'Trial must select an explicit composed resource ID');
+    const recomputed=parse(await planCoreBytes(source.core,profileRaw,{representationIndex:source.index,duration}));
+    need(record.resource_id===recomputed.request.resource_id,'Source selection/trial binding mismatch');
     const name='plan-'+String(i+1).padStart(3,'0')+'.json',b=read(root,name,8*1048576);size+=b.length;need(size<=16*1048576,'Combined plans exceed16MiB');
     const a=parse(b);need(object(a),'Plan artifact object required');
     for(const [k,v]of Object.entries({format:'org.opensmell.experimental.offline-plan',version:'0.1',status:'planned',execution:'not_attempted',capability_basis:'supplied_profile_not_live_device'}))need(a[k]===v,'Unexecuted plan required: '+k);

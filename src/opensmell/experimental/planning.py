@@ -51,7 +51,8 @@ def plan_with_profile(
     if require_support is not None:
         require_support(capabilities)
     from .core_perceptual import SELECTION_KEY as CORE_PERCEPTUAL_KEY, map_core_perceptual
-    if CORE_PERCEPTUAL_KEY in graph.extra:
+    from .core_planning import SELECTIONS_KEY
+    if CORE_PERCEPTUAL_KEY in graph.extra or SELECTIONS_KEY in graph.extra:
         plan = map_core_perceptual(graph, request, profile, mapper)
     else:
         plan = mapper.map(graph, request)

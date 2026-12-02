@@ -1,4 +1,4 @@
-/** Experimental Node-only Core quantitative dossier subset. */
+/** Experimental Node-only Core quantitative (single or composed) dossier subset. */
 export interface Snapshot {encoding:'base64';data:string;sha256:string;byte_count:number}
 export interface Trial {ordinal:number;trial_id:string;record:Record<string,string>;plan_file:string}
 export interface Execution {request_id:string;execution_id:string|null;state:'accepted'|'running'|'completed'|'stopped'|'rejected'|'unknown';[key:string]:unknown}

@@ -3,7 +3,8 @@
 The locally packed JavaScript SDK adds a Node-only
 @opensmell/graph-reader/experiment CJS/ESM API and opensmell-run-experiment-js CLI.
 Both shared-profile prepared-experiment0.1 and per-trial-profile0.2 dossiers are
-supported **only for an explicit Core perceptual selection projection**.
+supported **only for an explicit Core perceptual selection projection or its
+revalidated quantitative composition**. See [two-observation comparison](quantitative-comparison.md).
 Semantic and ordinary graph-only dossiers refuse; no fallback or guessed mapping.
 Core/protocol/RFC versions are unchanged.
 

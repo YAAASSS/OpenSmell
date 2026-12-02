@@ -17,6 +17,7 @@ from .rendering import RenderRequest
 
 SELECTION_KEY = 'org.opensmell.experimental.core-semantic-selection'
 MAX_CORE_BYTES = 4 * 1048576
+SELECTIONS_KEY = 'org.opensmell.experimental.core-perceptual-selections'
 
 
 def project_core_selection(raw, representation_index):
@@ -57,19 +58,39 @@ def project_core_selection(raw, representation_index):
     return projection, subject
 
 
-def validate_core_projection(document):
-    """Recompute this reserved projection from retained Core bytes before export/send.
+def project_core_selections(selections):
+    """Compose1..16 explicit quantitative selections, without merging identities.
 
-    Other generic graphs are unchanged. Integrity is not source authentication;
-    removing this application convention does not authenticate a different graph.
+    Return (graph document, ordered resource IDs). Exact complete Core sources
+    are retained separately; their combined bytes must fit4MiB and the graph8MiB.
+    Repeated trials may reuse a resource ID, but duplicate selections refuse.
     """
+    if not isinstance(selections, (list, tuple)) or not 1 <= len(selections) <= 16:
+        raise ValueError('Require1..16 explicit (Core bytes, representation index) selections')
     from .core_perceptual import SELECTION_KEY as PERCEPTUAL_KEY
-    keys = [key for key in (SELECTION_KEY, PERCEPTUAL_KEY) if key in document]
-    if not keys:
-        return
-    if len(keys) != 1:
-        raise ValueError('Ambiguous Core selection projection')
-    selection = document[keys[0]]
+    projections, subjects, total = [], [], 0
+    for entry in selections:
+        if not isinstance(entry, (list, tuple)) or len(entry) != 2 or not isinstance(entry[0], bytes):
+            raise ValueError('Each selection requires Core bytes and an explicit representation index')
+        raw, index = entry
+        total += len(raw)
+        if total > MAX_CORE_BYTES:
+            raise ValueError('Combined exact Core sources exceed4MiB')
+        projection, subject = project_core_selection(raw, index)
+        if PERCEPTUAL_KEY not in projection:
+            raise ValueError('Selection set supports only explicit quantitative Core selections')
+        if subject in subjects:
+            raise ValueError('Duplicate Core selection; repeat its resource ID in trial CSV instead')
+        projections.append(projection); subjects.append(subject)
+    document = {'format':GENERIC_RESOURCE_GRAPH_FORMAT, 'version':'0.1',
+                SELECTIONS_KEY:{'version':'0.1','selections':[p[PERCEPTUAL_KEY] for p in projections]},
+                'resources':[p['resources'][0] for p in projections]}
+    if len(json.dumps(document,allow_nan=False,ensure_ascii=True).encode()) > 8*1048576:
+        raise ValueError('Composed selection graph exceeds8MiB; no truncation')
+    return document, subjects
+
+
+def _selection_source(selection):
     if not isinstance(selection, dict) or selection.get('version') != '0.1':
         raise ValueError('Unsupported Core selection projection')
     snapshot = selection.get('source')
@@ -78,10 +99,37 @@ def validate_core_projection(document):
     if not isinstance(snapshot.get('data'), str) or len(snapshot['data']) > 4*((MAX_CORE_BYTES+2)//3):
         raise ValueError('Invalid or oversized Core source snapshot')
     try:
-        raw = base64.b64decode(snapshot['data'], validate=True)
+        return base64.b64decode(snapshot['data'], validate=True)
     except (ValueError, UnicodeError) as error:
         raise ValueError('Invalid Core snapshot encoding') from error
-    expected, _ = project_core_selection(raw, selection.get('representation_index'))
+
+
+def validate_core_projection(document):
+    """Recompute this reserved projection from retained Core bytes before export/send.
+
+    Other generic graphs are unchanged. Integrity is not source authentication;
+    removing this application convention does not authenticate a different graph.
+    """
+    from .core_perceptual import SELECTION_KEY as PERCEPTUAL_KEY
+    keys = [key for key in (SELECTION_KEY, PERCEPTUAL_KEY, SELECTIONS_KEY) if key in document]
+    if not keys:
+        return
+    if len(keys) != 1:
+        raise ValueError('Ambiguous Core selection projection')
+    selection = document[keys[0]]
+    if keys[0] == SELECTIONS_KEY:
+        if (not isinstance(selection, dict) or selection.get('version') != '0.1'
+                or not isinstance(selection.get('selections'), list) or not 1 <= len(selection['selections']) <= 16):
+            raise ValueError('Unsupported quantitative Core selection set')
+        sources, total = [], 0
+        for entry in selection['selections']:
+            raw = _selection_source(entry); total += len(raw)
+            if total > MAX_CORE_BYTES:
+                raise ValueError('Combined exact Core sources exceed4MiB')
+            sources.append((raw, entry.get('representation_index')))
+        expected, _ = project_core_selections(sources)
+    else:
+        expected, _ = project_core_selection(_selection_source(selection), selection.get('representation_index'))
     # Strict JSON comparison distinguishes bool/int and other mutated metadata.
     if json.dumps(document,sort_keys=True,allow_nan=False) != json.dumps(expected,sort_keys=True,allow_nan=False):
         raise ValueError('Core projection does not match exact source and selected representation; reprepare')

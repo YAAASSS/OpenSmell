@@ -21,6 +21,9 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "COMPARISON.md": "docs/quantitative-comparison.md",
+    "prepare_comparison.py": "examples/developer_kit/prepare_comparison.py",
+    "profiles/comparison.json": "examples/offline_comparison_profile.json",
     "OBSERVATION_CORE.md": "docs/observation-core.md",
     "data/observation_core_profile.json": "examples/offline_observation_core_profile.json",
     "CORE_PERCEPTUAL.md": "docs/core-perceptual-planning.md",

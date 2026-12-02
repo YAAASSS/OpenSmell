@@ -114,6 +114,14 @@ If BOARD_BUILD.md is included, its separate explicit PlatformIO entry compiles
 the actual ESP32 dry-load target and retains binary/source hashes for a future
 manual bench record. It never uploads, opens a port or executes firmware.
 
+## Compare explicit quantitative observations
+
+Follow COMPARISON.md and profiles/comparison.json for two supplied observations,
+explicit result/Core selections and an ordinary portable A/B/A dossier. The new
+installed combine-core-selections CLI/API retains complete sources; the existing
+Node/Python consumers check every selection before choosing software execution.
+No measured output, identity join or calibration is inferred.
+
 ## Prepared quantitative dossiers in installed Node
 
 After both npm packages are installed, follow NODE_EXPERIMENT.md for the

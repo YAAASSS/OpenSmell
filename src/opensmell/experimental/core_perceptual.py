@@ -44,9 +44,9 @@ def map_core_perceptual(graph, request, profile, mapper):
     validate_core_projection(document)
     if not isinstance(mapper, PerceptualChannelMapper):
         raise ValueError('Core perceptual selection requires mapper:perceptual')
-    selected = document['resources'][0]
-    if request.resource_id != selected['id']:
-        raise ValueError('Request must select the explicitly projected Core subject')
+    selected = next((r for r in document['resources'] if r['id'] == request.resource_id), None)
+    if selected is None:
+        raise ValueError('Request must select an explicitly projected Core subject')
     policy = profile.get(POLICY_KEY)
     if (not isinstance(policy, dict) or policy.get('version') != '0.1'
             or policy.get('normalization') != NORMALIZATION):

@@ -83,18 +83,39 @@ function validateObservationExport(doc) {
   need(same(doc,expected), 'Core export differs from source graph/selection; re-export');
 }
 
-async function planCoreBytes(coreInput, profileInput, options) {
-  const core = bytes(coreInput,CORE_LIMIT), profileRaw = bytes(profileInput,1048576);
-  const {representationIndex:index,duration} = options || {};
+// Private shared projection/revalidation; public planner remains planCoreBytes.
+async function _projectCoreSelection(coreInput, index) {
+  const core = bytes(coreInput,CORE_LIMIT);
   need(Number.isSafeInteger(index) && index >= 0, 'Explicit representation index required');
-  need(typeof duration === 'number' && Number.isFinite(duration) && duration > 0, 'Positive finite duration required');
-  const doc = parse(core), profile = parse(profileRaw);
-  need(object(doc), 'Core object required');
+  const doc = parse(core);need(object(doc), 'Core object required');
   validateObservationExport(doc);
   const inspection = await inspectCoreBytes(core);
   need(inspection.report.status !== 'rejected', 'Core envelope/quantitative content rejected');
   const selected = doc.odor.representations[index];
   need(object(selected) && selected.type === 'perceptual' && selected.scheme.id === 'org.opensmell.perceptual.measurements' && selected.scheme.version === '0.1', 'Select perceptual measurements0.1; no fallback');
+  const measurements = selected.data.measurements;
+  need(Array.isArray(measurements) && measurements.length > 0, 'Measurements required');
+  for (const m of measurements) {
+    need(object(m) && string(m.property) && m.property.trim(), 'Measurement property required');
+    const {min,max} = scale(m.scale), v = number(m.value,'measurement.value');
+    need(min <= v && v <= max, 'Measurement outside scale'); unit(m);
+  }
+  const digest = sha(core), subject = `urn:opensmell:core-perceptual-selection:${digest}:${index}`;
+  const context = Object.create(null);
+  for (const k of Object.keys(selected)) if (!['scheme','data'].includes(k)) context[k] = selected[k];
+  const projection = {format:'org.opensmell.experimental.generic-resource-graph',version:'0.1',
+    [SELECTION]:{version:'0.1',representation_index:index,source:{encoding:'base64',data:core.toString('base64'),sha256:digest,byte_count:core.length}},
+    resources:[{id:subject,type:'org.opensmell.experimental.core-perceptual-representation',type_version:'0.1',core_odor_id:doc.odor.id,
+      scheme:selected.scheme,data:selected.data,core_representation_context:context}]};
+  return {core,selected,projection,subject};
+}
+
+async function planCoreBytes(coreInput, profileInput, options) {
+  const profileRaw = bytes(profileInput,1048576), profile = parse(profileRaw);
+  const {representationIndex:index,duration} = options || {};
+  need(typeof duration === 'number' && Number.isFinite(duration) && duration > 0, 'Positive finite duration required');
+  const {core,selected,projection,subject} = await _projectCoreSelection(coreInput,index);
+  const measurements = selected.data.measurements;
   need(object(profile) && profile.format === 'org.opensmell.experimental.mapping-profile' && profile.version === '0.1' && profile.mapper === 'perceptual', 'Explicit perceptual mapping profile0.1 required');
   const policy = profile[POLICY];
   need(object(policy) && policy.version === '0.1' && policy.normalization === NORMALIZATION, 'Explicit quantitative normalization policy required');
@@ -103,13 +124,6 @@ async function planCoreBytes(coreInput, profileInput, options) {
   for (const m of policy.measurements) {
     need(object(m) && string(m.property) && m.property.trim() && !expected.has(m.property), 'Unique nonblank policy properties required');
     scale(m.scale); unit(m); expected.set(m.property,m);
-  }
-  const measurements = selected.data.measurements;
-  need(Array.isArray(measurements) && measurements.length > 0, 'Measurements required');
-  for (const m of measurements) {
-    need(object(m) && string(m.property) && m.property.trim(), 'Measurement property required');
-    const {min,max} = scale(m.scale), v = number(m.value,'measurement.value');
-    need(min <= v && v <= max, 'Measurement outside scale'); unit(m);
   }
   const caps = profile.capabilities;
   need(object(caps) && caps.protocol_version === '0.1' && caps.type === 'capabilities' && string(caps.device_id) && Array.isArray(caps.channels), 'Supplied capabilities required');
@@ -138,13 +152,6 @@ async function planCoreBytes(coreInput, profileInput, options) {
     commands.push({channel:id,intensity});
   }
   need(properties.size === expected.size, 'Policy properties must equal bindings');
-  const digest = sha(core), subject = `urn:opensmell:core-perceptual-selection:${digest}:${index}`;
-  const context = Object.create(null);
-  for (const k of Object.keys(selected)) if (!['scheme','data'].includes(k)) context[k] = selected[k];
-  const projection = {format:'org.opensmell.experimental.generic-resource-graph',version:'0.1',
-    [SELECTION]:{version:'0.1',representation_index:index,source:{encoding:'base64',data:core.toString('base64'),sha256:digest,byte_count:core.length}},
-    resources:[{id:subject,type:'org.opensmell.experimental.core-perceptual-representation',type_version:'0.1',core_odor_id:doc.odor.id,
-      scheme:selected.scheme,data:selected.data,core_representation_context:context}]};
   const artifact = {format:'org.opensmell.experimental.offline-plan',version:'0.1',status:'planned',execution:'not_attempted',capability_basis:'supplied_profile_not_live_device',
     source:{input:'explicit Core perceptual projection (Node lossless JSON serialization)',sha256:sha(encode(projection)),document:projection},
     profile:{input:'supplied profile',sha256:sha(profileRaw),document:profile},request:{resource_id:subject,duration},
@@ -157,4 +164,4 @@ async function planCoreBytes(coreInput, profileInput, options) {
   need(output.length <= 8*1048576, 'Offline plan exceeds8MiB');
   return Uint8Array.from(output);
 }
-module.exports = {planCoreBytes};
+module.exports = {planCoreBytes,_projectCoreSelection};
