@@ -1,139 +1,105 @@
 {
   "schema_version": 1,
-  "last_completed_brussels_date": "2026-12-01",
-  "last_processed_main_sha": "c2d0b688a77b6f7d32ac7b4219889d606024bc2d",
-  "lease": {
-    "owner": "node-native-1796187733806-07374e8595c068",
-    "acquired_at": "2026-12-02T05:02:13.806Z",
-    "expires_at": "2026-12-02T09:02:13.806Z"
-  },
-  "open_work": {
-    "branch": "feat/extracted-board-build-20261202",
-    "commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
-    "merged_main": "6fe2d53743deeba711ab571fed834132e503f9d2",
-    "completed_in_session": {
-      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/61",
-      "main": "c538c0388ac99ae981190049081296602d558ea7"
-    },
-    "resume_action": "Both PRs merged, exact tested tree verified. Finish post-main extracted native-kit proof, durable Work handoff and release the lease; do not redo feature work."
-  },
+  "last_completed_brussels_date": "2026-12-02",
+  "last_processed_main_sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
+  "lease": null,
+  "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
-    "slot": "2026-12-01T18:00",
-    "completed_at": "2026-12-01T17:34:14.520Z",
-    "objective": "Installed Node loader/API/CLI for moved Core quantitative prepared experiment dossiers0.1/0.2 with preflight-all, exact snapshots, live checks and halted uncertain tail",
-    "commit": "c2d0b688a77b6f7d32ac7b4219889d606024bc2d",
-    "tested_commit": "431cf44c802a5898cc6b1780f7bd159f986669dd",
-    "tested_tree": "c6b0763354af9e3c07eb5b069381fe6256008c7b",
+    "slot": "2026-12-02T06:00",
+    "completed_at": "2026-12-02T05:32:10.499Z",
+    "objective": "Extracted quantitative Core CH0 dossier -> installed Node CLI/API -> actual native dry-load sketch, plus extracted ESP32 compilation into a retained manual-bench record",
+    "commit": "6fe2d53743deeba711ab571fed834132e503f9d2",
+    "tested_commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
+    "tested_tree": "9444b5a621f8489b87c05958c0a97e2715de1340",
     "merged": true,
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/60",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
+    "pull_requests": [
+      "https://github.com/YAAASSS/OpenSmell/pull/61",
+      "https://github.com/YAAASSS/OpenSmell/pull/62"
+    ],
     "checks": {
-      "python_full_local": 2670,
-      "python_full_local_seconds": 124.04,
-      "node_planner_regression": 65,
-      "ci_result": "All18 final exact-head checks succeeded; Python3.10-3.13, RDKit/LSL, portable interop, clean offline kit and existing native/ESP32 bench gates preserved.",
-      "ci_python312": "2026-12-01T17:25:31.9706851Z ================= 2664 passed, 6 skipped in 109.13s (0:01:49) ==================",
-      "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46702550477",
-      "package": "Exact17-file whitelist, CJS/ESM/old installed reader bin and original-byte guards passed; new installed npm experiment bin actually executed on Node-only PATH.",
-      "installed": "Actual installed wheel prepares shared/per-trial dossiers; both packed npm SDKs installed outside checkout, moved dossier/originals removed. Multiline CSV, odd opaque integers/float/Unicode hashes and exact manifest/input/plan snapshots retained.10 invalid-before-factory cases POSIX (9 without symlink), collision/no-child, completion/Stop/refusal/unknown tail, late live mismatch/no-render pass.",
-      "callback_scope": "Pending callback failure leaves next trial not_attempted without prior execution attribution; after acceptance leaves unknown. Stop/completion race retains observed completed step and cancels tail. Proof summary reads actual Stop receipt states.",
-      "kit": "Actual extracted offline kit full suite and exact English guide preparation recipe -> moved dossier, original fixtures removed -> two completions through installed Node CLI without Python on PATH passed.",
-      "post_merge": "Remote main verified and tree identical; wheel rebuilt and complete installed proof rerun. Main kit rebuilt, extracted offline full suite and exact guide recipe repeated successfully.",
-      "main_ci_at_report": {
+      "local_focused": 14,
+      "new_board_unit_cases": 5,
+      "local_focused_seconds": 0.23,
+      "ci_python312": "2026-12-02T05:22:57.5444205Z ================= 2669 passed, 6 skipped in 104.67s (0:01:44) ==================",
+      "ci_result": "All20 exact-head checks passed for PR61 and all20 for PR62. Python3.10-3.13, RDKit/LSL, portable/clean kit, Linux/Windows native and existing three ESP32 target gates retained.",
+      "main_ci": {
         "total": 10,
-        "success": 10,
-        "pending": []
+        "success": 10
       },
+      "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46817088124",
+      "installed_native": "Actual extracted kit builds actual sketch with pinned committed ArduinoJson. Fresh installed wheel prepares explicit CH0/1s three-trial dossier, moved and original copies removed. Packed installed Node CLI/API run on PATH without Python, with only declared compiler runtime path retained on Windows. Complete/Stop-second/lose-second/unarmed refusal have expected halted tails; exact snapshots, supplied0.1/5 bounds and .099/5.001 refusal, hash-consistent stale late plan/no child, output collision and late live5.1s mismatch/no render pass.",
+      "pins": "Separate deterministic replay of retained first plan on same compiled native source: mock PWM[64,0,0], correlated completion, [0,0,0]. Not Node run telemetry or physical measurement.",
+      "prior_native": "75 actual source exchanges, source/include inventory guards, installed Python/Node/CLI lifecycle and owned PTY Stop preserved.",
+      "board": "Actual extracted PlatformIO6.1.18 dry-load compilation passed twice on exact head and again on main. Four regular nonempty artifacts checked against source/binary hashes; changed project refuses before output and collision preserves prior build. No upload or physical execution. Local real extracted negative frontend entry preserves incomplete/collision results.",
+      "board_artifacts": {
+        "artifacts/firmware.bin": {
+          "sha256": "7da1e8160c38737890970bc6ed97e7af73b0c2cc001fc6cd82a97ebe31f9def2",
+          "byte_length": 291664
+        },
+        "artifacts/firmware.elf": {
+          "sha256": "dd71c735911497c6fd10f0994d2fb495e11badf4575b260e07b8e2b36832685c",
+          "byte_length": 6728872
+        },
+        "artifacts/bootloader.bin": {
+          "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+          "byte_length": 17536
+        },
+        "artifacts/partitions.bin": {
+          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+          "byte_length": 3072
+        }
+      },
+      "post_merge": "Fetched/fast-forwarded clean main, exact tested tree matched. Rebuilt actual kit/wheel on main and repeated entire extracted installed Node/native/Python/PTY proof successfully. Main CI10/10 including actual extracted board compilation passed.",
       "artifacts": [
         {
-          "id": 15517258768,
-          "name": "opensmell-local-developer-kit",
-          "digest": "sha256:25409be7b565cce1e2e5f7837c7ec9d3849a859182a91a25a38bc0d4a040589d",
-          "expires_at": "2026-12-15T17:26:17Z"
+          "id": 15574266122,
+          "name": "experimental-led-lifecycle-native-proof",
+          "digest": "sha256:9a8c09ff8b088ea306986ff0ff00cee340d6e0bcb767decfe9c1b9512c4390cc",
+          "expires_at": "2026-12-16T05:29:31Z"
         },
         {
-          "id": 15514989024,
-          "name": "core-planning-proof",
-          "digest": "sha256:bd05370368fa75b5e1fb3924b7bf7d07c6410826986646935f8703eedc3b93cd",
-          "expires_at": "2026-12-15T17:24:52Z"
+          "id": 15574226311,
+          "name": "opensmell-native-source-kit",
+          "digest": "sha256:2f6b1a49bea39e97e9532b48e8c93f869107bbf5a695b96918bf26db7c641f4e",
+          "expires_at": "2026-12-16T05:29:30Z"
+        },
+        {
+          "id": 15573189251,
+          "name": "synthetic-perceptual-native-proof",
+          "digest": "sha256:6d15d49e26fafe84c72b32402a8de7442e754cec1bd92af7c4ce8d0f09284915",
+          "expires_at": "2026-12-16T05:29:38Z"
+        },
+        {
+          "id": 15572194869,
+          "name": "windows-extracted-native-kit",
+          "digest": "sha256:7f99ca36d9e399b7716e6a53544674346495c125d1f254debda01d4dd93038ea",
+          "expires_at": "2026-12-16T05:27:46Z"
         }
       ],
       "physical_access": false
     },
     "limitations": [
-      "First Core quantitative projection dossier subset only; semantic/ordinary graph-only dossiers explicitly refuse, not full Python dossier parity. New Node report is application-specific, not Python transport-sequence or a wire contract.",
-      "All existing trial/duration/input/Core/framing bounds retained.0.2 selected-profile canonical hash uses lossless integer/conservative binary64 subset; unsupported hash/spelling fails closed. Initial DEL escape mismatch fixed without dropping hash checks.",
-      "Best-effort file snapshots and receipt writes, not locks/atomic database/authentication. Trusted lazy client factory/software process is not a sandbox. No retry/reconnect/persistent exactly-once guarantee.",
-      "Python interop proof inherits build dependencies; clean kit separate. TypeScript declarations supplied/reviewed, local tsc absent and no declaration compilation claimed.",
-      "No physical port/command/flash/diffusion/tag/release/registry publication/spend/media/third-party message/new automation. Dry-load human electrical/olfactory and independent adoption remain unobserved, distinct from historical LED confirmations."
+      "Synthetic caller-owned flower rating0..10 -> CH0 PWM fraction; conservative supplied CH0 subset max5s, actual endpoint still3channels. No calibrated actuator/flow/odor mapping or independent adoption evidence.",
+      "Native GPIO/clock/input are mocks; separate deterministic pin replay is not telemetry from Node executions. ESP32 compilation is not observed board execution. Human electrical/olfactory DRY_LOAD_RESULTS remains NOT RUN.",
+      "Node dossier report/board build record are experimental application artifacts, not new wire contracts. SDK/Core/protocol/RFC maturity unchanged. File reads/writes and hashes are best-effort consistency, not locks/atomic database/authentication. Trusted endpoints/compilers are not sandboxed; no reconnect/retry/persistent exactly-once.",
+      "Python native proof inherits build dependencies. Extracted board path requires explicit PlatformIO6.1.18 and may acquire configured pinned resources; no new offline toolchain/bit-reproducible or Windows ESP32 build claim.",
+      "Initial native pin proof omitted an explicit sampled low before high; proof corrected, firmware unchanged. Initial local PTY lacked PySerial; repeated successfully with explicit3.5wheel. Initial Windows Node proof removed required MinGW runtime DLL path; now retains only explicit compiler runtime directory and refuses resolvable python/python3/py. Final exact-head Windows and main checks pass without weakening SDK/live checks.",
+      "No physical port/GPIO/flash/order/diffusion/media/tag/release/registry publication/spend/third-party message/new automation."
     ],
-    "handoff_library_file_id": "libfile_2db91ec1c9a48191988d08ef28a9222f",
-    "lease_acquired_at": "2026-12-01T17:00:27.362Z",
+    "handoff_library_file_id": "libfile_cbac3f22568c81918b6ded9bd5e70355",
+    "lease_acquired_at": "2026-12-02T05:02:13.806Z",
     "coordination": {
       "initial_lease_acquired": true,
       "owner_confirmed_remote_before_project_writes": true,
       "current_run_helpers_initialized": true,
       "no_renewal": true
     },
-    "elapsed_under_lease_minutes": 34,
+    "elapsed_under_lease_minutes": 30,
     "platform_blocker": null
   },
   "recent_sessions": [
-    {
-      "session_kind": "scheduled",
-      "slot": "2026-11-28T06:00",
-      "completed_at": "2026-11-28T05:22:36.141Z",
-      "objective": "Installed bounded-memory streaming prepared CSV selection with exact raw records, complete observed input fingerprint and reusable selected-source provenance",
-      "commit": "26d2ab56b3207281342b5bd39dbf0cf8bd527a2f",
-      "tested_commit": "ad3fa7cf5bf5911ffa21805c71d14f4ce36eab74",
-      "tested_tree": "21dc9a816d2caeb152f19e3268795509d454057e",
-      "merged": true,
-      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/53",
-      "checks": {
-        "focused": 59,
-        "new_tests": 28,
-        "focused_seconds": 0.48,
-        "python_full_local": 2640,
-        "python_full_local_seconds": 104.53,
-        "python_full_local_scope": "Final published code/tests, PYTHONPATH explicitly current src. Counts overlap. First run retained one already-corrected test assertion during collection; final full rerun passed.",
-        "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46111141031",
-        "push_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46111130893",
-        "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46111141033",
-        "ci_result": "All20 exact-head push/PR checks success: Python3.10-3.13, dedicated RDKit/LSL, clean offline kit, portable interop, Linux/Windows/native and3ESP32 compile gates retained. No rules/reviews/threads blocking merge.",
-        "ci_python312": "2634passed,6skipped,114.59s",
-        "installed": "Fresh installed wheel/venv SDK+CLI and actual npm pack/offline install outside checkout. Generated10,320,157-byte synthetic source/10002records -> selected10002/1 -> original raw spans/hash/BOM/multiline/Unicode/EOF retained, declared LF separator -> large/source paths removed -> cohort with original row mapping -> exact Node graph/Core transfer -> table2observations5measurements -> explicit plans .26/0/.89 and .8/.2. Small selected CSV recovery, late syntax/no output and collisions pass.",
-        "input_byte_count": 10320157,
-        "input_sha256": "aa00750e420372afb89153359039ec078594131a2fac5ee8b9fb73602e129dc6",
-        "traced_python_peak_bytes": 64692,
-        "memory_scope": "Installed SDK after imports on specified fixture; gated<4MiB. Not total RSS/OS caches/all inputs/platforms.",
-        "concurrency_probe": "Additional same-size structurally valid edit during scan reaches explicit changed-while-scanning rejection before output; no production change needed.",
-        "post_merge": "Fetched main, normal fast-forward clean checkout, exact tree matches tested; rebuilt wheel and repeated full installed stream/cohort/Node/table/Core/two-plan/refusal proof successfully, same peak64692bytes.",
-        "artifact": 15249463719,
-        "artifact_digest": "sha256:ffeae21af02380d2b9d178b63d3649b80f7c7824c6a27f9354c394b431f3ccd6",
-        "main_ci_at_report": "4of10 main-triggered checks successful, remainder in progress; no failure observed. Exact head20checks green/identical tree/post-main proof passed.",
-        "physical_access": false
-      },
-      "limitations": [
-        "Experimental prepared Keller structural selection only, not a new dialect catalog/Core/device contract. No numeric semantics/normalization/imputation/joins/eligibility inference; selected invalid measurements retained for normal cohort refusal. Original scale/source/license remain declarations.",
-        "Regular local UTF8 source<=1GiB, logical record/header64KiB,1..100unique rows, selected CSV512KiB, original/derived declaration1MiB. Complete structural scan toEOF before output; global ragged/blank/header/UTF8/quote errors refuse. No stdin/socket/compression/Excel.",
-        "Raw header/cells/records retained. One declared LF outside cells may separate an unterminated final record reordered before another; source/selected offsets/original length/hash recorded. Original declaration bytes retained, derived unknown source values preserved.",
-        "Full large input fingerprint/row mapping retained, full large source unembedded and unrecoverable. Cohort extraction recovers only the small selected CSV. IDs belong to new import occurrence, not person/chemical equivalence. Downstream context not authenticated or automatically recomputed.",
-        "File metadata checks are best effort, not a locked snapshot; later IO may leave incomplete output. Existing output collision preserves data. Reserved pre-existing selection context refuses rather than overwriting/guessing chained history.",
-        "First broad test mistakenly treated lowercased rating header as invalid despite other recognized rating columns. Test corrected to missing mandatory identity; production checks not tightened. Final local/CI/main proofs all pass.",
-        "Inherited Python build dependencies; no new clean closure/third-party adoption/physical evidence. No port/GPIO/flash/order/diffusion/media/tag/release/registry publication/paid service/third-party messaging/new automation."
-      ],
-      "handoff_library_file_id": "libfile_fde3_f-1a5a704f196c81919c8d7e8baccfa069_44ff1f20787081919dd91de18843de02",
-      "lease_acquired_at": "2026-11-28T05:06:01.231Z",
-      "coordination": {
-        "initial_lease_acquired": true,
-        "acquisition_confirmed_remote_sha": "56ae7e4a7905f070fdbc408e722121b4d1d45759",
-        "helpers_initialized_and_asserted_this_run": true,
-        "no_renewal": true
-      },
-      "elapsed_under_lease_minutes": 17,
-      "platform_blocker": null
-    },
     {
       "session_kind": "scheduled",
       "slot": "2026-11-28T18:00",
@@ -537,9 +503,104 @@
       },
       "elapsed_under_lease_minutes": 34,
       "platform_blocker": null
+    },
+    {
+      "session_kind": "scheduled",
+      "slot": "2026-12-02T06:00",
+      "completed_at": "2026-12-02T05:32:10.499Z",
+      "objective": "Extracted quantitative Core CH0 dossier -> installed Node CLI/API -> actual native dry-load sketch, plus extracted ESP32 compilation into a retained manual-bench record",
+      "commit": "6fe2d53743deeba711ab571fed834132e503f9d2",
+      "tested_commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
+      "tested_tree": "9444b5a621f8489b87c05958c0a97e2715de1340",
+      "merged": true,
+      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
+      "pull_requests": [
+        "https://github.com/YAAASSS/OpenSmell/pull/61",
+        "https://github.com/YAAASSS/OpenSmell/pull/62"
+      ],
+      "checks": {
+        "local_focused": 14,
+        "new_board_unit_cases": 5,
+        "local_focused_seconds": 0.23,
+        "ci_python312": "2026-12-02T05:22:57.5444205Z ================= 2669 passed, 6 skipped in 104.67s (0:01:44) ==================",
+        "ci_result": "All20 exact-head checks passed for PR61 and all20 for PR62. Python3.10-3.13, RDKit/LSL, portable/clean kit, Linux/Windows native and existing three ESP32 target gates retained.",
+        "main_ci": {
+          "total": 10,
+          "success": 10
+        },
+        "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46817088124",
+        "installed_native": "Actual extracted kit builds actual sketch with pinned committed ArduinoJson. Fresh installed wheel prepares explicit CH0/1s three-trial dossier, moved and original copies removed. Packed installed Node CLI/API run on PATH without Python, with only declared compiler runtime path retained on Windows. Complete/Stop-second/lose-second/unarmed refusal have expected halted tails; exact snapshots, supplied0.1/5 bounds and .099/5.001 refusal, hash-consistent stale late plan/no child, output collision and late live5.1s mismatch/no render pass.",
+        "pins": "Separate deterministic replay of retained first plan on same compiled native source: mock PWM[64,0,0], correlated completion, [0,0,0]. Not Node run telemetry or physical measurement.",
+        "prior_native": "75 actual source exchanges, source/include inventory guards, installed Python/Node/CLI lifecycle and owned PTY Stop preserved.",
+        "board": "Actual extracted PlatformIO6.1.18 dry-load compilation passed twice on exact head and again on main. Four regular nonempty artifacts checked against source/binary hashes; changed project refuses before output and collision preserves prior build. No upload or physical execution. Local real extracted negative frontend entry preserves incomplete/collision results.",
+        "board_artifacts": {
+          "artifacts/firmware.bin": {
+            "sha256": "7da1e8160c38737890970bc6ed97e7af73b0c2cc001fc6cd82a97ebe31f9def2",
+            "byte_length": 291664
+          },
+          "artifacts/firmware.elf": {
+            "sha256": "dd71c735911497c6fd10f0994d2fb495e11badf4575b260e07b8e2b36832685c",
+            "byte_length": 6728872
+          },
+          "artifacts/bootloader.bin": {
+            "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
+            "byte_length": 17536
+          },
+          "artifacts/partitions.bin": {
+            "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
+            "byte_length": 3072
+          }
+        },
+        "post_merge": "Fetched/fast-forwarded clean main, exact tested tree matched. Rebuilt actual kit/wheel on main and repeated entire extracted installed Node/native/Python/PTY proof successfully. Main CI10/10 including actual extracted board compilation passed.",
+        "artifacts": [
+          {
+            "id": 15574266122,
+            "name": "experimental-led-lifecycle-native-proof",
+            "digest": "sha256:9a8c09ff8b088ea306986ff0ff00cee340d6e0bcb767decfe9c1b9512c4390cc",
+            "expires_at": "2026-12-16T05:29:31Z"
+          },
+          {
+            "id": 15574226311,
+            "name": "opensmell-native-source-kit",
+            "digest": "sha256:2f6b1a49bea39e97e9532b48e8c93f869107bbf5a695b96918bf26db7c641f4e",
+            "expires_at": "2026-12-16T05:29:30Z"
+          },
+          {
+            "id": 15573189251,
+            "name": "synthetic-perceptual-native-proof",
+            "digest": "sha256:6d15d49e26fafe84c72b32402a8de7442e754cec1bd92af7c4ce8d0f09284915",
+            "expires_at": "2026-12-16T05:29:38Z"
+          },
+          {
+            "id": 15572194869,
+            "name": "windows-extracted-native-kit",
+            "digest": "sha256:7f99ca36d9e399b7716e6a53544674346495c125d1f254debda01d4dd93038ea",
+            "expires_at": "2026-12-16T05:27:46Z"
+          }
+        ],
+        "physical_access": false
+      },
+      "limitations": [
+        "Synthetic caller-owned flower rating0..10 -> CH0 PWM fraction; conservative supplied CH0 subset max5s, actual endpoint still3channels. No calibrated actuator/flow/odor mapping or independent adoption evidence.",
+        "Native GPIO/clock/input are mocks; separate deterministic pin replay is not telemetry from Node executions. ESP32 compilation is not observed board execution. Human electrical/olfactory DRY_LOAD_RESULTS remains NOT RUN.",
+        "Node dossier report/board build record are experimental application artifacts, not new wire contracts. SDK/Core/protocol/RFC maturity unchanged. File reads/writes and hashes are best-effort consistency, not locks/atomic database/authentication. Trusted endpoints/compilers are not sandboxed; no reconnect/retry/persistent exactly-once.",
+        "Python native proof inherits build dependencies. Extracted board path requires explicit PlatformIO6.1.18 and may acquire configured pinned resources; no new offline toolchain/bit-reproducible or Windows ESP32 build claim.",
+        "Initial native pin proof omitted an explicit sampled low before high; proof corrected, firmware unchanged. Initial local PTY lacked PySerial; repeated successfully with explicit3.5wheel. Initial Windows Node proof removed required MinGW runtime DLL path; now retains only explicit compiler runtime directory and refuses resolvable python/python3/py. Final exact-head Windows and main checks pass without weakening SDK/live checks.",
+        "No physical port/GPIO/flash/order/diffusion/media/tag/release/registry publication/spend/third-party message/new automation."
+      ],
+      "handoff_library_file_id": "libfile_cbac3f22568c81918b6ded9bd5e70355",
+      "lease_acquired_at": "2026-12-02T05:02:13.806Z",
+      "coordination": {
+        "initial_lease_acquired": true,
+        "owner_confirmed_remote_before_project_writes": true,
+        "current_run_helpers_initialized": true,
+        "no_renewal": true
+      },
+      "elapsed_under_lease_minutes": 30,
+      "platform_blocker": null
     }
   ],
-  "next_objective": "PR60 first installed Node Core-quantitative prepared dossier0.1/0.2 consumer is closed after exact-head CI/main and installed/kit recipe proofs. Do not redo this slice or extend receipt diagnostics, mappers, canonical-number or dossier catalogs by default. Advance the whole kit toward concrete prototype interoperability: choose the first reproducible extracted native-source dry-load bench -> explicit prepared single-channel quantitative dossier -> installed Node client/CLI path, with no Python runtime in the Node consumer. Read existing NATIVE_BENCH.md/Windows native path, firmware simulator host flags/capabilities and current proof tools first; reuse pinned ArduinoJson/source compilation and existing Linux/Windows runners rather than adding a workflow or physical action. Exit an explicit compile (no flash), moved source-independent dossier with caller-owned CH0/duration<=5s policy, actual native source endpoint and observed completion/Stop/refusal/unknown tail/no-stale-send/live-capability/duration proofs via the normal installed Node entry; retain native pin trace separately from receipts. If an actual compatibility regression blocks it, implement and test the smallest necessary SDK/firmware source correction. Do not claim electrical, olfactory, calibrated actuator compatibility or independent adoption; human bench remains manual NOT RUN. Keep SDK/data/hardware/adoption axes explicit.",
+  "next_objective": "SDK/data interoperability: make one portable quantitative experiment compare two explicitly selected observations with different CH0 commands, instead of repeating the same Core projection as in the now-closed native recipe. First inspect existing cohort/table/Core projection/dossier contracts and installed examples. If current APIs already support it safely, deliver the runnable installed selection-to-two-plan/native example rather than a new schema. Otherwise implement the smallest source-retaining API needed: caller-selected observations/profiles/durations, exact provenance/unknown values and missing-versus-zero retained, moved dossier, all late invalid trials refused before any send, normal installed execution and unknown/Stop tail guards. No person/chemical identity inference, calibration, property guesses or format/mapper catalog. Human electrical dry-load evidence is a separately authorized manual gate, still NOT RUN; do not flash or make physical commands autonomous. Do not redo PR61/62 or extend Explorer/native receipt diagnostics.",
   "automation": {
     "id": "39cc72697e048191a1ba0d3e3e9d787c",
     "title": "OpenSmell — développement autonome quotidien",
@@ -556,10 +617,10 @@
   },
   "active_product_milestone": {
     "goal": "Installable OpenSmell developer kit spanning data, SDK, device integration and reproducible hardware bench",
-    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass.",
-    "next": "PR60 first installed Node Core-quantitative prepared dossier0.1/0.2 consumer is closed after exact-head CI/main and installed/kit recipe proofs. Do not redo this slice or extend receipt diagnostics, mappers, canonical-number or dossier catalogs by default. Advance the whole kit toward concrete prototype interoperability: choose the first reproducible extracted native-source dry-load bench -> explicit prepared single-channel quantitative dossier -> installed Node client/CLI path, with no Python runtime in the Node consumer. Read existing NATIVE_BENCH.md/Windows native path, firmware simulator host flags/capabilities and current proof tools first; reuse pinned ArduinoJson/source compilation and existing Linux/Windows runners rather than adding a workflow or physical action. Exit an explicit compile (no flash), moved source-independent dossier with caller-owned CH0/duration<=5s policy, actual native source endpoint and observed completion/Stop/refusal/unknown tail/no-stale-send/live-capability/duration proofs via the normal installed Node entry; retain native pin trace separately from receipts. If an actual compatibility regression blocks it, implement and test the smallest necessary SDK/firmware source correction. Do not claim electrical, olfactory, calibrated actuator compatibility or independent adoption; human bench remains manual NOT RUN. Keep SDK/data/hardware/adoption axes explicit."
+    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved.",
+    "next": "SDK/data interoperability: make one portable quantitative experiment compare two explicitly selected observations with different CH0 commands, instead of repeating the same Core projection as in the now-closed native recipe. First inspect existing cohort/table/Core projection/dossier contracts and installed examples. If current APIs already support it safely, deliver the runnable installed selection-to-two-plan/native example rather than a new schema. Otherwise implement the smallest source-retaining API needed: caller-selected observations/profiles/durations, exact provenance/unknown values and missing-versus-zero retained, moved dossier, all late invalid trials refused before any send, normal installed execution and unknown/Stop tail guards. No person/chemical identity inference, calibration, property guesses or format/mapper catalog. Human electrical dry-load evidence is a separately authorized manual gate, still NOT RUN; do not flash or make physical commands autonomous. Do not redo PR61/62 or extend Explorer/native receipt diagnostics."
   },
-  "session_slot": "2026-12-02T06:00",
-  "last_completed_slot": "2026-12-01T18:00",
+  "session_slot": null,
+  "last_completed_slot": "2026-12-02T06:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
