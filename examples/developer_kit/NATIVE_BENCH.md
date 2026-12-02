@@ -64,3 +64,7 @@ For a moved quantitative Core dossier executed by the installed Node SDK against
 this compiled sketch, follow [NATIVE_QUANTITATIVE.md](NATIVE_QUANTITATIVE.md).
 It includes explicit CH0 policy, completion/Stop/refusal/loss, and separate mock
 PWM evidence; no physical action or Python runtime in the Node consumer.
+
+For actual ESP32 compilation from this archive (separate PlatformIO toolchain),
+follow [BOARD_BUILD.md](BOARD_BUILD.md). The new directory retains four built
+artifacts, source/binary hashes and logs; no upload or physical result is implied.

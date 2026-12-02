@@ -1692,6 +1692,10 @@ joins an explicit CH0 Core policy and moved dossier to the installed Node CLI/AP
 against that compiled sketch. Software completion, Stop, unarmed refusal and link
 loss remain separate from its deterministic mock PWM trace and physical results.
 
+The [extracted ESP32 build entry](examples/developer_kit/BOARD_BUILD.md) separately
+compiles the explicit dry-load target using a supplied PlatformIO frontend and
+retains source/binary hashes and logs for a future manual record, without upload.
+
 The [first Windows PowerShell path](examples/developer_kit/WINDOWS_NATIVE.md)
 uses the same kit with an explicit local MinGW compiler and a native `.exe`.
 It keeps compilation separate from installed SDK trials and physical hardware.
