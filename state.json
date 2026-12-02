@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-02T17:00:43.569Z",
     "expires_at": "2026-12-02T21:00:43.569Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/core-selection-set-20261202",
+    "commit": "38ae857497a492b15fb7100d352fef8d770097d1",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
+    "resume_action": "Finish full Python/extracted native comparison proof and exact-head CI; correct failures, merge and verify main. Draft RFC0018 is new; existing0016 restored."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-02T06:00",
