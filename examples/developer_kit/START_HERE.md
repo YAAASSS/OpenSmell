@@ -105,6 +105,11 @@ directory, with no source-checkout or app imports. To keep individual artifacts,
 follow the same `import-odornet-batch`, `extract-csv-record`, `bridge-core`,
 `plan` and `extract-core` commands described in the repository guides.
 
+If this optional archive includes NATIVE_QUANTITATIVE.md, follow it to prepare
+an explicit CH0 quantitative dossier and run it against the locally compiled
+dry-load sketch with installed Node. Completion/Stop/unknown/refusal are software
+evidence; the separate mock PWM trace is not a physical or odor measurement.
+
 ## Prepared quantitative dossiers in installed Node
 
 After both npm packages are installed, follow NODE_EXPERIMENT.md for the

@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 PIN = 'f9fe8557f13d8949eafd49ebd93a2929c4e5065f'
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ['hardware/esp32/host/Arduino.h','hardware/esp32/host/main.cpp','hardware/esp32/lifecycle_experiment.h','hardware/esp32/opensmell_device_protocol_0_1/opensmell_device_protocol_0_1.ino','hardware/esp32/dry_load_profile.json','hardware/esp32/DRY_LOAD.md','hardware/esp32/DRY_LOAD_RESULTS.md','tools/build_esp32_host.py','tools/verify_dry_load.py','tools/serial_pty_bench.py']
+FILES = ['hardware/esp32/host/Arduino.h','hardware/esp32/host/main.cpp','hardware/esp32/lifecycle_experiment.h','hardware/esp32/opensmell_device_protocol_0_1/opensmell_device_protocol_0_1.ino','hardware/esp32/dry_load_profile.json','hardware/esp32/dry_load_quantitative_profile.json','hardware/esp32/DRY_LOAD.md','hardware/esp32/DRY_LOAD_RESULTS.md','tools/build_esp32_host.py','tools/verify_dry_load.py','tools/serial_pty_bench.py']
 
 def native_payloads(directory):
     dependency = Path(directory).resolve(strict=True)
@@ -25,6 +25,8 @@ def native_payloads(directory):
                  'dependency':{'name':'ArduinoJson','version':'7.2.1','commit':PIN,'source':'https://github.com/bblanchon/ArduinoJson','selection':'committed src/ and LICENSE.txt blobs'},
                  'files':{p:{'sha256':hashlib.sha256(b).hexdigest(),'byte_length':len(b)} for p,b in sorted(result.items())}}
     result['native/inventory.json']=(json.dumps(inventory,indent=2)+'\n').encode()
+    for name in ('prepare_native_quantitative.py', 'try_native_experiment.cjs', 'NATIVE_QUANTITATIVE.md'):
+        result[name] = (ROOT/'examples/developer_kit'/name).read_bytes()
     result['native_trial.py']=(ROOT/'examples/firmware_lifecycle/try_native.py').read_bytes()
     result['native_bench.py']=(ROOT/'examples/developer_kit/native_bench.py').read_bytes()
     result['WINDOWS_NATIVE.md']=(ROOT/'examples/developer_kit/WINDOWS_NATIVE.md').read_bytes()

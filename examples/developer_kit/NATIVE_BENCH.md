@@ -59,3 +59,8 @@ This option can be combined with the existing prepared `--wheelhouse` target.
 Python/compiler are prerequisites; no toolchain acquisition occurs. Ordinary kits
 omit the native source bundle. The dependency license is retained at
 `native/ArduinoJson/LICENSE.txt`.
+
+For a moved quantitative Core dossier executed by the installed Node SDK against
+this compiled sketch, follow [NATIVE_QUANTITATIVE.md](NATIVE_QUANTITATIVE.md).
+It includes explicit CH0 policy, completion/Stop/refusal/loss, and separate mock
+PWM evidence; no physical action or Python runtime in the Node consumer.

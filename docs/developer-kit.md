@@ -85,9 +85,11 @@ Python dependencies are inherited from the development environment, not download
 | Stable API/version and publication | Not declared; Draft contracts remain Draft. No tags, releases, PyPI or npm publication performed |
 | Physical prototype / odor | Compilation/native bench is separate. Manual board observations remain NOT RUN; a LED cannot establish odor reproduction |
 
-The next SDK capability is a standalone installed JavaScript lifecycle client
-against the existing Python/Node software adapters. Broader reader/UI polish or a
-stable release should not be inferred from this kit's successful software trial.
+The optional [native quantitative recipe](../examples/developer_kit/NATIVE_QUANTITATIVE.md)
+now joins the installed Python preparer, moved CH0 dossier and installed Node
+CLI/API to a locally compiled actual dry-load sketch. It keeps Node receipts and
+separate deterministic mock GPIO replay distinct from physical results. Broader
+reader/UI polish or a stable release is not implied by these software trials.
 
 The kit also runs the installed JavaScript lifecycle client for both accepted
 records against Python and Node endpoints, retaining full observations in

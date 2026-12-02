@@ -5,6 +5,28 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Quantitative dossier to extracted native bench — 2026-12-02
+
+The installed Node dossier consumer (#60) is closed after exact-head/main and
+installed/extracted-kit proof. The active whole-kit slice is the
+[native quantitative recipe](../examples/developer_kit/NATIVE_QUANTITATIVE.md):
+explicit compile from pinned extracted sources, caller-owned CH0 rating policy
+and 0.1..5s bound, moved source-independent dossier, installed Node CLI/API
+against the actual dry-load sketch with fake input/PWM/clock only.
+
+Exit: installed Python preparation, original input copies removed, Python-free Node PATH (Windows retains only the
+declared compiler runtime directory),
+completion/Stop/unarmed refusal/unknown halting the tail; stale/no-child,
+collision, supplied duration bounds and late live duration mismatch/no render.
+Retain a separate deterministic replay of the retained first plan with mock
+PWM [64,0,0] -> [0,0,0], never telemetry from the Node run or physical proof.
+Reuse existing Linux/Windows native-kit CI and firmware compilation gates.
+Close this first connected native path after proof; no transport/receipt/catalog
+polish by default. Next resolve one concrete manual-bench reproducibility gap or
+external developer adoption path, preserving SDK/format, data, hardware and
+adoption axes. Human electrical/olfactory observations remain NOT RUN; physical
+experimentation and independent adoption are not inferred from software success.
+
 ## Installed Node quantitative dossier consumer — 2026-12-01 evening
 
 Observation-export planning (#59) is closed; main CI8/8 green. The next installed

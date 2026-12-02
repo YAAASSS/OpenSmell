@@ -11,6 +11,7 @@ on:
       - "tools/native_kit.py"
       - "tools/npm_command.py"
       - "tools/verify_native_kit.py"
+      - "tools/native_quantitative_proof.py"
       - "tools/build_developer_kit.py"
       - "examples/developer_kit/**"
       - "tools/verify_dry_load.py"
@@ -32,6 +33,7 @@ on:
       - "examples/firmware_lifecycle/**"
       - "examples/lifecycle_client/**"
       - "packages/lifecycle-client/**"
+      - "packages/javascript/**"
       - "examples/synthetic_keller*"
       - ".github/workflows/firmware.yml"
   pull_request:
@@ -44,6 +46,7 @@ on:
       - "tools/native_kit.py"
       - "tools/npm_command.py"
       - "tools/verify_native_kit.py"
+      - "tools/native_quantitative_proof.py"
       - "tools/build_developer_kit.py"
       - "examples/developer_kit/**"
       - "tools/verify_dry_load.py"
@@ -65,6 +68,7 @@ on:
       - "examples/firmware_lifecycle/**"
       - "examples/lifecycle_client/**"
       - "packages/lifecycle-client/**"
+      - "packages/javascript/**"
       - "examples/synthetic_keller*"
       - ".github/workflows/firmware.yml"
 
