@@ -13,6 +13,7 @@ import venv
 import zipfile
 import platform
 from .npm_command import npm_command
+from .native_quantitative_proof import verify as verify_quantitative
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True,help='New evidence directory')
     args=parser.parse_args(); archive=args.archive.resolve(strict=True)
     compiler=args.compiler.resolve(strict=True)
+    args.output=args.output.resolve()
     args.output.mkdir(parents=True,exist_ok=False)
     result={'result':'incomplete','physical_validation':False,'platform':platform.platform(),'python':sys.version,'node_version':subprocess.check_output(['node','--version'],text=True).strip(),'archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest()}
     def save(): (args.output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -33,13 +35,13 @@ def main():
             names=z.namelist()
             if len(set(names))!=len(names) or any(not (kit/n).resolve().is_relative_to(kit) for n in names): raise ValueError('Unsafe ZIP')
             z.extractall(kit)
-        env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME'}}
+        env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME','NODE_PATH','NODE_OPTIONS'}}
         env['PYTHONDONTWRITEBYTECODE']='1'
         venv.EnvBuilder(with_pip=True,system_site_packages=True).create(work/'venv with spaces')
         environment=work/'venv with spaces'
         python=environment/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
-        def run(command,expected=0):
-            r=subprocess.run([str(c) for c in command],cwd=kit,env=env,capture_output=True,text=True,timeout=180)
+        def run(command,expected=0,environment=env):
+            r=subprocess.run([str(c) for c in command],cwd=kit,env=environment,capture_output=True,text=True,timeout=180)
             if r.returncode!=expected: raise RuntimeError(f'{command}: {r.returncode} {r.stdout} {r.stderr}')
             return r.stdout
         wheel,=(kit/'packages').glob('*.whl')
@@ -71,6 +73,7 @@ def main():
         node=json.loads(run(['node','try_client.cjs',json.dumps([str(host),'--realtime','--simulate-enable']),'opensmell-esp32-dry-load-001','device-plan.json']))
         assert [node[k]['state'] for k in ['completed','stopped','unknown']]==['completed','stopped','unknown']
         (args.output/'node.json').write_text(json.dumps(node,indent=2)+'\n')
+        result['quantitative']=verify_quantitative(kit,host,python,Path(shutil.which('node')).resolve(),args.output/'quantitative',env,run)
         if os.name != 'nt':
             sys.dont_write_bytecode=True
             spec=importlib.util.spec_from_file_location('extracted_pty',kit/'native/tools/serial_pty_bench.py')

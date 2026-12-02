@@ -1687,6 +1687,11 @@ compile the actual dry-load sketch from an extracted archive using a supplied
 local C++ compiler, then use the installed SDK. Pinned dependency headers/license
 are included explicitly; build never launches an endpoint or accesses hardware.
 
+The [quantitative native recipe](examples/developer_kit/NATIVE_QUANTITATIVE.md)
+joins an explicit CH0 Core policy and moved dossier to the installed Node CLI/API
+against that compiled sketch. Software completion, Stop, unarmed refusal and link
+loss remain separate from its deterministic mock PWM trace and physical results.
+
 The [first Windows PowerShell path](examples/developer_kit/WINDOWS_NATIVE.md)
 uses the same kit with an explicit local MinGW compiler and a native `.exe`.
 It keeps compilation separate from installed SDK trials and physical hardware.
