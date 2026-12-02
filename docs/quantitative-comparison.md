@@ -128,6 +128,51 @@ try_native_experiment.cjs Stop/loss recipe works with these first/second/third I
 This is actual firmware source with fake IO, not physical hardware compatibility.
 Compilation/BOARD_BUILD.md and human electrical evidence remain separate.
 
+## Optional pinned publisher comparison
+
+A caller-supplied exact publisher workbook can use the same path; neither kit nor
+CI downloads or redistributes that corpus. Follow INSTALLED_KELLER_REFERENCE.md
+for source/provenance and the installed bounded preparer. On2026-12-02 this path
+was actually tried with workbook SHA256
+`efcb1b07558431c869c5578abcd3fa1e4405a38cc68a8b1c1621594c673d9f62`:
+
+```sh
+opensmell prepare-keller-reference /caller/publisher.xlsx --observations 2500 2504 --output-directory new-publisher-input
+opensmell import-keller-cohort new-publisher-input/observations.csv --rows 1 2 --source new-publisher-input/source.json --output new-publisher-cohort.osmell
+```
+
+These are zero-based source observations2500/2504 (worksheet rows2504/2508),
+prepared CSV records1/2. Their explicitly present flower ratings are26/39. Source
+observation2501 has absent flower and must not be substituted as numeric zero.
+Inspect and select actual observation IDs; for this fixed cohort the quantitative
+result is index1, as in the synthetic setup above:
+
+```python
+import json
+from pathlib import Path
+for row in json.loads(Path('new-publisher-cohort.osmell').read_bytes())['org.opensmell.experimental.perceptual-csv-cohort']['results']:
+    print(row['observation_id'])
+```
+
+Pass those two IDs explicitly to prepare_comparison.py with
+--cohort new-publisher-cohort.osmell, result indices1, caller odor IDs
+urn:caller:publisher:2500 and urn:caller:publisher:2504, the same
+profiles/comparison.json, --duration1 and a new output directory. The profile is
+a caller's illustrative rating0..100 -> CH0 policy, not a publisher hardware map.
+Expected A/B/A commands are0.26/0.39/0.26. The source CSV observed in this run has
+SHA256 `88971dd541694fdd94453b48e917c3c204b995062157baaa10a00aea364e773b`.
+
+The actual extracted-kit installed trial recovered both exact original cohort
+and prepared CSV from the retained Core exports, removed the caller input copies,
+and observed Python/Node completion, Node Stop and uncertain tail on the real
+native source host. A separate deterministic replay observed mock PWM66/99 then
+zero, distinct from receipt telemetry. The archive's normal pinned headers/compiler
+path was used; Node ran without Python on PATH. This is a local inherited-dependency
+software proof, not a new clean environment, physical/electrical/olfactory result,
+statistical comparison, source authentication or third-party adoption. Source
+ratings are supplied historical observations; new software receipts create no
+new measurement. No publisher data is added to the repository or kit.
+
 ## Bounds and proof
 
 1..16 unique selections, combined exact Core bytes<=4MiB and composed graph<=8MiB.
