@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/core-selection-set-20261202",
-    "commit": "38ae857497a492b15fb7100d352fef8d770097d1",
+    "commit": "da5c33300b8070fd9aecb136116a0d0621bfe26f",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
-    "resume_action": "Finish full Python/extracted native comparison proof and exact-head CI; correct failures, merge and verify main. Draft RFC0018 is new; existing0016 restored."
+    "resume_action": "Final comparison recipe requires two distinct Observation IDs; check final exact-head CI, native proof and full2697 local tests, then merge and post-main proof."
   },
   "last_result": {
     "session_kind": "scheduled",
