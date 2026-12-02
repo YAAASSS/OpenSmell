@@ -13,7 +13,7 @@ Python observation dossiers already work; their permissive demonstration mapper
 is unchanged. This composition reuses the explicit Core unit/scale policy and is
 independently revalidated by both installed consumers. Dossier0.1/0.2, profile0.1,
 Core0.1 and Device Protocol0.1 versions are unchanged. The application convention
-is proposed in [Draft RFC-0018](../rfcs/RFC-0018.md), not a new normative format.
+is proposed in [Draft RFC-0018](https://github.com/YAAASSS/OpenSmell/blob/main/rfcs/RFC-0018.md), not a new normative format.
 
 ## Installed SDK and CLI
 
