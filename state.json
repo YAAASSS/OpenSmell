@@ -1,1570 +1,122 @@
 {
   "schema_version": 1,
   "last_completed_brussels_date": "2026-12-02",
-  "last_processed_main_sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-  "lease": {
-    "owner": "core-selection-set-1796230820659-c02137b246a42",
-    "acquired_at": "2026-12-02T17:00:43.569Z",
-    "expires_at": "2026-12-02T21:00:43.569Z"
-  },
-  "open_work": {
-    "branch": "fix/comparison-kit-links-20261202",
-    "commit": "7846678d0d9b20666759de42c7e93a594b68bd25",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/64",
-    "merged_main": "9280f2fe135bf599541e38fd96459d916c92e500",
-    "completed_feature": {
-      "head": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-      "tree": "852494a1383919640d2933937590e1d3e0641d4b",
-      "main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410",
-      "pr": 63,
-      "checks": {
-        "total_count": 10,
-        "check_runs": [
-          {
-            "id": 143647736545,
-            "name": "Portable Python / JavaScript interoperability",
-            "node_id": "CR_kwDOULWyE88AAAAhchKC4Q",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "ad9a7461-3475-569a-8543-2e5b36a41023",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736545",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736545",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736545",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:29:06Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736545/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736517,
-            "name": "Python 3.13",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCxQ",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "ba447f97-5232-56d9-82b1-3ae0a87092f4",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736517",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736517",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736517",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:36Z",
-            "completed_at": "2026-12-02T17:28:05Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736517/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736513,
-            "name": "Optional actual LSL marker interoperability / Python 3.12",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCwQ",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "4ceb11af-1e09-5d26-997b-5cff21d869f0",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736513",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736513",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736513",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:36Z",
-            "completed_at": "2026-12-02T17:26:28Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736513/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736499,
-            "name": "Python 3.12",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCsw",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "4c1d053a-3fce-5555-8938-25b456ed99b7",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736499",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736499",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736499",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:28:00Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736499/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736464,
-            "name": "Clean offline kit / Linux x86_64 CPython 3.12",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCkA",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "1c01fa33-8268-55b0-8c31-4a5b48768212",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736464",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736464",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736464",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:26:57Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736464/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736449,
-            "name": "Python 3.11",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCgQ",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "c4712c12-19f3-57d7-9b5f-7d5fc7ca230f",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736449",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736449",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736449",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:36Z",
-            "completed_at": "2026-12-02T17:27:58Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736449/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736416,
-            "name": "Python 3.10",
-            "node_id": "CR_kwDOULWyE88AAAAhchKCYA",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "1f232d1a-d9dd-5cda-a0a0-985d7018bd08",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736416",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736416",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736416",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:28:00Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736416/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736202,
-            "name": "Optional RDKit molecular interoperability / Python 3.12",
-            "node_id": "CR_kwDOULWyE88AAAAhchKBig",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "02574704-b0bc-5424-aa27-475bd6159c2f",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736202",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736202",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243964/job/143647736202",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:25:58Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736202/annotations"
-            },
-            "check_suite": {
-              "id": 126925725670
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647736000,
-            "name": "compile-and-bench (ubuntu-latest)",
-            "node_id": "CR_kwDOULWyE88AAAAhchKAwA",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "47e81f12-838d-50db-82dc-9bad734cdc1e",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736000",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243727/job/143647736000",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243727/job/143647736000",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:34Z",
-            "completed_at": "2026-12-02T17:28:47Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647736000/annotations"
-            },
-            "check_suite": {
-              "id": 126925724904
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "id": 143647735693,
-            "name": "compile-and-bench (windows-2025)",
-            "node_id": "CR_kwDOULWyE88AAAAhchJ_jQ",
-            "head_sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-            "external_id": "2e526e58-2aaf-5fa1-921b-c793ed4a5aaa",
-            "url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647735693",
-            "html_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243727/job/143647735693",
-            "details_url": "https://github.com/YAAASSS/OpenSmell/actions/runs/46933243727/job/143647735693",
-            "status": "completed",
-            "conclusion": "success",
-            "started_at": "2026-12-02T17:25:35Z",
-            "completed_at": "2026-12-02T17:27:48Z",
-            "output": {
-              "title": null,
-              "summary": null,
-              "text": null,
-              "annotations_count": 0,
-              "annotations_url": "https://api.github.com/repos/YAAASSS/OpenSmell/check-runs/143647735693/annotations"
-            },
-            "check_suite": {
-              "id": 126925724904
-            },
-            "app": {
-              "id": 15368,
-              "client_id": "Iv1.05c79e9ad1f6bdfa",
-              "slug": "github-actions",
-              "node_id": "MDM6QXBwMTUzNjg=",
-              "owner": {
-                "login": "github",
-                "id": 9919,
-                "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
-                "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/github",
-                "html_url": "https://github.com/github",
-                "followers_url": "https://api.github.com/users/github/followers",
-                "following_url": "https://api.github.com/users/github/following{/other_user}",
-                "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/github/subscriptions",
-                "organizations_url": "https://api.github.com/users/github/orgs",
-                "repos_url": "https://api.github.com/users/github/repos",
-                "events_url": "https://api.github.com/users/github/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/github/received_events",
-                "type": "Organization",
-                "user_view_type": "public",
-                "site_admin": false
-              },
-              "name": "GitHub Actions",
-              "description": "Automate your workflow from idea to production",
-              "external_url": "https://help.github.com/en/actions",
-              "html_url": "https://github.com/apps/github-actions",
-              "created_at": "2018-07-30T09:30:17Z",
-              "updated_at": "2026-06-18T16:17:48Z",
-              "permissions": {
-                "actions": "write",
-                "administration": "read",
-                "artifact_metadata": "write",
-                "attestations": "write",
-                "checks": "write",
-                "code_quality": "write",
-                "contents": "write",
-                "copilot_requests": "write",
-                "deployments": "write",
-                "discussions": "write",
-                "drives": "write",
-                "issues": "write",
-                "merge_queues": "write",
-                "metadata": "read",
-                "models": "read",
-                "packages": "write",
-                "pages": "write",
-                "pull_requests": "write",
-                "repository_hooks": "write",
-                "repository_projects": "write",
-                "security_events": "write",
-                "statuses": "write",
-                "vulnerability_alerts": "read"
-              },
-              "events": [
-                "branch_protection_rule",
-                "check_run",
-                "check_suite",
-                "create",
-                "delete",
-                "deployment",
-                "deployment_status",
-                "discussion",
-                "discussion_comment",
-                "fork",
-                "gollum",
-                "issues",
-                "issue_comment",
-                "label",
-                "merge_group",
-                "milestone",
-                "page_build",
-                "public",
-                "pull_request",
-                "pull_request_review",
-                "pull_request_review_comment",
-                "push",
-                "registry_package",
-                "release",
-                "repository",
-                "repository_dispatch",
-                "status",
-                "watch",
-                "workflow_dispatch",
-                "workflow_run"
-              ]
-            },
-            "pull_requests": [
-              {
-                "url": "https://api.github.com/repos/YAAASSS/OpenSmell/pulls/63",
-                "id": 5611341477,
-                "number": 63,
-                "head": {
-                  "ref": "feat/core-selection-set-20261202",
-                  "sha": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                },
-                "base": {
-                  "ref": "main",
-                  "sha": "6fe2d53743deeba711ab571fed834132e503f9d2",
-                  "repo": {
-                    "id": 1354084883,
-                    "url": "https://api.github.com/repos/YAAASSS/OpenSmell",
-                    "name": "OpenSmell"
-                  }
-                }
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "resume_action": "PR63 feature and PR64 two-link correction merged; native/publisher post63 proofs pass and64CI10/10. Finish clean final archive/link verification, final Work save and release; do not redo completed feature."
-  },
+  "last_processed_main_sha": "9280f2fe135bf599541e38fd96459d916c92e500",
+  "lease": null,
+  "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
-    "slot": "2026-12-02T06:00",
-    "completed_at": "2026-12-02T05:32:10.499Z",
-    "objective": "Extracted quantitative Core CH0 dossier -> installed Node CLI/API -> actual native dry-load sketch, plus extracted ESP32 compilation into a retained manual-bench record",
-    "commit": "6fe2d53743deeba711ab571fed834132e503f9d2",
-    "tested_commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
-    "tested_tree": "9444b5a621f8489b87c05958c0a97e2715de1340",
+    "slot": "2026-12-02T18:00",
+    "completed_at": "2026-12-02T17:50:55.956Z",
+    "objective": "Portable two-observation quantitative comparison from exact Core sources through installed Python/Node and actual native dry-load source",
+    "commit": "9280f2fe135bf599541e38fd96459d916c92e500",
+    "tested_commit": "7846678d0d9b20666759de42c7e93a594b68bd25",
+    "tested_tree": "b05952b2fe9d9e489dfdec5cc3b3f4da3fd8975d",
     "merged": true,
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
     "pull_requests": [
-      "https://github.com/YAAASSS/OpenSmell/pull/61",
-      "https://github.com/YAAASSS/OpenSmell/pull/62"
+      "https://github.com/YAAASSS/OpenSmell/pull/63",
+      "https://github.com/YAAASSS/OpenSmell/pull/64"
     ],
+    "feature": {
+      "tested_commit": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
+      "tested_tree": "852494a1383919640d2933937590e1d3e0641d4b",
+      "merged_main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410"
+    },
     "checks": {
-      "local_focused": 14,
-      "new_board_unit_cases": 5,
-      "local_focused_seconds": 0.23,
-      "ci_python312": "2026-12-02T05:22:57.5444205Z ================= 2669 passed, 6 skipped in 104.67s (0:01:44) ==================",
-      "ci_result": "All20 exact-head checks passed for PR61 and all20 for PR62. Python3.10-3.13, RDKit/LSL, portable/clean kit, Linux/Windows native and existing three ESP32 target gates retained.",
+      "local_python": {
+        "passed": 2697,
+        "seconds": 109.95,
+        "new_cases": 22,
+        "focused_overlap": 116
+      },
+      "node_planner_cases": 65,
+      "ci": "10/10 exact-head checks each for PR63 and PR64; final main10/10 success. Python3.10-3.13, RDKit/LSL, portable/clean kits, native Linux/Windows and existing three board targets preserved.",
+      "ci_python312": "2026-12-02T17:27:43.4374244Z ================= 2691 passed, 6 skipped in 109.66s (0:01:49) ==================",
       "main_ci": {
         "total": 10,
         "success": 10
       },
-      "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46817088124",
-      "installed_native": "Actual extracted kit builds actual sketch with pinned committed ArduinoJson. Fresh installed wheel prepares explicit CH0/1s three-trial dossier, moved and original copies removed. Packed installed Node CLI/API run on PATH without Python, with only declared compiler runtime path retained on Windows. Complete/Stop-second/lose-second/unarmed refusal have expected halted tails; exact snapshots, supplied0.1/5 bounds and .099/5.001 refusal, hash-consistent stale late plan/no child, output collision and late live5.1s mismatch/no render pass.",
-      "pins": "Separate deterministic replay of retained first plan on same compiled native source: mock PWM[64,0,0], correlated completion, [0,0,0]. Not Node run telemetry or physical measurement.",
-      "prior_native": "75 actual source exchanges, source/include inventory guards, installed Python/Node/CLI lifecycle and owned PTY Stop preserved.",
-      "board": "Actual extracted PlatformIO6.1.18 dry-load compilation passed twice on exact head and again on main. Four regular nonempty artifacts checked against source/binary hashes; changed project refuses before output and collision preserves prior build. No upload or physical execution. Local real extracted negative frontend entry preserves incomplete/collision results.",
-      "board_artifacts": {
-        "artifacts/firmware.bin": {
-          "sha256": "7da1e8160c38737890970bc6ed97e7af73b0c2cc001fc6cd82a97ebe31f9def2",
-          "byte_length": 291664
-        },
-        "artifacts/firmware.elf": {
-          "sha256": "dd71c735911497c6fd10f0994d2fb495e11badf4575b260e07b8e2b36832685c",
-          "byte_length": 6728872
-        },
-        "artifacts/bootloader.bin": {
-          "sha256": "3d234a7471f67b013686dabd4dee7c1fa915c9928463616a94bc9297acf1abf8",
-          "byte_length": 17536
-        },
-        "artifacts/partitions.bin": {
-          "sha256": "148b959cbff1c38aa8e1d5c0ba9d612c54997b945e56a63f41223eef650653a1",
-          "byte_length": 3072
-        }
+      "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46934411193",
+      "native": "Fresh extracted kit + installed wheel/npm outside checkout compiles actual pinned ArduinoJson sketch; independent observations/result index1, moved dossier and removed input copies retain exact opaque/nested Core. Python/Node complete3, Stop second halts tail, loss second remains unknown, deliberate wrapper rejection second halts. Hash-consistent late source mutation, stale late plan, output collision, duplicate Observation selection and late live CH9 mismatch refuse before child/render as appropriate.",
+      "commands": "Synthetic .26/.80/.26; actual publisher .26/.39/.26. Separate deterministic source mock PWM66/204 or66/99 thenzero is not telemetry from SDK executions or physical measurement.",
+      "publisher": {
+        "workbook_sha256": "efcb1b07558431c869c5578abcd3fa1e4405a38cc68a8b1c1621594c673d9f62",
+        "observations": [
+          2500,
+          2504
+        ],
+        "worksheet_rows": [
+          2504,
+          2508
+        ],
+        "selected_records": [
+          1,
+          2
+        ],
+        "result_index": 1,
+        "flower": [
+          26,
+          39
+        ],
+        "csv_sha256": "88971dd541694fdd94453b48e917c3c204b995062157baaa10a00aea364e773b",
+        "source_recovered": true,
+        "redistributed": false
       },
-      "post_merge": "Fetched/fast-forwarded clean main, exact tested tree matched. Rebuilt actual kit/wheel on main and repeated entire extracted installed Node/native/Python/PTY proof successfully. Main CI10/10 including actual extracted board compilation passed.",
+      "analysis": "Actual installed historical Python analysis partial exit3, measurements8/5/0, only third trial unassociated. Duplicate one Observation across first/third stays ambiguous/excluded. Actual Node receipt refused exit1 with no output; next objective.",
+      "post_merge": "Clean main63 archive repeated full native and actual publisher proofs; main64 changes only2canonical Markdown URLs and CI10/10. Final clean main64 archive and both targets verified.",
+      "final_archive": {
+        "sha256": "8f7908202df040b713815cddea4bdac91580dde951f1d3ec2c3a0276c260fca7",
+        "checkout_commit": "9280f2fe135bf599541e38fd96459d916c92e500",
+        "checkout_dirty": false
+      },
       "artifacts": [
         {
-          "id": 15574266122,
-          "name": "experimental-led-lifecycle-native-proof",
-          "digest": "sha256:9a8c09ff8b088ea306986ff0ff00cee340d6e0bcb767decfe9c1b9512c4390cc",
-          "expires_at": "2026-12-16T05:29:31Z"
-        },
-        {
-          "id": 15574226311,
-          "name": "opensmell-native-source-kit",
-          "digest": "sha256:2f6b1a49bea39e97e9532b48e8c93f869107bbf5a695b96918bf26db7c641f4e",
-          "expires_at": "2026-12-16T05:29:30Z"
-        },
-        {
-          "id": 15573189251,
-          "name": "synthetic-perceptual-native-proof",
-          "digest": "sha256:6d15d49e26fafe84c72b32402a8de7442e754cec1bd92af7c4ce8d0f09284915",
-          "expires_at": "2026-12-16T05:29:38Z"
-        },
-        {
-          "id": 15572194869,
+          "id": 15636833956,
           "name": "windows-extracted-native-kit",
-          "digest": "sha256:7f99ca36d9e399b7716e6a53544674346495c125d1f254debda01d4dd93038ea",
-          "expires_at": "2026-12-16T05:27:46Z"
+          "digest": "sha256:c218f7c32e4abc48a993758f78c6765899768c09ac4e8a00f66846a2dbc7614b",
+          "expires_at": "2026-12-16T17:45:58Z"
+        },
+        {
+          "id": 15635794913,
+          "name": "experimental-led-lifecycle-native-proof",
+          "digest": "sha256:231017f6889d98cb71d7079866efd9a3edf5a386d1186bf0760bcd20ebd395e4",
+          "expires_at": "2026-12-16T17:48:04Z"
+        },
+        {
+          "id": 15635789900,
+          "name": "synthetic-perceptual-native-proof",
+          "digest": "sha256:8881e6ddeda132dcf84e6a86ccc5be3e0bfc7f4e5e125c3d753e46fbd577c197",
+          "expires_at": "2026-12-16T17:48:13Z"
+        },
+        {
+          "id": 15635462828,
+          "name": "opensmell-native-source-kit",
+          "digest": "sha256:bbf1a0af24f645f3da7ff50f2590aae88b0616970d40af16b21f2e2c233d8841",
+          "expires_at": "2026-12-16T17:48:02Z"
         }
       ],
       "physical_access": false
     },
     "limitations": [
-      "Synthetic caller-owned flower rating0..10 -> CH0 PWM fraction; conservative supplied CH0 subset max5s, actual endpoint still3channels. No calibrated actuator/flow/odor mapping or independent adoption evidence.",
-      "Native GPIO/clock/input are mocks; separate deterministic pin replay is not telemetry from Node executions. ESP32 compilation is not observed board execution. Human electrical/olfactory DRY_LOAD_RESULTS remains NOT RUN.",
-      "Node dossier report/board build record are experimental application artifacts, not new wire contracts. SDK/Core/protocol/RFC maturity unchanged. File reads/writes and hashes are best-effort consistency, not locks/atomic database/authentication. Trusted endpoints/compilers are not sandboxed; no reconnect/retry/persistent exactly-once.",
-      "Python native proof inherits build dependencies. Extracted board path requires explicit PlatformIO6.1.18 and may acquire configured pinned resources; no new offline toolchain/bit-reproducible or Windows ESP32 build claim.",
-      "Initial native pin proof omitted an explicit sampled low before high; proof corrected, firmware unchanged. Initial local PTY lacked PySerial; repeated successfully with explicit3.5wheel. Initial Windows Node proof removed required MinGW runtime DLL path; now retains only explicit compiler runtime directory and refuses resolvable python/python3/py. Final exact-head Windows and main checks pass without weakening SDK/live checks.",
-      "No physical port/GPIO/flash/order/diffusion/media/tag/release/registry publication/spend/third-party message/new automation."
+      "Experimental Draft RFC0018 application composition1..16/4MiB sources/8MiB graph; existing CSV/profile/trial/plan/frame bounds preserved. Caller IDs explicit, no identity inference, calibration, filling absence or joins.",
+      "Native clocks/GPIO/input mocked. No electrical/olfactory or independent third-party evidence; physical bench NOT RUN. Firmware compile success does not prove execution on board.",
+      "Node receipts currently unsupported by passive analysis; Python path works with explicit one-use observations. Third repeated command supplies no new measurement.",
+      "Source hashes/IO are best-effort snapshots, not signatures/transactions. Trusted compilers/endpoints not sandboxed. No new TS compilation or offline closure/bit-reproducible claim.",
+      "No physical port/flash/diffusion/purchase/tag/release/registry/media/third-party message/new automation."
     ],
-    "handoff_library_file_id": "libfile_cbac3f22568c81918b6ded9bd5e70355",
-    "lease_acquired_at": "2026-12-02T05:02:13.806Z",
+    "handoff_library_file_id": "libfile_51be937ee7288191bbee2ee54afc2700",
+    "lease_acquired_at": "2026-12-02T17:00:43.569Z",
     "coordination": {
       "initial_lease_acquired": true,
       "owner_confirmed_remote_before_project_writes": true,
       "current_run_helpers_initialized": true,
       "no_renewal": true
     },
-    "elapsed_under_lease_minutes": 30,
+    "elapsed_under_lease_minutes": 50,
     "platform_blocker": null
   },
   "recent_sessions": [
-    {
-      "session_kind": "scheduled",
-      "slot": "2026-11-28T18:00",
-      "completed_at": "2026-11-28T17:20:42.447Z",
-      "objective": "Wheel-only quantitative workspace and normal extracted kit entry: passive synthetic selection/cohort/table, explicit trial profiles, separately chosen software execution and historical analysis CSV export",
-      "commit": "6971e872305b749d9dd0e8beb156d237d59836be",
-      "tested_commit": "d5576f8902e15ccd7b7fedf091e7c54c0a3220e7",
-      "tested_tree": "51c9f5cc26c432f7ccdadb58957dec4f8576a2e2",
-      "merged": true,
-      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/54",
-      "checks": {
-        "focused": 35,
-        "new_tests": 10,
-        "focused_seconds": 1.01,
-        "python_full_local": 2649,
-        "python_full_local_seconds": 108.54,
-        "python_full_local_scope": "Before one added Git checkout regression test; final35 focused and final exact-head CI cover final changes. Counts overlap.",
-        "standard_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46169344590",
-        "push_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46169339986",
-        "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46169344631",
-        "ci_result": "All20 exact-head push/PR checks successful; Python3.10-3.13, dedicated RDKit/LSL, clean offline kit, portable Python/JS, Linux/Windows native and3ESP32 compile gates retained. Fresh rules/reviews/threads/main inspected, no blocking requirement.",
-        "ci_python312": "2644passed,6skipped,103.93s",
-        "installed": "Fresh clean venv installs SDK+verified normal dependency wheels only, no inherited sites/optional imports or Node on PATH, outside checkout. Executes actual packaged README: raw selection2/1/3/4 ->3accepted(1no numeric)/1refused ->3observations/6measurements ->3explicit trial policies5/.1/.2 -> installed simulator completion/Stop/lifecycle unknown -> explicit historical analysis numeric counts4/2/0 and6CSVrows, exact small CSV recovery. Moved dossier/original paths removed; second lost reply completed/unknown/not_attempted with2renders; collision and hash-consistent stale policy start no process. CI repeats with no network interfaces.",
-        "extracted_kit": "Built offline archive includes QUANTITATIVE_STARTER.md and normal START_HERE entry; full clean extracted kit verification passed locally, including passive installed quantitative initialization and existing interlanguage trials.",
-        "byte_identity": "Reproduced core.autocrlf=true conversion changes CSV/source bytes and makes fixed trials stale before output; scoped -text resources and actual Git checkout regression test preserve bytes and normal preparation now passes.",
-        "post_merge": "Fetched/fast-forwarded actual main, exact tested tree; rebuilt wheel and repeated full clean installed README/analysis/unknown/collision/stale proof successfully.",
-        "main_wheel_sha256": "82fb90dec79bdeaf811b16729e871580ffcf657de908bc43cb96b94be2366287",
-        "artifact": 15273121203,
-        "artifact_digest": "sha256:dbfd53f4e396b61d590650baf4f37831cb9e2bc1449dd15565337f906415e7a8",
-        "kit_artifact": 15273366390,
-        "kit_artifact_digest": "sha256:3c91b8568e352130a48dc42145502931fefb7fe4d2fb537a13f8ef4e7764d567",
-        "main_ci_at_report": "8of10 main-triggered checks success, others pending, no failure observed.20 exact-head checks green, identical tree, installed post-main proof passed.",
-        "physical_access": false
-      },
-      "limitations": [
-        "Experimental passive initializer/local manifest; semantic starter/API, Core/device contracts and Draft maturity unchanged. No template catalog or automatic import/plan/send/transport.",
-        "Declared synthetic CSV, source/license/identifiers and historical observation associations, not empirical participant/trial outcome data. Joined coverage includes categorical-only observation; no numeric zero/imputation or measurement inferred from software completion.",
-        "Fixed resource IDs bind exact CSV basename/bytes, source declaration and documented order. Edits require explicit reselection/repreparation and associations; Git checkout conversion now prevented for authored assets. Hashes not signatures.",
-        "Existing selector/cohort/dossier/frame/live bounds retained; exact selected CSV recovered, unselected full source unembedded/unrecoverable. Original source/context/unknowns retained; no normalization, averaging or calibrated odor mapping.",
-        "One verifier expectation initially wrongly assumed partial for categorical-only observation; corrected to actual joined projection scope without runtime weakening. Final installed/CI/main proofs pass.",
-        "Clean dependency closure proof target remains CPython3.12/Linuxx86_64/glibc>=2.28. No new Windows offline or independent adoption claim. Human electrical/olfactory observations remain NOT RUN; software LED/native gates do not prove odor.",
-        "No physical port/GPIO/flash/order/diffusion/media/tag/release/registry publication/paid service/third-party messaging/new automation."
-      ],
-      "handoff_library_file_id": "libfile_fde3_f-c6a1c33a4420819191e7bceb0e2d9d83_44ff1f20787081919dd91de18843de02",
-      "lease_acquired_at": "2026-11-28T17:00:00.001Z",
-      "coordination": {
-        "initial_lease_acquired": true,
-        "acquisition_confirmed_remote_sha": "e516231ae8f03523c37fb938857b806bbcb9dfc7",
-        "helpers_initialized_and_asserted_this_run": true,
-        "no_renewal": true
-      },
-      "elapsed_under_lease_minutes": 21,
-      "platform_blocker": null
-    },
     {
       "session_kind": "scheduled",
       "slot": "2026-11-29T06:00",
@@ -2009,9 +561,121 @@
       },
       "elapsed_under_lease_minutes": 30,
       "platform_blocker": null
+    },
+    {
+      "session_kind": "scheduled",
+      "slot": "2026-12-02T18:00",
+      "completed_at": "2026-12-02T17:50:55.956Z",
+      "objective": "Portable two-observation quantitative comparison from exact Core sources through installed Python/Node and actual native dry-load source",
+      "commit": "9280f2fe135bf599541e38fd96459d916c92e500",
+      "tested_commit": "7846678d0d9b20666759de42c7e93a594b68bd25",
+      "tested_tree": "b05952b2fe9d9e489dfdec5cc3b3f4da3fd8975d",
+      "merged": true,
+      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
+      "pull_requests": [
+        "https://github.com/YAAASSS/OpenSmell/pull/63",
+        "https://github.com/YAAASSS/OpenSmell/pull/64"
+      ],
+      "feature": {
+        "tested_commit": "eac110e0e2ccbc89d2cb89503217349faf0ebf77",
+        "tested_tree": "852494a1383919640d2933937590e1d3e0641d4b",
+        "merged_main": "e237f7e4cb9feeebce9eee76d7ff65a15e59b410"
+      },
+      "checks": {
+        "local_python": {
+          "passed": 2697,
+          "seconds": 109.95,
+          "new_cases": 22,
+          "focused_overlap": 116
+        },
+        "node_planner_cases": 65,
+        "ci": "10/10 exact-head checks each for PR63 and PR64; final main10/10 success. Python3.10-3.13, RDKit/LSL, portable/clean kits, native Linux/Windows and existing three board targets preserved.",
+        "ci_python312": "2026-12-02T17:27:43.4374244Z ================= 2691 passed, 6 skipped in 109.66s (0:01:49) ==================",
+        "main_ci": {
+          "total": 10,
+          "success": 10
+        },
+        "firmware_ci": "https://github.com/YAAASSS/OpenSmell/actions/runs/46934411193",
+        "native": "Fresh extracted kit + installed wheel/npm outside checkout compiles actual pinned ArduinoJson sketch; independent observations/result index1, moved dossier and removed input copies retain exact opaque/nested Core. Python/Node complete3, Stop second halts tail, loss second remains unknown, deliberate wrapper rejection second halts. Hash-consistent late source mutation, stale late plan, output collision, duplicate Observation selection and late live CH9 mismatch refuse before child/render as appropriate.",
+        "commands": "Synthetic .26/.80/.26; actual publisher .26/.39/.26. Separate deterministic source mock PWM66/204 or66/99 thenzero is not telemetry from SDK executions or physical measurement.",
+        "publisher": {
+          "workbook_sha256": "efcb1b07558431c869c5578abcd3fa1e4405a38cc68a8b1c1621594c673d9f62",
+          "observations": [
+            2500,
+            2504
+          ],
+          "worksheet_rows": [
+            2504,
+            2508
+          ],
+          "selected_records": [
+            1,
+            2
+          ],
+          "result_index": 1,
+          "flower": [
+            26,
+            39
+          ],
+          "csv_sha256": "88971dd541694fdd94453b48e917c3c204b995062157baaa10a00aea364e773b",
+          "source_recovered": true,
+          "redistributed": false
+        },
+        "analysis": "Actual installed historical Python analysis partial exit3, measurements8/5/0, only third trial unassociated. Duplicate one Observation across first/third stays ambiguous/excluded. Actual Node receipt refused exit1 with no output; next objective.",
+        "post_merge": "Clean main63 archive repeated full native and actual publisher proofs; main64 changes only2canonical Markdown URLs and CI10/10. Final clean main64 archive and both targets verified.",
+        "final_archive": {
+          "sha256": "8f7908202df040b713815cddea4bdac91580dde951f1d3ec2c3a0276c260fca7",
+          "checkout_commit": "9280f2fe135bf599541e38fd96459d916c92e500",
+          "checkout_dirty": false
+        },
+        "artifacts": [
+          {
+            "id": 15636833956,
+            "name": "windows-extracted-native-kit",
+            "digest": "sha256:c218f7c32e4abc48a993758f78c6765899768c09ac4e8a00f66846a2dbc7614b",
+            "expires_at": "2026-12-16T17:45:58Z"
+          },
+          {
+            "id": 15635794913,
+            "name": "experimental-led-lifecycle-native-proof",
+            "digest": "sha256:231017f6889d98cb71d7079866efd9a3edf5a386d1186bf0760bcd20ebd395e4",
+            "expires_at": "2026-12-16T17:48:04Z"
+          },
+          {
+            "id": 15635789900,
+            "name": "synthetic-perceptual-native-proof",
+            "digest": "sha256:8881e6ddeda132dcf84e6a86ccc5be3e0bfc7f4e5e125c3d753e46fbd577c197",
+            "expires_at": "2026-12-16T17:48:13Z"
+          },
+          {
+            "id": 15635462828,
+            "name": "opensmell-native-source-kit",
+            "digest": "sha256:bbf1a0af24f645f3da7ff50f2590aae88b0616970d40af16b21f2e2c233d8841",
+            "expires_at": "2026-12-16T17:48:02Z"
+          }
+        ],
+        "physical_access": false
+      },
+      "limitations": [
+        "Experimental Draft RFC0018 application composition1..16/4MiB sources/8MiB graph; existing CSV/profile/trial/plan/frame bounds preserved. Caller IDs explicit, no identity inference, calibration, filling absence or joins.",
+        "Native clocks/GPIO/input mocked. No electrical/olfactory or independent third-party evidence; physical bench NOT RUN. Firmware compile success does not prove execution on board.",
+        "Node receipts currently unsupported by passive analysis; Python path works with explicit one-use observations. Third repeated command supplies no new measurement.",
+        "Source hashes/IO are best-effort snapshots, not signatures/transactions. Trusted compilers/endpoints not sandboxed. No new TS compilation or offline closure/bit-reproducible claim.",
+        "No physical port/flash/diffusion/purchase/tag/release/registry/media/third-party message/new automation."
+      ],
+      "handoff_library_file_id": "libfile_51be937ee7288191bbee2ee54afc2700",
+      "lease_acquired_at": "2026-12-02T17:00:43.569Z",
+      "coordination": {
+        "initial_lease_acquired": true,
+        "owner_confirmed_remote_before_project_writes": true,
+        "current_run_helpers_initialized": true,
+        "no_renewal": true
+      },
+      "elapsed_under_lease_minutes": 50,
+      "platform_blocker": null
     }
   ],
-  "next_objective": "SDK/data interoperability: make one portable quantitative experiment compare two explicitly selected observations with different CH0 commands, instead of repeating the same Core projection as in the now-closed native recipe. First inspect existing cohort/table/Core projection/dossier contracts and installed examples. If current APIs already support it safely, deliver the runnable installed selection-to-two-plan/native example rather than a new schema. Otherwise implement the smallest source-retaining API needed: caller-selected observations/profiles/durations, exact provenance/unknown values and missing-versus-zero retained, moved dossier, all late invalid trials refused before any send, normal installed execution and unknown/Stop tail guards. No person/chemical identity inference, calibration, property guesses or format/mapper catalog. Human electrical dry-load evidence is a separately authorized manual gate, still NOT RUN; do not flash or make physical commands autonomous. Do not redo PR61/62 or extend Explorer/native receipt diagnostics.",
+  "next_objective": "SDK/data interoperability: accept the installed Node experiment receipt in existing passive analyze-experiment, with exact dossier snapshots and separately supplied observed data joined through explicit one-use Observation/trial bindings. Demonstrated current gap: Python receipt exports historical measures8/5/0 with partial third trial; Node receipt is refused with no output. Preserve missing-versus-zero, opaque provenance, completed versus measured, unknown/stopped/not_attempted and ambiguous/stale/no-output guards. First reusable vertical slice: same moved two-observation dossier plus Python or Node software receipt -> comparable CSV/JSON; no new observation inferred from repeated command, universal receipt protocol, format catalog or Explorer diagnostics. PR63 composition/comparison and PR64 archive links are closed. Human electrical/olfactory validation remains NOT RUN and separate.",
   "automation": {
     "id": "39cc72697e048191a1ba0d3e3e9d787c",
     "title": "OpenSmell — développement autonome quotidien",
@@ -2028,10 +692,10 @@
   },
   "active_product_milestone": {
     "goal": "Installable OpenSmell developer kit spanning data, SDK, device integration and reproducible hardware bench",
-    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved.",
-    "next": "SDK/data interoperability: make one portable quantitative experiment compare two explicitly selected observations with different CH0 commands, instead of repeating the same Core projection as in the now-closed native recipe. First inspect existing cohort/table/Core projection/dossier contracts and installed examples. If current APIs already support it safely, deliver the runnable installed selection-to-two-plan/native example rather than a new schema. Otherwise implement the smallest source-retaining API needed: caller-selected observations/profiles/durations, exact provenance/unknown values and missing-versus-zero retained, moved dossier, all late invalid trials refused before any send, normal installed execution and unknown/Stop tail guards. No person/chemical identity inference, calibration, property guesses or format/mapper catalog. Human electrical dry-load evidence is a separately authorized manual gate, still NOT RUN; do not flash or make physical commands autonomous. Do not redo PR61/62 or extend Explorer/native receipt diagnostics."
+    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved. PR63 closes multi-observation source-retaining quantitative composition plus installed comparison recipe, portable Python/Node execution, actual publisher and native Linux/Windows proofs. PR64 fixes two demonstrated archive guide links. Final main9280f2f CI10/10; no physical/adoption evidence.",
+    "next": "SDK/data interoperability: accept the installed Node experiment receipt in existing passive analyze-experiment, with exact dossier snapshots and separately supplied observed data joined through explicit one-use Observation/trial bindings. Demonstrated current gap: Python receipt exports historical measures8/5/0 with partial third trial; Node receipt is refused with no output. Preserve missing-versus-zero, opaque provenance, completed versus measured, unknown/stopped/not_attempted and ambiguous/stale/no-output guards. First reusable vertical slice: same moved two-observation dossier plus Python or Node software receipt -> comparable CSV/JSON; no new observation inferred from repeated command, universal receipt protocol, format catalog or Explorer diagnostics. PR63 composition/comparison and PR64 archive links are closed. Human electrical/olfactory validation remains NOT RUN and separate."
   },
-  "session_slot": "2026-12-02T18:00",
-  "last_completed_slot": "2026-12-02T06:00",
+  "session_slot": null,
+  "last_completed_slot": "2026-12-02T18:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
