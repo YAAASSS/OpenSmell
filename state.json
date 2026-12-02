@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/core-selection-set-20261202",
-    "commit": "da5c33300b8070fd9aecb136116a0d0621bfe26f",
+    "commit": "c635a19f800844bcc41158a560fc7c5c49c15bae",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/63",
-    "resume_action": "Final comparison recipe requires two distinct Observation IDs; check final exact-head CI, native proof and full2697 local tests, then merge and post-main proof."
+    "resume_action": "All local2697 tests,65 Node cases, final installed/native comparison and actual pinned publisher2500/2504 -> CH0.26/.39 proof pass. Check exact-head CI after packaged-guide update, merge and repeat main installed/native proof, save Work report, release."
   },
   "last_result": {
     "session_kind": "scheduled",
