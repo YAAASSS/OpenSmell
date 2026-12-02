@@ -2,7 +2,11 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-12-01",
   "last_processed_main_sha": "c2d0b688a77b6f7d32ac7b4219889d606024bc2d",
-  "lease": null,
+  "lease": {
+    "owner": "node-native-1796187733806-07374e8595c068",
+    "acquired_at": "2026-12-02T05:02:13.806Z",
+    "expires_at": "2026-12-02T09:02:13.806Z"
+  },
   "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
@@ -545,7 +549,7 @@
     "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass.",
     "next": "PR60 first installed Node Core-quantitative prepared dossier0.1/0.2 consumer is closed after exact-head CI/main and installed/kit recipe proofs. Do not redo this slice or extend receipt diagnostics, mappers, canonical-number or dossier catalogs by default. Advance the whole kit toward concrete prototype interoperability: choose the first reproducible extracted native-source dry-load bench -> explicit prepared single-channel quantitative dossier -> installed Node client/CLI path, with no Python runtime in the Node consumer. Read existing NATIVE_BENCH.md/Windows native path, firmware simulator host flags/capabilities and current proof tools first; reuse pinned ArduinoJson/source compilation and existing Linux/Windows runners rather than adding a workflow or physical action. Exit an explicit compile (no flash), moved source-independent dossier with caller-owned CH0/duration<=5s policy, actual native source endpoint and observed completion/Stop/refusal/unknown tail/no-stale-send/live-capability/duration proofs via the normal installed Node entry; retain native pin trace separately from receipts. If an actual compatibility regression blocks it, implement and test the smallest necessary SDK/firmware source correction. Do not claim electrical, olfactory, calibrated actuator compatibility or independent adoption; human bench remains manual NOT RUN. Keep SDK/data/hardware/adoption axes explicit."
   },
-  "session_slot": null,
+  "session_slot": "2026-12-02T06:00",
   "last_completed_slot": "2026-12-01T18:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
