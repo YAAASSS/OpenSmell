@@ -110,6 +110,10 @@ an explicit CH0 quantitative dossier and run it against the locally compiled
 dry-load sketch with installed Node. Completion/Stop/unknown/refusal are software
 evidence; the separate mock PWM trace is not a physical or odor measurement.
 
+If BOARD_BUILD.md is included, its separate explicit PlatformIO entry compiles
+the actual ESP32 dry-load target and retains binary/source hashes for a future
+manual bench record. It never uploads, opens a port or executes firmware.
+
 ## Prepared quantitative dossiers in installed Node
 
 After both npm packages are installed, follow NODE_EXPERIMENT.md for the

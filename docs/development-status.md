@@ -21,6 +21,11 @@ collision, supplied duration bounds and late live duration mismatch/no render.
 Retain a separate deterministic replay of the retained first plan with mock
 PWM [64,0,0] -> [0,0,0], never telemetry from the Node run or physical proof.
 Reuse existing Linux/Windows native-kit CI and firmware compilation gates.
+The same optional archive also includes the [ESP32 build entry](../examples/developer_kit/BOARD_BUILD.md):
+explicit PlatformIO6.1.18 -> isolated copied project -> actual dry-load compilation,
+four artifacts and source/binary hashes/log, without upload. Exit includes the
+real extracted Linux build, collision and changed-configuration refusal; no new
+offline toolchain or Windows ESP32 build support is claimed.
 Close this first connected native path after proof; no transport/receipt/catalog
 polish by default. Next resolve one concrete manual-bench reproducibility gap or
 external developer adoption path, preserving SDK/format, data, hardware and

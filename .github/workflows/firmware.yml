@@ -12,6 +12,7 @@ on:
       - "tools/npm_command.py"
       - "tools/verify_native_kit.py"
       - "tools/native_quantitative_proof.py"
+      - "tools/verify_board_kit.py"
       - "tools/build_developer_kit.py"
       - "examples/developer_kit/**"
       - "tools/verify_dry_load.py"
@@ -47,6 +48,7 @@ on:
       - "tools/npm_command.py"
       - "tools/verify_native_kit.py"
       - "tools/native_quantitative_proof.py"
+      - "tools/verify_board_kit.py"
       - "tools/build_developer_kit.py"
       - "examples/developer_kit/**"
       - "tools/verify_dry_load.py"
@@ -162,6 +164,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           python -m tools.build_developer_kit --native-arduinojson /tmp/ArduinoJson --output dist/opensmell-native-kit.zip
+          python -m tools.verify_board_kit dist/opensmell-native-kit.zip --platformio "$(command -v pio)" --output dist/lifecycle-proof/board-kit
           sudo --preserve-env=PATH unshare --net "$(command -v python)" -m tools.verify_native_kit dist/opensmell-native-kit.zip --compiler /usr/bin/g++ --output dist/lifecycle-proof/native-kit
 
       - name: Retain optional native source kit
@@ -177,7 +180,9 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: experimental-led-lifecycle-native-proof
-          path: dist/lifecycle-proof
+          path: |
+            dist/lifecycle-proof
+            !dist/lifecycle-proof/board-kit/build/project/.pio
           retention-days: 14
 
       - name: Verify selected perceptual import through installed SDKs and native sketch
