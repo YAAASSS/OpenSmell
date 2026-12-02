@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feat/node-native-dossier-20261202",
-    "commit": "1ad721f33b7be6340278d1a091cb0ba77480c0c1",
+    "commit": "ae7f34e5589ca292238d76768ec3f78dcec5c0e8",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/61",
-    "resume_action": "Check exact-head CI and full extracted native-kit proof, correct regressions, merge and verify main."
+    "resume_action": "Verify Windows native compiler-runtime/Python-free PATH correction and all exact-head checks, merge and repeat extracted proof on main."
   },
   "last_result": {
     "session_kind": "scheduled",
