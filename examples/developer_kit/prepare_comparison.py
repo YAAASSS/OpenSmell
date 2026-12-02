@@ -23,6 +23,8 @@ def main():
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args()
     if len(a.observation)!=2:raise ValueError('This comparison recipe requires exactly two explicit observation selections')
+    if a.observation[0][0] == a.observation[1][0]:
+        raise ValueError('Comparison recipe requires two distinct Observation IDs; its third trial is the explicit repeat')
     with a.cohort.open('rb') as f:raw=f.read(MAX_GRAPH_BYTES+1)
     cores=[export_observation_core(raw,observation_id=oid,result_index=int(index),odor_id=odor) for oid,index,odor in a.observation]
     graph,ids=project_core_selections([(core,0) for core in cores])  # export_observation_core creates one representation

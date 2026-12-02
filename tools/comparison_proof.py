@@ -12,6 +12,8 @@ def verify(kit,command,identity,python,node,output,env,run,node_env):
     graph['future']={'odd':2**70+1,'unknown':[None,True]}
     raw=(json.dumps(graph,indent=3)+'\r\n').encode();(kit/'comparison-cohort.osmell').write_bytes(raw)
     observations=[r['observation_id'] for r in graph['org.opensmell.experimental.perceptual-csv-cohort']['results']]
+    run([python,'prepare_comparison.py','--cohort','comparison-cohort.osmell','--observation',observations[0],'1','urn:caller:A','--observation',observations[0],'1','urn:caller:B','--profile','profiles/comparison.json','--duration','1','--output','not-two-observations'],expected=1)
+    assert not (kit/'not-two-observations').exists()
     args=[]
     for i,oid in enumerate(observations):args+=['--observation',oid,'1','urn:caller:comparison:'+str(i)]
     run([python,'prepare_comparison.py','--cohort','comparison-cohort.osmell',*args,'--profile','profiles/comparison.json','--duration','1','--output','comparison-original'])
@@ -102,7 +104,7 @@ const {LifecycleClient,ProcessTransport}=require('@opensmell/lifecycle-client');
             'installed_python_cli_and_sdk':True,'python_execution_same_dossier':True,'installed_node_no_python_on_path':True,
             'exact_two_observation_sources':True,'opaque_large_integer_retained':True,
             'completion_stop_unknown_refusal_halt_tail':True,'late_live_mismatch_no_render':True,
-            'stale_and_collision_no_child':True,'source_paths_removed':True,
+            'stale_and_collision_no_child':True,'source_paths_removed':True,'repeated_observation_recipe_no_output':True,
             'refusal_scope':'Deliberate software wrapper refusal on second render, not native intrinsic refusal'}
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n');return result
 

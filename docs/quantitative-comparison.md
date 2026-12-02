@@ -72,7 +72,8 @@ Use those **two printed IDs** explicitly in the included passive recipe:
 python prepare_comparison.py --cohort new-cohort.osmell --observation OBSERVATION_A 1 urn:caller:comparison:0 --observation OBSERVATION_B 1 urn:caller:comparison:1 --profile profiles/comparison.json --duration 1 --output comparison-original
 ```
 
-The script uses the new SDK composition and normal prepare_experiment. It creates
+The script requires two distinct Observation IDs (even if caller odor IDs differ)
+and uses the new SDK composition and normal prepare_experiment. It creates
 first/second/third trials in order A/B/A; the third is an intentional control
 repeat, not a third observation or a new measurement. The illustrative profile
 expects flower, unit rating, scale0..100, explicitly binds CH0 and declares0.1..5s.
