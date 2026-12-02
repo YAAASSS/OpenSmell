@@ -5,6 +5,21 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit multi-observation quantitative comparison — 2026-12-02 evening
+
+The extracted Node/native path and ESP32 compile-only build record (#61/#62) are
+closed after exact-head/main proof. The data/SDK slice is the
+[explicit comparison](quantitative-comparison.md): two supplied observations ->
+separate caller-owned Core exports -> one revalidated selection composition ->
+ordinary dossier0.1/0.2 -> installed Python/Node consumers/native software.
+No dossier version or ordinary graph mapper change; Draft RFC-0018 documents the
+bounded application composition. Exit: normal installed API/CLI, exact sources,
+CH0 .26/.80 with intentional A repeat, moved dossier, entire stale composition and
+late plan refused before client, live checks before render and halted uncertain
+tail, existing native Linux/Windows and single-selection proofs retained.
+Close after proof; no catalog/diagnostics expansion by default. Human electrical
+bench and independent adoption remain separate unobserved gates.
+
 ## Quantitative dossier to extracted native bench — 2026-12-02
 
 The installed Node dossier consumer (#60) is closed after exact-head/main and
@@ -772,7 +787,7 @@ Output paths are exclusively created, so existing files and inputs are refused.
 The fresh-wheel walkthrough validates the exported graph, plans its geraniol
 semantic mapping and executes it through Python and Node software endpoints,
 then recovers the original bytes. No app import or physical access is required.
-See [the guide](core-interchange.md) and Draft RFC-0016. This completes the
+See [the guide](core-interchange.md) and Draft RFC-0018. This completes the
 bounded Core import/export slice; extending the importer to every data source
 is not implied. Next: documented upstream-data import and contributor quickstart
 with an explicit supported input contract, provenance and scientific limits.

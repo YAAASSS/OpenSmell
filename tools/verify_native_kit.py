@@ -14,6 +14,7 @@ import zipfile
 import platform
 from .npm_command import npm_command
 from .native_quantitative_proof import verify as verify_quantitative
+from .comparison_proof import verify as verify_comparison, verify_native_pins
 
 
 def main():
@@ -74,6 +75,10 @@ def main():
         assert [node[k]['state'] for k in ['completed','stopped','unknown']]==['completed','stopped','unknown']
         (args.output/'node.json').write_text(json.dumps(node,indent=2)+'\n')
         result['quantitative']=verify_quantitative(kit,host,compiler,python,Path(shutil.which('node')).resolve(),args.output/'quantitative',env,run)
+        node_path=str(compiler.parent) if os.name=='nt' else str(kit/'no-python-on-path')
+        assert all(shutil.which(name,path=node_path) is None for name in ('python','python3','py'))
+        result['comparison']=verify_comparison(kit,[str(host),'--realtime','--simulate-enable'],'opensmell-esp32-dry-load-001',python,Path(shutil.which('node')).resolve(),args.output/'comparison',env,run,{**env,'PATH':node_path})
+        verify_native_pins(kit,host,python,args.output/'comparison',run)
         if os.name != 'nt':
             sys.dont_write_bytecode=True
             spec=importlib.util.spec_from_file_location('extracted_pty',kit/'native/tools/serial_pty_bench.py')

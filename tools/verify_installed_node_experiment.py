@@ -10,6 +10,7 @@ import subprocess
 import tempfile
 import venv
 from .npm_command import npm_command
+from .comparison_proof import verify as verify_comparison
 
 
 def main():
@@ -23,7 +24,8 @@ def main():
         work=Path(tmp).resolve();venv.EnvBuilder(with_pip=True,system_site_packages=True).create(work/'venv')
         py=work/'venv'/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
         env={k:v for k,v in os.environ.items() if k not in {'PYTHONPATH','PYTHONHOME','NODE_PATH','NODE_OPTIONS'}}
-        def run(args,code=0,environment=env):
+        def run(args,code=0,environment=env,expected=None):
+            if expected is not None:code=expected
             r=subprocess.run(list(map(str,args)),cwd=work,env=environment,capture_output=True,timeout=90)
             assert r.returncode==code,(args,r.returncode,r.stdout[-1800:],r.stderr[-1800:]);return r.stdout
         run([py,'-m','pip','install','--no-index','--no-deps','--ignore-installed',wheel])
@@ -157,6 +159,9 @@ const {runPreparedExperiment}=require('@opensmell/graph-reader/experiment');
 })().catch(e=>{console.error(e);process.exitCode=1;});
 ''')
         run([node,work/'stop.cjs',node,work/'device.cjs',output/'stop-renders.log',output/'stop.json'],environment=node_env)
+        for name,source in {'data/synthetic_keller.csv':'examples/synthetic_keller.csv','data/synthetic_keller_source.json':'examples/synthetic_keller_source.json','profiles/comparison.json':'examples/offline_comparison_profile.json','prepare_comparison.py':'examples/developer_kit/prepare_comparison.py'}.items():
+            target=work/name;target.parent.mkdir(parents=True,exist_ok=True);target.write_bytes((root/source).read_bytes())
+        result['comparison']=verify_comparison(work,[str(node),str(work/'device.cjs'),'complete',str(output/'comparison-traffic.log')],identity,py,node,output/'comparison',env,run,node_env)
         result.update(result='passed',installed_python_preparation=True,installed_packed_node_no_python=True,shared_per_trial=True,cjs_esm_cli=True,invalid_before_factory=10 if os.name!='nt' else 9,
             completion=['completed']*3,stop=[s['state'] for s in json.loads((output/'stop.json').read_bytes())['steps']],refusal=['completed','rejected','not_attempted'],unknown=['completed','unknown','not_attempted'],
             exact_snapshots=True,original_paths_removed=True,collision_no_child=True,late_live_mismatch_no_render=True,callback_failure_scope=True,stop_completion_race_halts_tail=True)

@@ -179,8 +179,11 @@ physical output, calibrated mapping or independent adoption is claimed.
 The @opensmell/graph-reader/experiment subpath exports CJS/ESM loadPreparedExperiment
 and runPreparedExperiment. The installed opensmell-run-experiment-js command
 uses both private SDKs with an explicitly chosen trusted software command.
-Core quantitative projection dossiers0.1/0.2 are fully preflighted before any
+Core quantitative single/composed selection dossiers0.1/0.2 are fully preflighted before any
 client factory. Other dossier source conventions refuse. Exact snapshots and
 trial IDs are retained; Stop/refusal/unknown halts the tail. No Python consumer
 runtime, physical device or new protocol is implied. See the
 [installed consumer guide](https://github.com/YAAASSS/OpenSmell/blob/main/docs/javascript-experiment.md).
+
+The [explicit comparison recipe](https://github.com/YAAASSS/OpenSmell/blob/main/docs/quantitative-comparison.md)
+uses two independently retained observation exports and the same installed consumer.

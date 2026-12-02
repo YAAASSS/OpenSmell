@@ -211,6 +211,31 @@ def _lifecycle_trial_command(args):
         return 1
 
 
+def _combine_core_command(args):
+    from .experimental.core_planning import project_core_selections, MAX_CORE_BYTES
+    try:
+        selections = []
+        total = 0
+        for name, index in args.selection:
+            with Path(name).open('rb') as source:
+                raw = source.read(MAX_CORE_BYTES - total + 1)
+            total += len(raw)
+            if total > MAX_CORE_BYTES:
+                raise ValueError('Combined exact Core sources exceed4MiB')
+            selections.append((raw, int(index)))
+        graph, _ = project_core_selections(selections)
+        output = (json.dumps(graph, indent=2, allow_nan=False, ensure_ascii=True)+'\n').encode()
+        if args.output:
+            with Path(args.output).open('xb') as target: target.write(output)
+        else:
+            sys.stdout.buffer.write(output)
+        return 0
+    except OSError as error:
+        print(json.dumps({'status':'error','error':str(error)}),file=sys.stderr); return 2
+    except (OpenSmellError,ValueError,TypeError,KeyError,RecursionError,OverflowError) as error:
+        print(json.dumps({'status':'invalid','error':str(error)}),file=sys.stderr); return 1
+
+
 def _prepare_experiment_command(args):
     from .experimental.experiment import prepare_experiment, prepare_experiment_profiles
     import csv
@@ -746,6 +771,9 @@ def main(argv: list[str] | None = None) -> int:
     trial.add_argument("--software-command-json", required=True, help="Trusted software executable/argument JSON array; no shell; report retains arguments")
     trial.add_argument("--expected-device-id", required=True, help="Explicit endpoint identity; never inferred from source")
     trial.add_argument("--output", required=True, help="New checkpointed trial report; never overwrite")
+    combine = commands.add_parser("combine-core-selections", help="Compose explicit quantitative Core selections with exact source snapshots; never send")
+    combine.add_argument('--selection', nargs=2, action='append', required=True, metavar=('CORE_FILE','INDEX'), help='Repeat1..16 times; caller-selected file and zero-based representation index')
+    combine.add_argument('--output', help='New graph file; stdout when omitted; combined Core sources4MiB/graph8MiB')
     experiment = commands.add_parser("prepare-experiment", help="Compile an explicit ordered CSV trial table into passive offline plans")
     experiment.add_argument("table", help="UTF-8 CSV with trial_id,resource_id,duration; max 64 KiB")
     experiment.add_argument("--graph", required=True, help="Explicit source ResourceGraph")
@@ -793,6 +821,8 @@ def main(argv: list[str] | None = None) -> int:
         return serve_simulator()
     if args.command == "plan-core":
         return _plan_core_command(args)
+    if args.command == "combine-core-selections":
+        return _combine_core_command(args)
     if args.command == "prepare-experiment":
         return _prepare_experiment_command(args)
     if args.command in {"export-observation-core", "extract-observation-source"}:
