@@ -14,7 +14,8 @@ explicit compile from pinned extracted sources, caller-owned CH0 rating policy
 and 0.1..5s bound, moved source-independent dossier, installed Node CLI/API
 against the actual dry-load sketch with fake input/PWM/clock only.
 
-Exit: installed Python preparation, original input copies removed, Node-only PATH,
+Exit: installed Python preparation, original input copies removed, Python-free Node PATH (Windows retains only the
+declared compiler runtime directory),
 completion/Stop/unarmed refusal/unknown halting the tail; stale/no-child,
 collision, supplied duration bounds and late live duration mismatch/no render.
 Retain a separate deterministic replay of the retained first plan with mock

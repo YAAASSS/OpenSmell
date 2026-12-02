@@ -1,11 +1,12 @@
 """Extracted native quantitative recipe proof, called by the existing kit gate."""
 import base64
 import json
+import os
 from pathlib import Path
 import shutil
 
 
-def verify(kit, host, python, node, output, env, run):
+def verify(kit, host, compiler, python, node, output, env, run):
     output.mkdir()
     core = kit/'caller-core.osmell'
     profile = kit/'caller-profile.json'
@@ -38,7 +39,11 @@ m=Path('stale-native/experiment.json');d=json.loads(m.read_bytes());d['files'][f
     core.unlink();profile.unlink()
     assert not (kit/'prepared-native').exists()
     shutil.copytree(kit/'moved-native', output/'dossier')
-    node_env = {**env, 'PATH':str(kit/'no-python-on-path')}
+    # Windows MinGW executables require their declared runtime DLL directory.
+    # Keep only that explicit directory, not the inherited Python-rich PATH.
+    node_path = str(compiler.parent) if os.name == 'nt' else str(kit/'no-python-on-path')
+    assert all(shutil.which(name, path=node_path) is None for name in ('python', 'python3', 'py'))
+    node_env = {**env, 'PATH':node_path}
     cli = [node, kit/'node_modules/@opensmell/graph-reader/experiment-cli.cjs']
     identity = 'opensmell-esp32-dry-load-001'
     command = json.dumps([str(host), '--realtime', '--simulate-enable'])
@@ -101,7 +106,7 @@ def exchange(request):
 try:
  exchange('!enable 0')
  exchange('!enable 1')
- accepted=exchange({'protocol_version':'0.1','type':'render',**p});assert accepted['type']=='ok'
+ accepted=exchange({'protocol_version':'0.1','type':'render','duration':p['duration'],'commands':p['commands']});assert accepted['type']=='ok'
  assert exchange('!pins')['host_pwm']==[64,0,0]
  exchange('!advance 1000')
  assert exchange({'type':'execution_status','profile':'local-simulator-lifecycle-v1','execution_id':accepted['execution_id']})['state']=='completed'
@@ -109,7 +114,7 @@ try:
 finally:pipe.close()
 Path(sys.argv[2]).write_text(json.dumps({'physical_validation':False,'scope':'Separate deterministic replay of retained first CH0 plan; mock PWM/clock, not Node receipt telemetry','plan':p,'transcript':trace},indent=2)+'\n')
 ''',host,output/'pins.json'])
-    result={'result':'passed','physical_validation':False,'installed_node_no_python_on_path':True,
+    result={'result':'passed','physical_validation':False,'installed_node_no_python_on_path':True,'native_runtime_path':node_path if os.name=='nt' else None,
             'moved_dossier_original_copies_removed':True,'exact_snapshots':True,
             'completion':['completed']*3,'stop':['completed','stopped','not_attempted'],
             'unknown':['completed','unknown','not_attempted'],'unarmed_refusal':['rejected','not_attempted','not_attempted'],

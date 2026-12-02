@@ -73,7 +73,7 @@ def main():
         node=json.loads(run(['node','try_client.cjs',json.dumps([str(host),'--realtime','--simulate-enable']),'opensmell-esp32-dry-load-001','device-plan.json']))
         assert [node[k]['state'] for k in ['completed','stopped','unknown']]==['completed','stopped','unknown']
         (args.output/'node.json').write_text(json.dumps(node,indent=2)+'\n')
-        result['quantitative']=verify_quantitative(kit,host,python,Path(shutil.which('node')).resolve(),args.output/'quantitative',env,run)
+        result['quantitative']=verify_quantitative(kit,host,compiler,python,Path(shutil.which('node')).resolve(),args.output/'quantitative',env,run)
         if os.name != 'nt':
             sys.dont_write_bytecode=True
             spec=importlib.util.spec_from_file_location('extracted_pty',kit/'native/tools/serial_pty_bench.py')

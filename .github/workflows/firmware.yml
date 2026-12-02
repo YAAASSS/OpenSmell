@@ -33,6 +33,7 @@ on:
       - "examples/firmware_lifecycle/**"
       - "examples/lifecycle_client/**"
       - "packages/lifecycle-client/**"
+      - "packages/javascript/**"
       - "examples/synthetic_keller*"
       - ".github/workflows/firmware.yml"
   pull_request:
@@ -67,6 +68,7 @@ on:
       - "examples/firmware_lifecycle/**"
       - "examples/lifecycle_client/**"
       - "packages/lifecycle-client/**"
+      - "packages/javascript/**"
       - "examples/synthetic_keller*"
       - ".github/workflows/firmware.yml"
 

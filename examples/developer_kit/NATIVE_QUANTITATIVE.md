@@ -86,6 +86,9 @@ python -m tools.verify_native_kit new-native-kit.zip --compiler /usr/bin/g++ --o
 The existing Linux/Windows verifier compiles extracted sources, prepares with the
 actually installed wheel, moves the dossier and removes the original input copies.
 It invokes the installed Node CLI and included API client with no Python on PATH.
+On Windows that PATH retains only the explicitly selected compiler runtime
+directory, required for MinGW DLLs; an available python/python3/py there refuses
+the proof. The guide already requires this native runtime directory at use.
 It checks the table above, late live duration mismatch/no render, hash-consistent
 stale plan/no child, collisions and supplied 0.1/5 second duration boundaries.
 quantitative/pins.json records a **separate deterministic replay of the retained
