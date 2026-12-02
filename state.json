@@ -11,11 +11,12 @@
     "branch": "feat/extracted-board-build-20261202",
     "commit": "ff6b15c8a3ba5ee01b0bda14c6ab01b2c75b8c91",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/62",
+    "merged_main": "6fe2d53743deeba711ab571fed834132e503f9d2",
     "completed_in_session": {
       "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/61",
       "main": "c538c0388ac99ae981190049081296602d558ea7"
     },
-    "resume_action": "Verify actual extracted PlatformIO board compilation and exact-head CI, merge and repeat native proof on main. No flash."
+    "resume_action": "Both PRs merged, exact tested tree verified. Finish post-main extracted native-kit proof, durable Work handoff and release the lease; do not redo feature work."
   },
   "last_result": {
     "session_kind": "scheduled",
