@@ -13,7 +13,8 @@ entry=importlib.util.module_from_spec(spec);spec.loader.exec_module(entry)
 
 
 @pytest.fixture
-def kit(tmp_path):
+def kit(tmp_path,monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT/"examples/developer_kit"))
     root=tmp_path/'kit'
     for name,source in {'data/synthetic_keller.csv':'examples/synthetic_keller.csv',
                         'data/synthetic_keller_source.json':'examples/synthetic_keller_source.json',
@@ -53,3 +54,65 @@ def test_missing_node_for_explicit_simulation_refuses_before_output(kit,tmp_path
     with pytest.raises(ValueError,match='Simulation requires'):
         entry.execute(argparse.Namespace(output_directory=output,duration=.1,simulate=True),kit,{'source':{}})
     assert not output.exists()
+
+
+@pytest.fixture
+def caller(kit,tmp_path):
+    from opensmell.experimental.perceptual_cohort import import_keller_cohort
+    raw=import_keller_cohort((kit/'data/synthetic_keller.csv').read_bytes(),rows=[2,1],
+                            source=json.loads((kit/'data/synthetic_keller_source.json').read_bytes()))
+    graph=json.loads(raw)
+    graph['org.caller.opaque']={'integer':900719925474099312345,'future':['keep',None]}
+    selected=graph['org.opensmell.experimental.perceptual-csv-cohort']['results']
+    path=tmp_path/'caller.osmell';path.write_text(json.dumps(graph,indent=1)+'\n')
+    profile=tmp_path/'caller-profile.json';profile.write_bytes((kit/'profiles/comparison.json').read_bytes())
+    return argparse.Namespace(output_directory=tmp_path/'caller-workspace',duration=.1,simulate=False,
+        graph=path,profile=profile,observation=[(r['observation_id'],'1','urn:caller:outside:'+str(i)) for i,r in enumerate(selected)])
+
+
+def test_caller_passive_retains_exact_graph_profile_choices_and_moved_dossier(kit,caller,tmp_path,monkeypatch):
+    import shutil
+    def forbidden(*a,**k):pytest.fail('Passive caller comparison invoked process/Node')
+    monkeypatch.setattr(subprocess,'Popen',forbidden);monkeypatch.setattr(entry.shutil,'which',forbidden)
+    raw=caller.graph.read_bytes();profile=caller.profile.read_bytes()
+    entry.execute(caller,kit,{'source':{}})
+    output=caller.output_directory
+    assert (output/'inputs/observations.osmell').read_bytes()==raw
+    assert (output/'inputs/profile.json').read_bytes()==profile
+    assert not (output/'inputs/original.csv').exists()
+    record=json.loads((output/'workspace.json').read_bytes())
+    assert record['source_kind']=='caller-supplied historical observations'
+    assert [s['result_index'] for s in record['selections']]==[1,1]
+    assert 'counts4/2/0' not in (output/'README.md').read_text()
+    assert not (output/'reports').exists()
+    caller.graph.unlink();caller.profile.unlink()
+    moved=tmp_path/'moved';shutil.move(output,moved)
+    plans,context=load_prepared_experiment(moved/'dossier')
+    assert [json.loads(p)['plan']['commands'][0]['intensity'] for p in plans]==[.8,.26,.8]
+    # Recover exact original graph through the composed exported Core snapshot.
+    import base64
+    from opensmell.experimental.observation_core import extract_observation_source
+    from opensmell.experimental.core_planning import SELECTIONS_KEY
+    composed=json.loads((moved/'inputs/composed.osmell').read_bytes())
+    core=base64.b64decode(composed[SELECTIONS_KEY]['selections'][0]['source']['data'])
+    assert extract_observation_source(core)==raw
+
+
+
+@pytest.mark.parametrize('bad',['duplicate','late-index','missing','opaque-result','bad-odor','wrong-scale','oversize','late-invalid-graph'])
+def test_caller_invalid_late_selection_refuses_before_output(kit,caller,monkeypatch,bad):
+    def forbidden(*a,**k):pytest.fail('Invalid caller data started software')
+    monkeypatch.setattr(subprocess,'Popen',forbidden)
+    if bad=='duplicate':caller.observation[1]=caller.observation[0]
+    elif bad=='late-index':caller.observation[1]=(caller.observation[1][0],'99','urn:caller:b')
+    elif bad=='missing':caller.observation[1]=('urn:missing','1','urn:caller:b')
+    elif bad=='opaque-result':caller.observation[1]=(caller.observation[1][0],'0','urn:caller:b')
+    elif bad=='bad-odor':caller.observation[1]=(caller.observation[1][0],'1',' ')
+    elif bad=='wrong-scale':
+        p=json.loads(caller.profile.read_bytes());p['org.opensmell.experimental.core-perceptual-policy']['measurements'][0]['scale']={'min':1,'max':100};caller.profile.write_text(json.dumps(p))
+    elif bad=='oversize':caller.graph.write_bytes(b' '*(2*1048576+1))
+    else:
+        g=json.loads(caller.graph.read_bytes());g['resources'][-1]['type']=None;caller.graph.write_text(json.dumps(g))
+    with pytest.raises((ValueError,TypeError)):
+        entry.execute(caller,kit,{'source':{}})
+    assert not caller.output_directory.exists()

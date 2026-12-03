@@ -59,7 +59,50 @@ English README stay available and the whole workspace can move. Third trial
 repeat supplies no Observation; partial analysis is expected. Failed later IO
 leaves incomplete evidence; no resume, overwrite, hardware or measured odor claim.
 This reference entry uses bundled synthetic rows1/2/result1 and the illustrative
-CH0 policy; the caller-owned input path below remains explicit and unchanged.
+CH0 policy; the caller-owned path below uses explicit graph/result/profile choices.
+
+### Use your own observation graph through the same entry
+
+No copied setup program is needed when you already have an Observation graph:
+
+```sh
+python try_kit.py --comparison --graph my-observations.osmell --profile my-profile.json --observation OBSERVATION_A RESULT_INDEX_A urn:caller:comparison:A --observation OBSERVATION_B RESULT_INDEX_B urn:caller:comparison:B --duration .1 --output-directory my-comparison
+```
+
+Replace both IDs and zero-based result indices explicitly; the two Observation
+IDs must differ. Each selected result must use perceptual measurements0.1. The
+caller-owned odor IDs name projections, not inferred chemical or participant
+identities. The supplied profile must declare the selected properties, units,
+scales, channels and duration capabilities. Nothing guesses these from labels.
+Do not add --resource-id, CSV options or --report; those retain their older modes.
+Add --simulate only for intentional runs of the fixed Python/Node software
+endpoints after installing the local npm SDKs. Source data cannot choose a port,
+executable or transport. Live endpoint constraints still apply; a profile that
+prepares offline may be refused by either separately selected simulator.
+
+This path retains exact original graph/profile bytes in inputs/, explicit
+selection triples in workspace.json, the source-retaining composed graph, trial
+CSV, one-use associations, fixed dossier and an English README. Graph input is
+bounded to2MiB, profile to1MiB; existing composition4MiB sources/8MiB graph,
+dossier/plan/frame/duration bounds apply without truncation. All selections and
+plans are validated before output reservation or software creation. A later
+IO/live execution failure leaves incomplete evidence; no retry or resume.
+
+The first two trials are associated with their supplied historical Observations;
+the third intentionally repeats A without inventing a new measurement. Analysis
+retains **all supplied results of each associated Observation**, not only the
+result selected for planning. Counts and numeric values therefore depend on the
+caller graph;4/2/0 and0.26/0.80 are reference-fixture expectations only. The two
+software receipts yield two views of the same historical data, not independent
+measured outcomes. Unknowns, absence, declared zero and unit/scale context remain.
+
+Move the whole workspace, remove the original input paths, and use its README's
+analyze-experiment command on either retained receipt. For changed original data,
+rerun this normal entry with the retained inputs/observations.osmell and explicit
+selection triples into a NEW workspace. Editing the original graph alone does
+not change inputs/composed.osmell or the fixed dossier. Recomposition must be
+explicit. The lower-level prepare_comparison.py recipe below remains available
+and shares the same installed composition/preparation APIs.
 
 Install the kit's wheel and both local npm packages using START_HERE.md. The
 following setup uses the declared synthetic fixture, explicitly chooses prepared

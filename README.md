@@ -2119,6 +2119,15 @@ opensmell.org
 
 **OpenSmell — an open interoperability layer for digital olfaction.**
 
+### Compare two supplied observations in the developer kit
+
+The [persistent comparison entry](docs/quantitative-comparison.md#use-your-own-observation-graph-through-the-same-entry)
+accepts an explicit caller graph/profile and two Observation/result/odor-ID
+selections. Use try_kit.py --comparison to retain sources, choices and a fixed
+A/B/A dossier. Optional --simulate records separate Python/Node software receipts
+and passive historical-data analysis. A workspace can move and be reanalyzed;
+completion and repeated commands do not produce new measurements.
+
 ### Select from a larger prepared CSV
 
 The installed [streaming selector](docs/csv-selection.md) scans an explicit local

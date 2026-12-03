@@ -79,7 +79,20 @@ workspace is created. A later write/execution failure leaves incomplete plus the
 available evidence. No automatic retry, reconnect or physical IO. Simulation
 requires Node and the installed local packages; a passive workspace needs neither.
 The reference mode selects bundled synthetic rows1/2/result1 and a fixed explicit
-policy. For caller data, use the selection/composition paths in COMPARISON.md.
+policy. To use your own existing Observation graph through the SAME entry:
+
+```sh
+python try_kit.py --comparison --graph my-observations.osmell --profile my-profile.json --observation OBSERVATION_A RESULT_INDEX_A urn:caller:A --observation OBSERVATION_B RESULT_INDEX_B urn:caller:B --duration .1 --output-directory my-caller-comparison
+```
+
+Both Observation IDs, zero-based result indices and caller-owned odor IDs are
+explicit. The two Observations must differ. The profile declares units/scales and
+channels; no identities, missing values or measurement outcomes are inferred.
+Add --simulate only to intentionally run the fixed software endpoints. Exact
+caller graph/profile, choices and unknowns stay retained; after moving the
+workspace, use its README for passive reanalysis. Counts depend on supplied
+Observations (all their results), not just the selected plan result. See
+COMPARISON.md for bounds, source recovery, refusal and recomposition.
 
 ## Optional offline target
 
