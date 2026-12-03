@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-03T05:00:23.508Z",
     "expires_at": "2026-12-03T09:00:23.508Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/node-trial-analysis-20261203",
+    "commit": "3c3aa98768d6fbbd0094b19f53321d3e1310400a",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/65",
+    "resume_action": "Finish final installed/native/profile-correlation proof and exact-head CI, correct failures, merge and verify main. Passive analysis only."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-02T18:00",
