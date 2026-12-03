@@ -8,10 +8,14 @@
     "expires_at": "2026-12-03T09:00:23.508Z"
   },
   "open_work": {
-    "branch": "feat/node-trial-analysis-20261203",
-    "commit": "3c3aa98768d6fbbd0094b19f53321d3e1310400a",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/65",
-    "resume_action": "Finish final installed/native/profile-correlation proof and exact-head CI, correct failures, merge and verify main. Passive analysis only."
+    "branch": "feat/comparison-kit-entry-20261203",
+    "commit": "4ff56279f956ece0382836a5e729590d90ebf334",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/66",
+    "completed_in_session": {
+      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/65",
+      "main": "2e0854196ca16c20dd93768b8a9675b290a894f5"
+    },
+    "resume_action": "Finish persistent comparison ordinary/native/clean kit proof and exact-head CI; verify native npm no-save correction, merge and verify main. Passive/explicit fixed software only."
   },
   "last_result": {
     "session_kind": "scheduled",
