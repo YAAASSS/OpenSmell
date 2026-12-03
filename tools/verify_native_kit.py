@@ -71,7 +71,7 @@ def main():
         trial=json.loads((kit/'trial.json').read_bytes());assert trial['status']=='passed'
         (args.output/'trial.json').write_text(json.dumps(trial,indent=2)+'\n')
         (kit/'device-plan.json').write_text(json.dumps(json.loads(raw)['plan']))
-        run([*npm_command(),'install','--offline','--ignore-scripts','--no-audit','--no-fund','--package-lock=false',*list((kit/'packages').glob('*.tgz'))])
+        run([*npm_command(),'install','--offline','--ignore-scripts','--no-save','--no-audit','--no-fund','--package-lock=false',*list((kit/'packages').glob('*.tgz'))])
         node=json.loads(run(['node','try_client.cjs',json.dumps([str(host),'--realtime','--simulate-enable']),'opensmell-esp32-dry-load-001','device-plan.json']))
         assert [node[k]['state'] for k in ['completed','stopped','unknown']]==['completed','stopped','unknown']
         (args.output/'node.json').write_text(json.dumps(node,indent=2)+'\n')
