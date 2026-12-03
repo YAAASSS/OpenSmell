@@ -45,7 +45,7 @@ def main():
     parser.add_argument("--profile", type=Path, help="Explicit mapping profile JSON")
     parser.add_argument("--rows", type=int, nargs="+", help="1–1000 unique positive data-record indexes")
     parser.add_argument("--simulate", action="store_true", help="Explicitly try caller plans on fixed Python/Node software endpoints")
-    parser.add_argument("--graph", type=Path, help="Caller Generic ResourceGraph; at most 1 MiB")
+    parser.add_argument("--graph", type=Path, help="Caller Generic ResourceGraph; comparison2MiB, single-resource mode1MiB")
     parser.add_argument("--observation", nargs=3, action="append", metavar=("ID", "RESULT_INDEX", "ODOR_ID"),
                         help="Comparison only: two explicit Observation/result/caller odor selections from --graph")
     parser.add_argument("--resource-id", help="Explicit graph resource to map")

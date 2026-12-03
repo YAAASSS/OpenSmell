@@ -130,7 +130,7 @@ and olfactory evidence remains separate and unobserved.
                 process=subprocess.run([node,str(root/'node_modules/@opensmell/graph-reader/experiment-cli.cjs'),
                     str(output/'dossier'),'--software-command-json',json.dumps(command),
                     '--expected-device-id','opensmell-node-simulator-001','--output',str(reports/'node.json')],
-                    capture_output=True,text=True,timeout=60)
+                    capture_output=True,text=True,timeout=max(60,3*args.duration+30))
                 if process.returncode:raise ValueError('Node software execution failed: '+process.stdout+process.stderr)
                 result['analysis']={}
                 for name in ('python','node'):
