@@ -32,9 +32,9 @@ def analyze_experiment(directory, report_raw, observations_raw, bindings_raw):
             raise ValueError('Report/observations/bindings require bytes within 64 MiB/8 MiB/64 KiB')
     plans, context = load_prepared_experiment(directory)
     report = decode_bytes(report_raw)
-    if (not isinstance(report, dict) or report.get('format') != 'org.opensmell.experimental.transport-sequence'
+    if (not isinstance(report, dict) or report.get('format') not in {'org.opensmell.experimental.transport-sequence', 'org.opensmell.experimental.node-experiment'}
             or report.get('version') != '0.1' or report.get('physical_validation') is not False):
-        raise ValueError('Expected experimental transport-sequence0.1 report without physical validation')
+        raise ValueError('Expected experimental Python transport-sequence0.1 or Node experiment0.1 report without physical validation')
     retained = report.get('prepared_experiment')
     if not isinstance(retained, dict) or any(retained.get(k) != v for k,v in context.items()):
         raise ValueError('Report belongs to a different or altered prepared dossier')
@@ -42,40 +42,44 @@ def analyze_experiment(directory, report_raw, observations_raw, bindings_raw):
     issues = [{'scope':'observations', **deepcopy(i)} for i in projected['coverage']['issues']]
     def issue(code, **details):
         issues.append({'scope':'join', 'code':code, **details})
-    sequence = report.get('sequence')
-    expected_steps = prepare_steps(plans)
-    steps = [None] * len(plans)
-    if sequence is None:
-        issue('no_sequence_receipts')
+    if report['format'] == 'org.opensmell.experimental.node-experiment':
+        from .node_trial_receipt import node_steps
+        steps = node_steps(report, plans, context, issue)
     else:
-        if (not isinstance(sequence, dict) or sequence.get('format') != 'org.opensmell.experimental.sequence'
-                or sequence.get('version') != '0.1' or not isinstance(sequence.get('steps'), list)
-                or len(sequence['steps']) != len(plans)):
-            raise ValueError('Expected one ordered sequence step per prepared trial')
-        steps = sequence['steps']
-        if sequence.get('physical_validation') is not False:
-            raise ValueError('Contradictory physical-validation declaration in sequence')
-        if report.get('status') == 'completed' and (sequence.get('status') != 'completed'
-                or any(not isinstance(step, dict) or step.get('state') != 'completed' for step in steps)):
-            raise ValueError('Completed report requires every declared sequence step to be completed')
-        for step, expected, trial in zip(steps, expected_steps, context['trial_order']):
-            if (not isinstance(step, dict) or step.get('step_id') != expected.step_id
-                    or step.get('trial_id') != trial['trial_id'] or step.get('plan') != asdict(expected.plan)
-                    or not isinstance(step.get('context'), dict)
-                    or any(step['context'].get(k) != v for k,v in expected.context.items())
-                    or not isinstance(step.get('state'), str)):
-                raise ValueError('Sequence step/plan snapshot does not match selected dossier')
-            execution = step.get('execution')
-            if ((execution is None and step['state'] != 'not_attempted')
-                    or (execution is not None and (not isinstance(execution, dict)
-                        or execution.get('state') != step['state']
-                        or execution.get('request_id') != step.get('request_id')
-                        or step['state'] == 'not_attempted'))):
-                raise ValueError('Inconsistent declared step and execution states')
-            if step['state'] not in TERMINAL:
-                issue('unfinished_or_uninterpreted_receipt', trial_id=trial['trial_id'], state=step['state'])
-    if report.get('phase') != 'finished':
-        issue('unfinished_report', phase=report.get('phase'))
+        sequence = report.get('sequence')
+        expected_steps = prepare_steps(plans)
+        steps = [None] * len(plans)
+        if sequence is None:
+            issue('no_sequence_receipts')
+        else:
+            if (not isinstance(sequence, dict) or sequence.get('format') != 'org.opensmell.experimental.sequence'
+                    or sequence.get('version') != '0.1' or not isinstance(sequence.get('steps'), list)
+                    or len(sequence['steps']) != len(plans)):
+                raise ValueError('Expected one ordered sequence step per prepared trial')
+            steps = sequence['steps']
+            if sequence.get('physical_validation') is not False:
+                raise ValueError('Contradictory physical-validation declaration in sequence')
+            if report.get('status') == 'completed' and (sequence.get('status') != 'completed'
+                    or any(not isinstance(step, dict) or step.get('state') != 'completed' for step in steps)):
+                raise ValueError('Completed report requires every declared sequence step to be completed')
+            for step, expected, trial in zip(steps, expected_steps, context['trial_order']):
+                if (not isinstance(step, dict) or step.get('step_id') != expected.step_id
+                        or step.get('trial_id') != trial['trial_id'] or step.get('plan') != asdict(expected.plan)
+                        or not isinstance(step.get('context'), dict)
+                        or any(step['context'].get(k) != v for k,v in expected.context.items())
+                        or not isinstance(step.get('state'), str)):
+                    raise ValueError('Sequence step/plan snapshot does not match selected dossier')
+                execution = step.get('execution')
+                if ((execution is None and step['state'] != 'not_attempted')
+                        or (execution is not None and (not isinstance(execution, dict)
+                            or execution.get('state') != step['state']
+                            or execution.get('request_id') != step.get('request_id')
+                            or step['state'] == 'not_attempted'))):
+                    raise ValueError('Inconsistent declared step and execution states')
+                if step['state'] not in TERMINAL:
+                    issue('unfinished_or_uninterpreted_receipt', trial_id=trial['trial_id'], state=step['state'])
+        if report.get('phase') != 'finished':
+            issue('unfinished_report', phase=report.get('phase'))
     # A failed live preflight can leave a non-complete report whose steps are all
     # not_attempted. Preserve this declaration separately rather than inventing IO.
     if report.get('status') != 'completed':
