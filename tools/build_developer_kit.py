@@ -71,6 +71,7 @@ PAYLOADS = {
     "CALLER_COHORT.md": "docs/caller-cohort-trial.md",
     "START_HERE.md": "examples/developer_kit/START_HERE.md",
     "cohort_trial.py": "examples/developer_kit/cohort_trial.py",
+    "comparison_trial.py": "examples/developer_kit/comparison_trial.py",
     "try_kit.py": "examples/developer_kit/try_kit.py",
     "try_core.cjs": "examples/lifecycle_client/try_core.cjs",
     "try_client.cjs": "examples/lifecycle_client/try_client.cjs",

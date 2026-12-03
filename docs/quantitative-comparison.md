@@ -43,6 +43,24 @@ do not guess them from an odor label or observation ID.
 
 ## Complete extracted-kit example
 
+The kit's normal entry now creates a persistent reference workspace without
+copying the setup code below:
+
+```sh
+python try_kit.py --comparison --duration .1 --output-directory new-comparison
+python try_kit.py --comparison --duration .1 --simulate --output-directory new-software-comparison
+```
+
+Choose one fresh directory per invocation. Preparation is passive and requires
+only the installed Python wheel. Explicit --simulate also requires both local npm
+SDKs and Node; it adds separate software receipts plus passive analyses with the
+same historical numeric CSV4/2/0. Inputs, fixed dossier, reports/analysis and an
+English README stay available and the whole workspace can move. Third trial
+repeat supplies no Observation; partial analysis is expected. Failed later IO
+leaves incomplete evidence; no resume, overwrite, hardware or measured odor claim.
+This reference entry uses bundled synthetic rows1/2/result1 and the illustrative
+CH0 policy; the caller-owned input path below remains explicit and unchanged.
+
 Install the kit's wheel and both local npm packages using START_HERE.md. The
 following setup uses the declared synthetic fixture, explicitly chooses prepared
 CSV records1/2, result index1 (the known fixture's quantitative result), and two

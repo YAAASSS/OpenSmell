@@ -17,6 +17,13 @@ third command repeat supplies no Observation. Stop/unknown/rejected/not_attempte
 and unfinished snapshots remain separate from measured data. Exact report/dossier/
 plan bytes, stale/no-output, collision and ambiguous association exclusions must
 pass the normal installed CLI, API no-process guard and existing native/Node gates.
+The same slice includes the normal persistent reference kit entry:
+try_kit.py --comparison --duration SECONDS --output-directory NEW prepares without
+Node/process IO; explicit --simulate adds separately selected fixed Python/Node
+software receipts and analysis4/2/0. Retain editable original inputs, fixed dossier,
+English README and evidence; move and reanalyze. Exit includes actual normal entry
+in the existing ordinary/clean and native Linux/Windows kit gates, passive process
+guard, invalid/collision/changed-source refusal. Existing caller modes remain.
 Close this interoperability gap after proof; no receipt/format catalog or Explorer
 polish. Human electrical/olfactory validation and independent adoption remain
 separate unobserved gates; the SDK/data/hardware/adoption kit stays active.
