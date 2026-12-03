@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Node/Python receipts to passive observation analysis — 2026-12-03
+
+The two-observation composition/comparison (#63/#64) is closed after installed,
+actual publisher, native Linux/Windows and main proof. The active data/SDK slice
+accepts the existing installed Node experiment0.1 receipt in analyze-experiment,
+through a private consistency adapter, without redefining receipt/wire schemas.
+Exit: same moved dossier and explicit one-use historical Observation bindings ->
+Python or actual installed Node receipts -> same loss-preserving numeric CSV4/2/0;
+third command repeat supplies no Observation. Stop/unknown/rejected/not_attempted
+and unfinished snapshots remain separate from measured data. Exact report/dossier/
+plan bytes, stale/no-output, collision and ambiguous association exclusions must
+pass the normal installed CLI, API no-process guard and existing native/Node gates.
+Close this interoperability gap after proof; no receipt/format catalog or Explorer
+polish. Human electrical/olfactory validation and independent adoption remain
+separate unobserved gates; the SDK/data/hardware/adoption kit stays active.
+
 ## Explicit multi-observation quantitative comparison — 2026-12-02 evening
 
 The extracted Node/native path and ESP32 compile-only build record (#61/#62) are

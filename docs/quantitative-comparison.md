@@ -128,6 +128,42 @@ try_native_experiment.cjs Stop/loss recipe works with these first/second/third I
 This is actual firmware source with fake IO, not physical hardware compatibility.
 Compilation/BOARD_BUILD.md and human electrical evidence remain separate.
 
+## Analyze separately supplied observations
+
+Keep new-cohort.osmell from the preparation example as the separately supplied
+historical data to analyze. It can predate execution; these bindings are caller
+associations, not fresh measurements caused by the run. Use the same two printed
+Observation IDs explicitly, once each, in associations.csv:
+
+```csv
+trial_id,observation_id,caller_note
+first,OBSERVATION_A,historical source A
+second,OBSERVATION_B,historical source B
+```
+
+The installed passive entry accepts either the Node receipt above or a normal
+Python run-experiment receipt for this exact moved dossier:
+
+```sh
+opensmell analyze-experiment moved-comparison --report new-comparison-receipt.json --observations new-cohort.osmell --bindings associations.csv --output-directory new-comparison-analysis
+```
+
+Expected: exit3/status partial, numeric measurement counts4/2/0 and third trial
+without an associated Observation. Those counts include all supported separately
+supplied results, not just flower used by the mapping. A repeated command is not
+a third measurement. Binding Observation A again to third is ambiguous; all its
+competing associations are retained but excluded, giving counts0/2/0. Do not copy
+an old Observation or invent a new ID to claim a new measured outcome.
+
+The output JSON retains exact Node/Python receipt bytes, dossier/input snapshots,
+observation graph and binding records; measurements.csv retains original numeric
+values, scales, units and receipt states in trial order. Completed Node and Python
+runs produce the same historical measurement CSV. Stop, unknown, rejected and
+not_attempted states remain attached to the supplied data; they never generate
+observations. Stale receipt/plan/dossier mismatches refuse before output creation;
+existing output is preserved. No child/transport is launched for analysis. See
+TRIAL_ANALYSIS.md in the archive or [the source guide](https://github.com/YAAASSS/OpenSmell/blob/main/docs/trial-analysis.md).
+
 ## Optional pinned publisher comparison
 
 A caller-supplied exact publisher workbook can use the same path; neither kit nor

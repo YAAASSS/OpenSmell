@@ -1674,7 +1674,7 @@ selects one perceptual representation under an explicit unit/scale/normalization
 policy, preserving exact Core bytes without inventing a measured observation.
 
 The installed [`analyze-experiment` entry](docs/trial-analysis.md) joins explicit
-caller observation IDs to trial receipts and exports loss-preserving JSON/CSV for
+caller observation IDs to Python or Node trial receipts and exports loss-preserving JSON/CSV for
 external analysis. Execution completion never creates a measurement.
 
 The installed [`run-experiment` entry](docs/run-experiment.md) consumes one verified
