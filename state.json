@@ -2,7 +2,11 @@
   "schema_version": 1,
   "last_completed_brussels_date": "2026-12-02",
   "last_processed_main_sha": "9280f2fe135bf599541e38fd96459d916c92e500",
-  "lease": null,
+  "lease": {
+    "owner": "node-analysis-1796274023508-cd123cb4f58798",
+    "acquired_at": "2026-12-03T05:00:23.508Z",
+    "expires_at": "2026-12-03T09:00:23.508Z"
+  },
   "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
@@ -695,7 +699,7 @@
     "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved. PR63 closes multi-observation source-retaining quantitative composition plus installed comparison recipe, portable Python/Node execution, actual publisher and native Linux/Windows proofs. PR64 fixes two demonstrated archive guide links. Final main9280f2f CI10/10; no physical/adoption evidence.",
     "next": "SDK/data interoperability: accept the installed Node experiment receipt in existing passive analyze-experiment, with exact dossier snapshots and separately supplied observed data joined through explicit one-use Observation/trial bindings. Demonstrated current gap: Python receipt exports historical measures8/5/0 with partial third trial; Node receipt is refused with no output. Preserve missing-versus-zero, opaque provenance, completed versus measured, unknown/stopped/not_attempted and ambiguous/stale/no-output guards. First reusable vertical slice: same moved two-observation dossier plus Python or Node software receipt -> comparable CSV/JSON; no new observation inferred from repeated command, universal receipt protocol, format catalog or Explorer diagnostics. PR63 composition/comparison and PR64 archive links are closed. Human electrical/olfactory validation remains NOT RUN and separate."
   },
-  "session_slot": null,
+  "session_slot": "2026-12-03T06:00",
   "last_completed_slot": "2026-12-02T18:00",
   "last_weekly_review_brussels_date": "2026-11-30"
 }
