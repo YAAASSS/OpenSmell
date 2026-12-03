@@ -11,9 +11,14 @@
     "branch": "feat/caller-comparison-20261203",
     "commit": "767dba9c95b49731eb65529d897c820d053664cd",
     "objective": "Caller graph comparison workspace through normal kit entry",
-    "resume": "Verify exact-head CI and actual installed/extracted ordinary/native paths, correct regressions, merge when allowed.",
+    "resume": "Await remaining final-head CI, merge PR67 when all20 succeed, verify/rebuild main and finish handoff.",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/67",
-    "tests": "Local2743 tests pass on initial tree; ordinary/native/publisher installed proof passes. Final two-line timeout/help adjustment verification ongoing."
+    "tests": "Local2743 full tests + final16 focused; final installed ordinary/native75exchange/PTY/source guards passed; actual fresh pinned-workbook caller trial .1s and final six20s software trials passed, historical8/5/0 unchanged.",
+    "proofs": [
+      "caller-comparison-tested-native/result.json",
+      "caller-comparison-publisher-20261203/result.json",
+      "caller-comparison-long-20261203/result.json"
+    ]
   },
   "last_result": {
     "session_kind": "scheduled",
