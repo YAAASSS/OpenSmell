@@ -42,6 +42,45 @@ limits. In its commands, use the kit paths above and `profiles/perceptual.json`
 in place of `offline_perceptual_profile.json`. `try_kit.py` retains its categorical
 cohort contract; it does not guess the kind of scientific input.
 
+## Persistent quantitative comparison workspace
+
+After installing the local wheel, choose an explicit reference duration and a
+NEW output directory:
+
+```sh
+python try_kit.py --comparison --duration .1 --output-directory my-comparison
+```
+
+This passive entry retains editable inputs, original synthetic CSV/declaration,
+two selected observations, explicit A/B/A choices, CH0 profile, fixed dossier and
+README. It does not launch Node or an endpoint; the installed Python SDK suffices.
+The declared fixture/profile gives0.26/0.80/0.26. The third command repeat has no
+new Observation. The profile is illustrative, without calibration or odor claims.
+
+For a separate complete software walkthrough, install both local npm SDKs too
+and explicitly select simulation with a different NEW directory:
+
+```sh
+python try_kit.py --comparison --duration .1 --simulate --output-directory my-software-comparison
+```
+
+The fixed kit Python and Node software endpoints run separately. reports/ retains
+their distinct receipts; analysis/python and analysis/node retain JSON/CSV with
+identical historical numeric rows and counts4/2/0. Analysis is intentionally
+partial because the third trial has no associated Observation. These supplied
+historical values are not new outcomes measured from either software run. Both
+analyses are views of the same data; use one view for later analysis instead of
+counting them as independent observations.
+
+The whole workspace can move and its retained Node receipt can be reanalyzed
+using the README command. Existing directories refuse before simulation; this is
+not a resume command. Invalid durations or changed kit inputs refuse before a
+workspace is created. A later write/execution failure leaves incomplete plus the
+available evidence. No automatic retry, reconnect or physical IO. Simulation
+requires Node and the installed local packages; a passive workspace needs neither.
+The reference mode selects bundled synthetic rows1/2/result1 and a fixed explicit
+policy. For caller data, use the selection/composition paths in COMPARISON.md.
+
 ## Optional offline target
 
 If this archive includes `install_offline.py` and `offline-requirements.txt`,

@@ -37,6 +37,8 @@ def check_manifest():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--comparison", action="store_true", help="Prepare a persistent declared synthetic quantitative comparison workspace")
+    parser.add_argument("--output-directory", type=Path, help="New comparison workspace; never overwrite or resume")
     parser.add_argument("--report", type=Path, help="Write full software observations to a new JSON file")
     parser.add_argument("--csv", type=Path, help="Caller CSV (OdorNet-shaped, at most 8 MiB)")
     parser.add_argument("--source", type=Path, help="Explicit source/license declaration JSON")
@@ -45,8 +47,22 @@ def main():
     parser.add_argument("--simulate", action="store_true", help="Explicitly try caller plans on fixed Python/Node software endpoints")
     parser.add_argument("--graph", type=Path, help="Caller Generic ResourceGraph; at most 1 MiB")
     parser.add_argument("--resource-id", help="Explicit graph resource to map")
-    parser.add_argument("--duration", type=float, default=5, help="Graph planning seconds; simulation walkthrough requires 5")
+    parser.add_argument("--duration", type=float, help="Explicit comparison seconds; graph default5, graph simulation requires5")
     args = parser.parse_args()
+    if args.comparison:
+        if (not args.output_directory or args.duration is None or any(x is not None for x in
+                (args.report,args.csv,args.source,args.profile,args.rows,args.graph,args.resource_id))):
+            parser.error("--comparison requires --output-directory and explicit --duration; caller graph/CSV/report modes are separate")
+        if not math.isfinite(args.duration) or args.duration <= 0:
+            parser.error("Comparison duration must be finite and positive")
+        if args.output_directory.exists() or args.output_directory.is_symlink():
+            parser.error("Comparison workspace exists; choose a NEW directory")
+        manifest=check_manifest()
+        from comparison_trial import execute
+        return execute(args,ROOT,manifest)
+    if args.output_directory is not None:
+        parser.error("--output-directory requires --comparison")
+    if args.duration is None:args.duration=5
     if args.graph is not None or args.resource_id is not None:
         if not all((args.graph, args.resource_id, args.profile, args.report)) or any(x is not None for x in (args.csv, args.source, args.rows)):
             parser.error("Graph mode requires --graph, --resource-id, --profile, --report; CSV options are separate")

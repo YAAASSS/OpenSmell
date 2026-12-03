@@ -148,6 +148,8 @@ def main():
                 "--software-command-json", json.dumps(command), "--expected-device-id", identity]).stdout)
             if [s["state"] for s in stopped["steps"]] != ["stopped", "not_attempted"]:
                 raise ValueError("Extracted kit SDK Stop must leave later plans unattempted")
+        from .comparison_workspace_proof import verify as verify_workspace
+        verify_workspace(kit,python,work/'comparison-workspace',run)
         output = kit / "trial.json"
         result = run([python, "try_kit.py", "--report", output])
         report = json.loads(result.stdout)

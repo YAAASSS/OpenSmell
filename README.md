@@ -1649,6 +1649,8 @@ See [the deliverables and exit criteria](docs/development-status.md#active-direc
 The [quantitative comparison](docs/quantitative-comparison.md) composes explicit
 Core selections from different supplied observations into one source-retaining
 graph for normal installed planning/dossiers and Python/Node software execution.
+The kit entry `try_kit.py --comparison` retains an editable reference workspace;
+explicit `--simulate` adds both software receipts and passive historical analysis.
 
 The installed [Node quantitative dossier consumer](docs/javascript-experiment.md)
 checks moved Python-prepared Core quantitative dossiers and runs them through an
