@@ -9,10 +9,11 @@
   },
   "open_work": {
     "branch": "feat/caller-comparison-20261203",
-    "commit": "d2e19fb942312258daffa5cf73010ce30fde545a",
+    "commit": "767dba9c95b49731eb65529d897c820d053664cd",
     "objective": "Caller graph comparison workspace through normal kit entry",
     "resume": "Verify exact-head CI and actual installed/extracted ordinary/native paths, correct regressions, merge when allowed.",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/67"
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/67",
+    "tests": "Local2743 tests pass on initial tree; ordinary/native/publisher installed proof passes. Final two-line timeout/help adjustment verification ongoing."
   },
   "last_result": {
     "session_kind": "scheduled",
