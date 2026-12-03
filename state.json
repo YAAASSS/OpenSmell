@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-03T17:06:43.179Z",
     "expires_at": "2026-12-03T21:06:43.179Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/caller-comparison-20261203",
+    "commit": "d2e19fb942312258daffa5cf73010ce30fde545a",
+    "objective": "Caller graph comparison workspace through normal kit entry",
+    "resume": "Verify exact-head CI and actual installed/extracted ordinary/native paths, correct regressions, merge when allowed."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-03T06:00",
