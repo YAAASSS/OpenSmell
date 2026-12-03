@@ -37,6 +37,57 @@ def verify(kit, python, output, run):
          '--report',moved/'reports/node.json','--observations',moved/'inputs/observations.osmell',
          '--bindings',moved/'inputs/associations.csv','--output-directory',output/'moved-analysis'],expected=3)
     assert (moved/'analysis/node/measurements.csv').read_bytes()==(output/'moved-analysis/measurements.csv').read_bytes()
+    # Caller-owned graph/profile, reversed explicit choices, opaque unknowns and
+    # a different channel policy. Runtime must not assume reference values/counts.
+    caller_graph=output/'caller.osmell'
+    document=json.loads((passive/'inputs/observations.osmell').read_bytes())
+    document['org.caller.opaque']={'future':900719925474099312345,'nested':[None,'retain']}
+    caller_raw=(json.dumps(document,indent=1)+'\n').encode();caller_graph.write_bytes(caller_raw)
+    selected=document['org.opensmell.experimental.perceptual-csv-cohort']['results']
+    caller_profile=output/'caller-profile.json'
+    policy=json.loads((kit/'profiles/comparison.json').read_bytes())
+    policy['capabilities']['channels'][0]['channel']=1;policy['bindings'][0]['channel']=1
+    profile_raw=(json.dumps(policy,indent=1)+'\n').encode();caller_profile.write_bytes(profile_raw)
+    choices=['--graph',caller_graph,'--profile',caller_profile,
+        '--observation',selected[1]['observation_id'],'1','urn:caller:outside:B',
+        '--observation',selected[0]['observation_id'],'1','urn:caller:outside:A']
+    caller_passive=output/'caller prepared'
+    run([*base,caller_passive,*choices])
+    assert (caller_passive/'inputs/observations.osmell').read_bytes()==caller_raw
+    assert (caller_passive/'inputs/profile.json').read_bytes()==profile_raw
+    assert not (caller_passive/'reports').exists()
+    caller_software=output/'caller software'
+    run([*base,caller_software,*choices,'--simulate'])
+    record=json.loads((caller_software/'workspace.json').read_bytes())
+    assert record['source_kind']=='caller-supplied historical observations'
+    assert record['analysis']=={name:{'status':'partial','measurement_counts':[2,4,0]} for name in ('python','node')}
+    assert 'counts4/2/0' not in (caller_software/'README.md').read_text()
+    for i,value in enumerate((.8,.26,.8),1):
+        assert json.loads((caller_software/'dossier'/f'plan-{i:03d}.json').read_bytes())['plan']['commands']==[{'channel':1,'intensity':value}]
+    for name in ('python','node'):
+        report=json.loads((caller_software/'reports'/f'{name}.json').read_bytes())
+        steps=report['sequence']['steps'] if name=='python' else report['steps']
+        assert [s['state'] for s in steps]==['completed']*3
+    assert (caller_software/'analysis/python/measurements.csv').read_bytes()==(caller_software/'analysis/node/measurements.csv').read_bytes()
+    before_caller=(caller_software/'workspace.json').read_bytes()
+    run([*base,caller_software,*choices,'--simulate'],expected=2)
+    assert (caller_software/'workspace.json').read_bytes()==before_caller
+    run([*base,output/'late-invalid',*choices[:-2],'99',choices[-1],'--simulate'],expected=1)
+    assert not (output/'late-invalid').exists()
+    run([*base,output/'missing-selection','--graph',caller_graph,'--profile',caller_profile],expected=2)
+    assert not (output/'missing-selection').exists()
+    caller_graph.unlink();caller_profile.unlink()
+    caller_moved=output/'caller moved';shutil.move(caller_software,caller_moved)
+    run([python,'-I','-m','opensmell','analyze-experiment',caller_moved/'dossier',
+         '--report',caller_moved/'reports/node.json','--observations',caller_moved/'inputs/observations.osmell',
+         '--bindings',caller_moved/'inputs/associations.csv','--output-directory',output/'caller-reanalysis'],expected=3)
+    assert (caller_moved/'analysis/node/measurements.csv').read_bytes()==(output/'caller-reanalysis/measurements.csv').read_bytes()
+    # CLI can use the retained editable inputs for an intentional NEW preparation.
+    retained_choices=[str(x) for x in choices]
+    retained_choices[1]=str(caller_moved/'inputs/observations.osmell')
+    retained_choices[3]=str(caller_moved/'inputs/profile.json')
+    run([*base,output/'caller-reprepared',*retained_choices])
+    assert (output/'caller-reprepared/inputs/observations.osmell').read_bytes()==caller_raw
     original=(kit/'data/synthetic_keller.csv').read_bytes()
     try:
         (kit/'data/synthetic_keller.csv').write_bytes(original+b'\n')
@@ -46,6 +97,9 @@ def verify(kit, python, output, run):
     result={'result':'passed','physical_validation':False,'normal_entry':'try_kit.py --comparison',
             'passive_no_reports':True,'explicit_software_python_node':True,
             'measurement_counts':[4,2,0],'partial_third_repeat':True,'same_numeric_csv':True,
+            'caller':{'plans_CH1':[.8,.26,.8],'measurement_counts':[2,4,0],
+                      'exact_graph_profile_and_unknowns_retained':True,'same_numeric_csv':True,
+                      'moved_removed_originals_reanalyzed_reprepared':True,'late_invalid_refused':True},
             'workspace_moved_and_reanalyzed':True,'collision_invalid_changed_source_refused':True}
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

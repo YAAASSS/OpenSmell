@@ -1,4 +1,4 @@
-"""Persistent reference comparison workspace; optional explicitly chosen software IO."""
+"""Persistent explicit comparison workspace; optional explicitly chosen software IO."""
 import csv
 import hashlib
 import io
@@ -6,14 +6,13 @@ import json
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 
 
 def execute(args, root, manifest):
     from opensmell.experimental.perceptual_cohort import import_keller_cohort
-    from opensmell.experimental.observation_core import export_observation_core
-    from opensmell.experimental.core_planning import project_core_selections
+    from opensmell.experimental.observation_core import MAX_GRAPH_BYTES
+    from prepare_comparison import comparison_inputs
     from opensmell.experimental.experiment import prepare_experiment
 
     output = Path(args.output_directory).absolute()
@@ -24,24 +23,27 @@ def execute(args, root, manifest):
         node = shutil.which('node')
         if not node or not (root/'node_modules/@opensmell/graph-reader/experiment-cli.cjs').is_file() or not (root/'node_modules/@opensmell/lifecycle-client/index.cjs').is_file():
             raise ValueError('Simulation requires Node and both locally installed npm SDKs')
-    source_csv = (root/'data/synthetic_keller.csv').read_bytes()
-    source_raw = (root/'data/synthetic_keller_source.json').read_bytes()
-    profile = (root/'profiles/comparison.json').read_bytes()
-    observed = import_keller_cohort(source_csv, rows=[1, 2], source=json.loads(source_raw))
-    selected = json.loads(observed)['org.opensmell.experimental.perceptual-csv-cohort']['results']
-    cores = [export_observation_core(observed, observation_id=row['observation_id'], result_index=1,
-                                    odor_id='urn:caller:kit-comparison:'+str(i)) for i,row in enumerate(selected)]
-    graph, ids = project_core_selections([(core,0) for core in cores])
-    graph_raw = (json.dumps(graph,ensure_ascii=True,allow_nan=False)+'\n').encode()
-    table=io.StringIO(newline='');w=csv.writer(table)
-    w.writerow(['trial_id','resource_id','duration','caller_note'])
-    for trial, resource in [('first',ids[0]),('second',ids[1]),('third',ids[0])]:
-        w.writerow([trial,resource,args.duration,'Declared synthetic A/B/A; repeat supplies no new measurement'])
-    table_raw=table.getvalue().encode()
+    caller = getattr(args, 'graph', None) is not None
+    if caller:
+        if getattr(args, 'profile', None) is None or getattr(args, 'observation', None) is None:
+            raise ValueError('Caller comparison requires graph, profile and two explicit selections')
+        with args.graph.open('rb') as f: observed=f.read(MAX_GRAPH_BYTES+1)
+        with args.profile.open('rb') as f: profile=f.read(1048577)
+        selections=args.observation
+        originals={}
+    else:
+        source_csv = (root/'data/synthetic_keller.csv').read_bytes()
+        source_raw = (root/'data/synthetic_keller_source.json').read_bytes()
+        profile = (root/'profiles/comparison.json').read_bytes()
+        observed = import_keller_cohort(source_csv, rows=[1, 2], source=json.loads(source_raw))
+        selected = json.loads(observed)['org.opensmell.experimental.perceptual-csv-cohort']['results']
+        selections=[(row['observation_id'],1,'urn:caller:kit-comparison:'+str(i)) for i,row in enumerate(selected)]
+        originals={'original.csv':source_csv,'source.json':source_raw}
+    graph_raw, table_raw, ids = comparison_inputs(observed, selections, args.duration)
     bindings=io.StringIO(newline='');w=csv.writer(bindings)
     w.writerow(['trial_id','observation_id','caller_note'])
-    for trial, row in zip(('first','second'),selected):
-        w.writerow([trial,row['observation_id'],'Explicit historical association, not an outcome of this run'])
+    for trial, selection in zip(('first','second'),selections):
+        w.writerow([trial,selection[0],'Explicit historical association, not an outcome of this run'])
     binding_raw=bindings.getvalue().encode()
     # Normal compiler validates every duration/source/profile/plan before output
     # reservation or optional simulator creation. No caller executable in data.
@@ -50,11 +52,12 @@ def execute(args, root, manifest):
         prepare_experiment(table_raw,graph_raw,profile,prepared)
         output.mkdir(parents=True,exist_ok=False)
         result={'status':'incomplete','experimental':True,'physical_validation':False,
-                'source_kind':'declared synthetic historical data','kit_source':manifest['source'],
+                'source_kind':'caller-supplied historical observations' if caller else 'declared synthetic historical data',
+                'selections':[{'observation_id':oid,'result_index':int(index),'odor_id':odor} for oid,index,odor in selections],'kit_source':manifest['source'],
                 'kit_manifest_sha256':hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),
                 'trial_order':['first','second','third'],'simulation_requested':args.simulate,
                 'limits':['No new measurement is inferred from a repeated/completed command.',
-                          'Illustrative rating0..100 to CH0 mapping; no calibration or physical validation.',
+                          'Explicit caller profile; no inferred units, identity, calibration or physical validation.' if caller else 'Illustrative rating0..100 to CH0 mapping; no calibration or physical validation.',
                           'Trusted fixed software endpoints only; checkpoint writes are best effort, no automatic retry/resume.']}
         def save():
             (output/'workspace.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
@@ -62,32 +65,37 @@ def execute(args, root, manifest):
         try:
             shutil.copytree(prepared,output/'dossier')
             inputs=output/'inputs';inputs.mkdir()
-            for name,raw in {'original.csv':source_csv,'source.json':source_raw,'observations.osmell':observed,
+            for name,raw in {**originals,'observations.osmell':observed,
                              'composed.osmell':graph_raw,'profile.json':profile,'trials.csv':table_raw,
                              'associations.csv':binding_raw}.items():
                 (inputs/name).write_bytes(raw)
-            (output/'README.md').write_text('''# Explicit synthetic quantitative comparison
-
-This workspace retains two historical synthetic Observations and A/B/A plans.
-The profile explicitly maps flower rating0..100 to CH0:0.26/0.80/0.26.
-Other supplied results remain observations, not extra commands. The third command
+            intro = ('# Explicit caller quantitative comparison\n\nThis workspace retains the exact caller graph and profile with two explicitly\nselected historical Observations/results and caller-owned odor IDs. A/B/A plans\nuse the supplied unit/scale policy; no reference values or counts are assumed.\n' if caller else '# Explicit synthetic quantitative comparison\n\nThis workspace retains two historical synthetic Observations and A/B/A plans.\nThe profile explicitly maps flower rating0..100 to CH0:0.26/0.80/0.26.\n')
+            expected = ('Counts depend on supplied observations; third trial is unassociated.\n' if caller else 'The expected analysis is partial: numeric counts4/2/0, third trial unassociated.\n')
+            (output/'README.md').write_text(intro+'''Other supplied results remain observations, not extra commands. The third command
 repeat has no new Observation. No hardware, calibrated odor or measured outcome
 is established by this workspace or its optional software run.
 
-inputs/ retains editable original CSV/declaration, observation graph, explicit
-profile/trial choices and one-use associations. dossier/ is a fixed prepared
+inputs/ retains the exact editable supplied graph/profile (and original CSV/
+declaration in reference mode), explicit trial choices and one-use associations. dossier/ is a fixed prepared
 snapshot: do not edit it in place. After changing inputs, prepare a NEW dossier:
 
     opensmell prepare-experiment inputs/trials.csv --graph inputs/composed.osmell --profile inputs/profile.json --output-directory new-dossier
 
-For original CSV/result changes, reimport and explicitly export/select observations
-as in COMPARISON.md in the kit; do not infer IDs, units or missing values.
+For original graph/result changes, explicitly recompose using the normal kit
+entry from this directory (replace placeholders using workspace.json selections,
+and use the actual kit path; scripts are not copied into this workspace):
+
+    python /path/to/kit/try_kit.py --comparison --graph inputs/observations.osmell --profile inputs/profile.json --observation OBSERVATION_A RESULT_INDEX_A ODOR_A --observation OBSERVATION_B RESULT_INDEX_B ODOR_B --duration SECONDS --output-directory new-workspace
+
+Changing inputs/observations.osmell alone does not update inputs/composed.osmell
+or dossier/. Reimport CSV changes first as in COMPARISON.md. Do not infer IDs,
+units or missing values. Analysis uses all results of the associated historical
+Observation; the plan uses only the explicitly selected result.
 
 With --simulate, reports/ retains distinct Python and Node application receipts
 and analysis/python plus analysis/node contain the passive JSON/CSV outputs.
 Without --simulate no endpoint, Node interpreter or analysis is started.
-The expected analysis is partial: numeric counts4/2/0, third trial unassociated.
-This describes supplied historical results, not new measurements or a failed run.
+'''+expected+'''This describes supplied historical results, not new measurements or a failed run.
 Python/Node analyses are two views of the same data; do not combine them as
 independent measured samples.
 From this directory, reanalyze a retained receipt into another NEW directory:

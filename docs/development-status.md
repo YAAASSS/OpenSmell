@@ -5,6 +5,24 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Caller observation comparison workspace — 2026-12-03 evening
+
+The installed receipt analysis and persistent reference workspace (#65/#66) are
+closed after exact-head/main and extracted ordinary/native proofs. The next
+whole-kit data/adoption slice exposes two caller-selected Observations through
+the SAME try_kit.py --comparison entry: explicit --graph, --profile and two
+--observation ID RESULT_INDEX ODOR_ID triples. Reuse the existing composition and
+preparation APIs; reference, graph/CSV/self-test and passive default stay intact.
+Exit: actual installed/extracted caller graph with unknown data -> two distinct
+plans -> retained exact editable inputs and fixed dossier -> distinct Python/Node
+software receipts with the same passive historical analysis -> moved/reanalyzed
+and deliberately reprepared after original paths are removed. Check late invalid
+selection, missing choices, bounds and collisions before output/software; no
+runtime reference counts for caller data. Analyze all associated Observation
+results, never infer a measured outcome from completion/repeat. Close after proof;
+next evaluate one concrete external developer/scientific path, not receipt or
+Explorer diagnostics. Electrical/olfactory and independent adoption remain NOT RUN.
+
 ## Node/Python receipts to passive observation analysis — 2026-12-03
 
 The two-observation composition/comparison (#63/#64) is closed after installed,
