@@ -116,3 +116,75 @@ def test_caller_invalid_late_selection_refuses_before_output(kit,caller,monkeypa
     with pytest.raises((ValueError,TypeError)):
         entry.execute(caller,kit,{'source':{}})
     assert not caller.output_directory.exists()
+
+
+@pytest.fixture
+def caller_csv(kit,tmp_path):
+    import csv,io
+    records=list(csv.reader(io.StringIO((kit/'data/synthetic_keller.csv').read_text())))
+    records[2][-1]='Caller note with comma, quote" and\nlogical newline'
+    data=io.StringIO(newline='');csv.writer(data).writerows(records)
+    path=tmp_path/'caller.csv';path.write_bytes(data.getvalue().encode())
+    declaration=json.loads((kit/'data/synthetic_keller_source.json').read_bytes())
+    declaration['org.caller.future']={'integer':900719925474099312345,'kept':[None,'opaque']}
+    source=tmp_path/'caller-source.json';source.write_text(json.dumps(declaration,indent=3)+'\n')
+    profile=tmp_path/'caller-profile.json';profile.write_bytes((kit/'profiles/comparison.json').read_bytes())
+    return argparse.Namespace(output_directory=tmp_path/'csv-workspace',duration=.1,simulate=False,
+        csv=path,source=source,profile=profile,graph=None,
+        csv_selection=[('2','1','urn:caller:csv:B'),('1','1','urn:caller:csv:A')])
+
+
+def test_caller_csv_passive_exact_sources_outcomes_order_and_portable_reimport(kit,caller_csv,tmp_path,monkeypatch):
+    import shutil
+    from opensmell.experimental.perceptual_cohort import extract_keller_source,COHORT_KEY
+    def forbidden(*a,**k):pytest.fail('Passive CSV comparison invoked process/Node')
+    monkeypatch.setattr(subprocess,'Popen',forbidden);monkeypatch.setattr(entry.shutil,'which',forbidden)
+    raw=caller_csv.csv.read_bytes();declaration=caller_csv.source.read_bytes()
+    entry.execute(caller_csv,kit,{'source':{}})
+    out=caller_csv.output_directory
+    assert (out/'inputs/original.csv').read_bytes()==raw
+    assert (out/'inputs/source.json').read_bytes()==declaration
+    graph=(out/'inputs/observations.osmell').read_bytes()
+    assert extract_keller_source(graph)==raw  # includes the unselected invalid fourth record
+    context=json.loads(graph)[COHORT_KEY]
+    assert context['requested_records']==[2,1] and context['counts']=={'accepted':2,'refused':0}
+    assert context['source']['org.caller.future']['integer']==900719925474099312345
+    record=json.loads((out/'workspace.json').read_bytes())
+    assert record['input_mode']=='prepared_csv'
+    assert [s['data_record'] for s in record['csv_selections']]==[2,1]
+    assert [s['observation_id'] for s in record['selections']]==[r['observation_id'] for r in context['results']]
+    assert not (out/'reports').exists()
+    assert '--csv-selection RECORD_A RESULT_INDEX_A ODOR_A' in (out/'README.md').read_text()
+    assert 'counts4/2/0' not in (out/'README.md').read_text()
+    caller_csv.csv.unlink();caller_csv.source.unlink();caller_csv.profile.unlink()
+    moved=tmp_path/'moved csv';shutil.move(out,moved)
+    plans,_=load_prepared_experiment(moved/'dossier')
+    assert [json.loads(p)['plan']['commands'][0]['intensity'] for p in plans]==[.8,.26,.8]
+    caller_csv.csv=moved/'inputs/original.csv';caller_csv.source=moved/'inputs/source.json'
+    caller_csv.profile=moved/'inputs/profile.json';caller_csv.output_directory=tmp_path/'reimported'
+    entry.execute(caller_csv,kit,{'source':{}})
+    assert (caller_csv.output_directory/'inputs/observations.osmell').read_bytes()==graph
+    with pytest.raises(FileExistsError):entry.execute(caller_csv,kit,{'source':{}})
+
+
+@pytest.mark.parametrize('bad',['duplicate','nonpositive','missing-record','refused-record','unmeasured','opaque-result',
+                                'late-index','missing-choice','wrong-unit','bad-source','source-bound','csv-bound'])
+def test_invalid_caller_csv_preflight_no_output_or_process(kit,caller_csv,monkeypatch,bad):
+    def forbidden(*a,**k):pytest.fail('Invalid CSV comparison started software')
+    monkeypatch.setattr(subprocess,'Popen',forbidden)
+    if bad=='duplicate':caller_csv.csv_selection[1]=caller_csv.csv_selection[0]
+    elif bad=='nonpositive':caller_csv.csv_selection[1]=('0','1','urn:caller:B')
+    elif bad=='missing-record':caller_csv.csv_selection[1]=('99','1','urn:caller:B')
+    elif bad=='refused-record':caller_csv.csv_selection[1]=('4','1','urn:caller:B')
+    elif bad=='unmeasured':caller_csv.csv_selection[1]=('3','1','urn:caller:B')
+    elif bad=='opaque-result':caller_csv.csv_selection[1]=('1','0','urn:caller:B')
+    elif bad=='late-index':caller_csv.csv_selection[1]=('1','99','urn:caller:B')
+    elif bad=='missing-choice':caller_csv.csv_selection=caller_csv.csv_selection[:1]
+    elif bad=='wrong-unit':
+        source=json.loads(caller_csv.source.read_bytes());source['rating_scale']['unit']='ppm';caller_csv.source.write_text(json.dumps(source))
+    elif bad=='bad-source':caller_csv.source.write_bytes(b'{not json}')
+    elif bad=='source-bound':caller_csv.source.write_bytes(b' '*(1048576+1))
+    else:caller_csv.csv.write_bytes(b' '*(512*1024+1))
+    with pytest.raises((ValueError,TypeError)):
+        entry.execute(caller_csv,kit,{'source':{}})
+    assert not caller_csv.output_directory.exists()
