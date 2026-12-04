@@ -9,10 +9,11 @@
   },
   "open_work": {
     "branch": "feat/csv-comparison-20261204",
-    "commit": "49a94e9c25b48e40b16988c4ec88799c34a0397c",
+    "commit": "c5d83d818537a686101af8d7249cdb4c4d5ef1f2",
     "objective": "Normal kit explicit caller prepared quantitative CSV -> mobile comparison/software/analysis",
     "resume": "Verify final-head installed ordinary/native/public-source proofs and CI, fix if needed, merge and verify main.",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/68"
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/68",
+    "tests": "2756 local full suite passed (13new cases),29focused; initial installed ordinary/native and actual pinned scientific CSV proof pass. Final documentation plus optional reproducible verifier commit now published; runtime unchanged."
   },
   "last_result": {
     "session_kind": "scheduled",
