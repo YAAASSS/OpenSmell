@@ -115,6 +115,26 @@ mutate the existing composed graph or dossier. The generated README includes
 both CSV reimport and graph recomposition commands. A later write/live execution
 failure may leave incomplete evidence; no overwrite, reconnect, retry or resume.
 
+#### Reproduce the separate pinned scientific source proof
+
+From the source checkout, explicitly supply an ordinary/native kit archive and
+the exact local publisher workbook already documented by INSTALLED_KELLER_REFERENCE.md:
+
+```sh
+python -m tools.verify_csv_comparison_publisher dist/kit.zip --workbook /caller/12868_2016_287_MOESM1_ESM.xlsx --output /new/local-evidence
+```
+
+This verifier freshly installs the local wheel/npm packages outside the checkout,
+prepares source indices2500/2504 through the installed pinned-workbook CLI, then
+uses the NORMAL caller CSV comparison entry. No input graph is prepared by copied
+setup code. Expected CH0 plans0.26/0.39/0.26, historical counts8/5/0, both software
+receipts, same passive numeric CSV, exact whole CSV/declaration, removal of original
+preparation, move/recovery/reanalysis. Its output contains caller-supplied data;
+keep it local unless separately authorized to redistribute. It never fetches or
+embeds the workbook in the kit. Python build dependencies are inherited; this is
+not a new clean dependency-closure, hardware or independent adoption claim.
+CI uses declared synthetic inputs separately and never downloads this corpus.
+
 ### Use your own observation graph through the same entry
 
 No copied setup program is needed when you already have an Observation graph:
