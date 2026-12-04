@@ -5,6 +5,24 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed selected sensor data — 2026-12-04 evening
+
+The CSV comparison (#68) is closed after installed/exact-head/main proof. The
+whole-kit data/SDK slice now extends beyond rating-to-command walkthroughs:
+explicit UCI270 batch/rows/source declaration -> installed SDK/CLI -> known
+Stimulus/Observation/array target plus existing opaque sensor feature result ->
+independent Node exact transfer -> Python revalidation/selected-line recovery.
+No device command, new normative scheme, classification or physical claim.
+Exit: normal installed API/CLI outside checkout, actual supplied source plus
+separately authored synthetic fixture, negative/zero/lexical tokens, unknown
+source fields, moved graph after input removal, refusal of stale/invalid/collision
+before output. Keep existing reader1MiB and kit gates; selected lines exact,
+complete8MiB input fingerprinted but NOT recoverable. Preserve primary source
+license-context discrepancy and distinguish class/ppmv/features from generated
+IDs/array abstraction. Close after proof; no sensor schema/catalog or Explorer
+polish. Next choose a concrete consumer/analysis capability on retained data,
+not a chain of import diagnostics. Human bench/adoption remain NOT RUN.
+
 ## Prepared caller CSV to comparison — 2026-12-04
 
 The caller graph workspace (#67) is closed after exact-head/main and installed

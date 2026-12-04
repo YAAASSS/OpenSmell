@@ -1,0 +1,8 @@
+{
+  "name": "OpenSmell authored synthetic sensor records",
+  "url": "https://github.com/YAAASSS/OpenSmell/blob/main/examples/synthetic_gas_sensor.dat",
+  "license": "Apache-2.0 (authored synthetic fixture only; no UCI records)",
+  "kind": "synthetic",
+  "preparation": "Two authored rows following the explicit UCI270 class;concentration and 128-feature layout. Values and identities are illustrative, not sensor measurements.",
+  "org.caller.future": {"token": 900719925474099312345, "context": ["opaque", null]}
+}

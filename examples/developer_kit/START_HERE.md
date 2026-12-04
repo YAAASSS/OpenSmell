@@ -42,6 +42,25 @@ limits. In its commands, use the kit paths above and `profiles/perceptual.json`
 in place of `offline_perceptual_profile.json`. `try_kit.py` retains its categorical
 cohort contract; it does not guess the kind of scientific input.
 
+## Import selected electronic sensor records without rendering
+
+SENSOR_IMPORT.md adds a separate passive installed SDK path with the authored
+synthetic data/synthetic_gas_sensor.dat and its source declaration:
+
+```sh
+opensmell import-gas-sensor data/synthetic_gas_sensor.dat --batch 1 --rows 2 1 --source data/synthetic_gas_sensor_source.json --output sensors.osmell
+node node_modules/@opensmell/graph-reader/cli.cjs sensors.osmell --copy transferred.osmell
+opensmell extract-gas-sensor-record transferred.osmell --row 2 --output selected-line.dat
+```
+
+Node reports partial/exit3 for opaque sensor features/numeric limits and
+transfers exact bytes. Only chosen source lines are recoverable; the complete
+input is fingerprinted, not embedded. No rating conversion, mapping, sensor/odor
+classification, hardware action or measured outcome follows from this import.
+The same entry accepts an explicit caller UCI270 batch and source declaration;
+source acquisition/terms remain separate. Follow SENSOR_IMPORT.md for limits,
+provenance and the outside-checkout verification command.
+
 ## Persistent quantitative comparison workspace
 
 After installing the local wheel, choose an explicit reference duration and a
