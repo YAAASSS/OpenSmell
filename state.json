@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-04T05:05:55.110Z",
     "expires_at": "2026-12-04T09:05:55.110Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/csv-comparison-20261204",
+    "commit": "49a94e9c25b48e40b16988c4ec88799c34a0397c",
+    "objective": "Normal kit explicit caller prepared quantitative CSV -> mobile comparison/software/analysis",
+    "resume": "Verify final-head installed ordinary/native/public-source proofs and CI, fix if needed, merge and verify main."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-03T18:00",
