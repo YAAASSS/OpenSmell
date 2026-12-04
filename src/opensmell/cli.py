@@ -487,6 +487,27 @@ def _observation_table_command(args):
         return 1
 
 
+def _gas_sensor_command(args):
+    from .experimental.gas_sensor import import_gas_sensor_batch, extract_gas_sensor_record, MAX_INPUT_BYTES, MAX_GRAPH_BYTES, MAX_SOURCE_BYTES
+    try:
+        bound = MAX_INPUT_BYTES if args.command == "import-gas-sensor" else MAX_GRAPH_BYTES
+        if args.file == "-":raw = sys.stdin.buffer.read(bound+1)
+        else:
+            with Path(args.file).open("rb") as stream:raw = stream.read(bound+1)
+        if args.command == "import-gas-sensor":
+            with Path(args.source).open("rb") as stream:source = stream.read(MAX_SOURCE_BYTES+1)
+            output = import_gas_sensor_batch(raw,rows=args.rows,batch=args.batch,source_raw=source)
+        else:output = extract_gas_sensor_record(raw,row=args.row)
+        if args.output:
+            with Path(args.output).open("xb") as stream:stream.write(output)
+        else:sys.stdout.buffer.write(output)
+        return 0
+    except OSError as error:
+        print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr);return 2
+    except (OpenSmellError,ValueError,TypeError,KeyError,RecursionError,OverflowError) as error:
+        print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr);return 1
+
+
 def _select_keller_command(args):
     import csv
     from .experimental.csv_selection import select_keller_csv
@@ -698,6 +719,16 @@ def main(argv: list[str] | None = None) -> int:
         subparser = commands.add_parser(command, help=f"{command.capitalize()} Core or experimental graph files")
         subparser.add_argument("files", nargs="+", help="UTF-8 file paths; '-' reads standard input once")
         subparser.add_argument("--json", action="store_true", help="Print one JSON report for all inputs")
+    sensor = commands.add_parser("import-gas-sensor", help="Passively import explicit UCI270 batch lines; sensor features are not actuator commands")
+    sensor.add_argument("file", help="One caller batch file or stdin (-), max8MiB")
+    sensor.add_argument("--batch", type=int, required=True, help="Explicit source batch1..10")
+    sensor.add_argument("--rows", type=int, nargs="+", required=True, help="1..16 unique positive physical source lines in caller order")
+    sensor.add_argument("--source", required=True, help="Explicit source/license/preparation JSON, max64KiB")
+    sensor.add_argument("--output", help="New graph file; never overwrite")
+    sensor_extract = commands.add_parser("extract-gas-sensor-record", help="Revalidate sensor projection and recover one exact selected source line")
+    sensor_extract.add_argument("file", help="Sensor graph or stdin (-), max1MiB")
+    sensor_extract.add_argument("--row", type=int, required=True, help="Explicit retained physical source line")
+    sensor_extract.add_argument("--output", help="New binary source line file; never overwrite")
     workspace = commands.add_parser("init-workspace", help="Create a new passive synthetic software starter using only installed resources")
     workspace.add_argument("directory", help="New workspace directory; never overwrite")
     quantitative_workspace = commands.add_parser("init-quantitative-workspace", help="Create a passive synthetic CSV, explicit trial profiles and walkthrough using only installed resources")
@@ -814,6 +845,8 @@ def main(argv: list[str] | None = None) -> int:
     reference.add_argument("file", help="Generic ResourceGraph file or stdin (-); 8 MiB maximum")
     reference.add_argument("--output-directory", required=True, help="New bundle directory; never overwrite")
     args = parser.parse_args(argv)
+    if args.command in {"import-gas-sensor", "extract-gas-sensor-record"}:
+        return _gas_sensor_command(args)
     if args.command in {"init-workspace", "init-quantitative-workspace"}:
         return _init_workspace_command(args)
     if args.command == "simulate-device":

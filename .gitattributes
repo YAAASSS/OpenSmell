@@ -1,3 +1,6 @@
 # These authored templates bind fixed trial IDs to exact CSV/source bytes.
 # Preserve packaged bytes when a developer builds with core.autocrlf=true.
 src/opensmell/quantitative_starter/* -text
+
+# Exact CRLF source record bytes are part of the sensor import/recovery proof.
+examples/synthetic_gas_sensor.dat -text

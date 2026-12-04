@@ -1646,6 +1646,12 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The installed [selected sensor import](docs/sensor-import.md) accepts explicit
+UCI270 batch lines, preserves selected source bytes and a complete-input
+fingerprint, and exchanges the graph with the independent Node reader. Sensor
+features stay separate from odor ratings, inferred chemistry and actuator plans;
+whole unselected source files are not embedded or recoverable.
+
 The [quantitative comparison](docs/quantitative-comparison.md) composes explicit
 Core selections from different supplied observations into one source-retaining
 graph for normal installed planning/dossiers and Python/Node software execution.

@@ -14,6 +14,7 @@ import zipfile
 import platform
 from .npm_command import npm_command
 from .comparison_workspace_proof import verify as verify_workspace
+from .sensor_import_proof import verify as verify_sensor
 from .native_quantitative_proof import verify as verify_quantitative
 from .comparison_proof import verify as verify_comparison, verify_native_pins
 
@@ -81,6 +82,7 @@ def main():
         result['comparison']=verify_comparison(kit,[str(host),'--realtime','--simulate-enable'],'opensmell-esp32-dry-load-001',python,Path(shutil.which('node')).resolve(),args.output/'comparison',env,run,{**env,'PATH':node_path})
         verify_native_pins(kit,host,python,args.output/'comparison',run)
         result['comparison_workspace']=verify_workspace(kit,python,args.output/'comparison-workspace',run)
+        result['sensor_import']=verify_sensor(kit,python,args.output/'sensor-import',run)
         if os.name != 'nt':
             sys.dont_write_bytecode=True
             spec=importlib.util.spec_from_file_location('extracted_pty',kit/'native/tools/serial_pty_bench.py')

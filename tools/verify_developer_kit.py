@@ -79,6 +79,8 @@ def main():
         if initialized['execution'] != 'not_attempted' or not (quantitative/'associations.csv').is_file():
             raise ValueError('Installed kit quantitative workspace must remain passive and complete')
         run([npm, "install", "--offline", "--ignore-scripts", "--no-save", "--no-audit", "--no-fund", "--package-lock=false", *packages])
+        from .sensor_import_proof import verify as verify_sensor
+        sensor_proof = verify_sensor(kit,python,work/"sensor-proof",run)
         # Actual normal archive entry: compile with installed Node, verify with Python.
         node_plan = work/'kit-node-plan.json'
         run(['node',kit/'node_modules/@opensmell/graph-reader/plan-cli.cjs',
@@ -281,7 +283,7 @@ def main():
                           "perceptual_entry": "installed CSV/JS/plan from included files; missing versus zero preserved",
                           "caller_graphs": "both origins, changed profiles, passive plans/refusals and explicit both-client/endpoints",
                           "sequence_entry": "two distinct plans completed and cooperative SDK Stop on both software references",
-                          "offline_installation": args.offline, "physical_validation": False}))
+                          "offline_installation": args.offline, "sensor_import": sensor_proof, "physical_validation": False}))
 
 
 if __name__ == "__main__":
