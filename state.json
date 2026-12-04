@@ -9,9 +9,10 @@
   },
   "open_work": {
     "branch": "feat/sensor-import-20261204",
-    "commit": "de098c206101dd18dc3d0481c75857f3fdd3ac53",
+    "commit": "501242700cb2f50cba0cf73873796c3e01f8a1bc",
     "objective": "Installed selected UCI sensor import/extraction and independent Node byte transfer",
-    "resume": "Verify exact-head CI and actual installed synthetic/primary-source paths, fix failures, merge and verify main."
+    "resume": "Verify connected source-absent installed exchange synthetic/UCI, repeat final full suite and ordinary/native kit; exact-head CI then merge/main proof.",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/69"
   },
   "last_result": {
     "session_kind": "scheduled",
