@@ -30,7 +30,7 @@ MAX_ROWS = 16
 NUMBER = re.compile(r'[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?\Z')
 LIMITS = ['Only selected exact source lines and declaration are embedded; the complete input is fingerprinted, not recoverable.',
           'Caller batch/source/row/class/concentration are declarations, not authenticated identities or calibrated results.',
-          'Occurrence, analyte-reference and composite sensor-array IDs are generated OpenSmell abstractions, not UCI identifiers.',
+          'Occurrence and composite sensor-array IDs are generated OpenSmell abstractions, not UCI identifiers.',
           '128 supplied features are grouped by the published source layout; no features are recomputed, normalized, imputed or classified.',
           'Sensor-array features0.1 remains opaque experimental result data, not a normative scheme, odor prediction or actuator plan.']
 
@@ -119,10 +119,9 @@ def _compose(records, *, batch, source_raw, input_identity):
         ranges.append((offset,offset+len(raw)))
         code,concentration,values=_parse_line(raw)
         stimulus=Stimulus(id=rid('stimulus',{'row':str(row)}),
-            source=Reference(resource_id=rid('analyte-reference',{'class':str(code)})),
             conditions=[Condition(property='concentration',value=concentration,unit='ppmv')],
             extra={'source_class':code,'source_analyte_label':ANALYTES[code],
-                   'identity_scope':'Source class label and generated unresolved reference; not inferred chemical equivalence'})
+                   'identity_scope':'Source class label only; no source-native chemical resource reference or inferred equivalence'})
         sensors=[{'sensor':i+1,'features':dict(zip(FEATURES,values[i*8:(i+1)*8]))} for i in range(16)]
         observation=Observation(id=rid('observation',{'row':str(row)}),stimulus=Reference(resource_id=stimulus.id),
             target=Reference(resource_id=target.id),results=[Result(scheme=ResultScheme(id=SCHEME_ID,version='0.1'),data={'sensors':sensors})],

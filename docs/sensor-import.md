@@ -60,8 +60,8 @@ Known Stimulus, ObservationTarget and Observation resources are reused. Each
 selected row gets its own stimulus/observation occurrence. IDs bind this input
 fingerprint, declaration bytes, batch and row; they are generated abstractions,
 not UCI-native IDs or cross-file person/chemical joins. The composite array target
-is also generated. Stimulus.source references a generated, deliberately unresolved
-analyte-class reference; no Chemical resource or chemical equivalence is inferred.
+is also generated. Stimulus.source is absent: the source supplies a class label, not a source-native
+chemical resource reference. No Chemical resource or chemical equivalence is inferred.
 
 The result scheme remains **opaque and experimental** to ordinary readers. No
 schema/registry/Core or RFC maturity is promoted. Import and extraction validate
@@ -107,7 +107,7 @@ node node_modules/@opensmell/graph-reader/cli.cjs synthetic-sensors.osmell --cop
 opensmell extract-gas-sensor-record transferred-sensors.osmell --row 2 --output selected-line.dat
 ```
 
-Node returns partial/exit3 for the opaque sensor scheme/unresolved references,
+Node returns partial/exit3 for the opaque sensor scheme/numeric limits,
 while copying the entire exact graph. Python extraction from that transferred,
 moved graph revalidates the projection and recovers the line. This is independent
 software interoperability, not third-party adoption or physical sensor validation.

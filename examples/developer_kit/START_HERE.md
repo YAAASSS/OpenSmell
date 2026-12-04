@@ -53,7 +53,7 @@ node node_modules/@opensmell/graph-reader/cli.cjs sensors.osmell --copy transfer
 opensmell extract-gas-sensor-record transferred.osmell --row 2 --output selected-line.dat
 ```
 
-Node reports partial/exit3 for opaque sensor features/unresolved references and
+Node reports partial/exit3 for opaque sensor features/numeric limits and
 transfers exact bytes. Only chosen source lines are recoverable; the complete
 input is fingerprinted, not embedded. No rating conversion, mapping, sensor/odor
 classification, hardware action or measured outcome follows from this import.

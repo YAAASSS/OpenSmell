@@ -1,6 +1,5 @@
 """Installed sensor boundary: exact selected source, explicit limits, no transport."""
 import base64
-import copy
 import hashlib
 import json
 from pathlib import Path
@@ -41,7 +40,7 @@ def test_exact_selection_order_negative_zero_tokens_and_no_process(monkeypatch):
     values=[v for o in observations for s in o['results'][0]['data']['sensors'] for v in s['features'].values()]
     assert min(values)<0<max(values) and 0 in values
     summary=inspect_bytes(raw)
-    assert summary['resource_count']==5 and summary['unresolved_references']
+    assert summary['resource_count']==5 and not summary['unresolved_references']
     assert imported()==raw
 
 
