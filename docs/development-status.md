@@ -5,6 +5,21 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Retained sensor features for external analysis — 2026-12-04 evening
+
+The installed selected import/Node transfer (#69) is closed after exact-head and
+actual installed source proof. Continue the same whole-kit data/SDK result with
+sensor-feature-table / gas_sensor_feature_csv: a revalidated selected import ->
+external CSV retaining original value/class/concentration tokens and provenance,
+128 feature rows per Observation, feature units explicitly unspecified. Keep
+observation-table/ordinary readers opaque, no new normative sensor schema.
+Exit: normal installed API/CLI CSV equality, independent Node consumer, selected
+synthetic and actual UCI sources, moved graph/input removal, signed zero/exponents,
+no rounding/pooling/imputation/unit inference, stale/collision no output; existing
+ordinary/clean/native gates. Preserve graph for complete unknowns/source recovery.
+Close this first analysis handoff after proof, not another diagnostics/catalog
+chain. Human electrical/olfactory and independent adoption remain NOT RUN.
+
 ## Installed selected sensor data — 2026-12-04 evening
 
 The CSV comparison (#68) is closed after installed/exact-head/main proof. The

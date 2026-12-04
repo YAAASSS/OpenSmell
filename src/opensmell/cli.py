@@ -488,7 +488,7 @@ def _observation_table_command(args):
 
 
 def _gas_sensor_command(args):
-    from .experimental.gas_sensor import import_gas_sensor_batch, extract_gas_sensor_record, MAX_INPUT_BYTES, MAX_GRAPH_BYTES, MAX_SOURCE_BYTES
+    from .experimental.gas_sensor import import_gas_sensor_batch, extract_gas_sensor_record, gas_sensor_feature_csv, MAX_INPUT_BYTES, MAX_GRAPH_BYTES, MAX_SOURCE_BYTES
     try:
         bound = MAX_INPUT_BYTES if args.command == "import-gas-sensor" else MAX_GRAPH_BYTES
         if args.file == "-":raw = sys.stdin.buffer.read(bound+1)
@@ -497,6 +497,7 @@ def _gas_sensor_command(args):
         if args.command == "import-gas-sensor":
             with Path(args.source).open("rb") as stream:source = stream.read(MAX_SOURCE_BYTES+1)
             output = import_gas_sensor_batch(raw,rows=args.rows,batch=args.batch,source_raw=source)
+        elif args.command == "sensor-feature-table":output = gas_sensor_feature_csv(raw)
         else:output = extract_gas_sensor_record(raw,row=args.row)
         if args.output:
             with Path(args.output).open("xb") as stream:stream.write(output)
@@ -729,6 +730,9 @@ def main(argv: list[str] | None = None) -> int:
     sensor_extract.add_argument("file", help="Sensor graph or stdin (-), max1MiB")
     sensor_extract.add_argument("--row", type=int, required=True, help="Explicit retained physical source line")
     sensor_extract.add_argument("--output", help="New binary source line file; never overwrite")
+    sensor_table = commands.add_parser("sensor-feature-table", help="Export revalidated retained sensor features to CSV with exact numeric tokens and provenance")
+    sensor_table.add_argument("file", help="Sensor import graph or stdin (-), max1MiB")
+    sensor_table.add_argument("--output", help="New CSV file; never overwrite")
     workspace = commands.add_parser("init-workspace", help="Create a new passive synthetic software starter using only installed resources")
     workspace.add_argument("directory", help="New workspace directory; never overwrite")
     quantitative_workspace = commands.add_parser("init-quantitative-workspace", help="Create a passive synthetic CSV, explicit trial profiles and walkthrough using only installed resources")
@@ -845,7 +849,7 @@ def main(argv: list[str] | None = None) -> int:
     reference.add_argument("file", help="Generic ResourceGraph file or stdin (-); 8 MiB maximum")
     reference.add_argument("--output-directory", required=True, help="New bundle directory; never overwrite")
     args = parser.parse_args(argv)
-    if args.command in {"import-gas-sensor", "extract-gas-sensor-record"}:
+    if args.command in {"import-gas-sensor", "extract-gas-sensor-record", "sensor-feature-table"}:
         return _gas_sensor_command(args)
     if args.command in {"init-workspace", "init-quantitative-workspace"}:
         return _init_workspace_command(args)

@@ -51,13 +51,16 @@ synthetic data/synthetic_gas_sensor.dat and its source declaration:
 opensmell import-gas-sensor data/synthetic_gas_sensor.dat --batch 1 --rows 2 1 --source data/synthetic_gas_sensor_source.json --output sensors.osmell
 node node_modules/@opensmell/graph-reader/cli.cjs sensors.osmell --copy transferred.osmell
 opensmell extract-gas-sensor-record transferred.osmell --row 2 --output selected-line.dat
+opensmell sensor-feature-table transferred.osmell --output features.csv
 ```
 
 Node reports partial/exit3 for opaque sensor features/numeric limits and
 transfers exact bytes. Only chosen source lines are recoverable; the complete
 input is fingerprinted, not embedded. No rating conversion, mapping, sensor/odor
 classification, hardware action or measured outcome follows from this import.
-The same entry accepts an explicit caller UCI270 batch and source declaration;
+The feature CSV retains128 original value tokens per Observation, provenance
+hashes and unspecified feature units; keep the graph for unknowns/source recovery.
+The same import entry accepts an explicit caller UCI270 batch and source declaration;
 source acquisition/terms remain separate. Follow SENSOR_IMPORT.md for limits,
 provenance and the outside-checkout verification command.
 

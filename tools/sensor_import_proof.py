@@ -1,5 +1,6 @@
 """Installed wheel/independent Node selected sensor transfer, shared by kit gates."""
 import base64
+import csv
 import hashlib
 import io
 import json
@@ -60,17 +61,47 @@ with pathlib.Path(sys.argv[4]).open("xb") as f:f.write(r)
              '--row',str(row),'--output',path],expected=2)
         assert path.read_bytes()==lines[row-1]
         selected.append({'row':row,'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'byte_count':len(path.read_bytes())})
+    # New normal analysis entry: exact source tokens, not rounded JSON numbers.
+    table=output/'features.csv';sdk_table=output/'api-features.csv'
+    run([python,'-I','-m','opensmell','sensor-feature-table',moved/'transferred.osmell','--output',table])
+    api_script='import pathlib,subprocess,sys\nfrom opensmell.experimental.gas_sensor import gas_sensor_feature_csv\nsubprocess.Popen=lambda *a,**k: (_ for _ in ()).throw(AssertionError("Passive CSV export started a process"))\nwith pathlib.Path(sys.argv[2]).open("xb") as f:f.write(gas_sensor_feature_csv(pathlib.Path(sys.argv[1]).read_bytes()))\n'
+    run([python,'-I','-c',api_script,moved/'transferred.osmell',sdk_table])
+    assert table.read_bytes()==sdk_table.read_bytes()
+    feature_rows=list(csv.DictReader(io.StringIO(table.read_text())))
+    assert len(feature_rows)==128*len(rows)
+    for ordinal,row in enumerate(rows):
+        selected_features=feature_rows[ordinal*128:(ordinal+1)*128]
+        tokens=lines[row-1].decode('ascii').split()
+        assert [r['value_token'] for r in selected_features]==[t.split(':')[1] for t in tokens[1:]]
+        assert all(r['source_row']==str(row) and r['feature_unit']=='' and r['feature_unit_presence']=='unspecified' for r in selected_features)
+        assert all(r['concentration_ppmv_token']==tokens[0].split(';')[1] and r['concentration_unit']=='ppmv' for r in selected_features)
+    # These CSV fields are restricted UUID/hash/index/known-feature/numeric tokens:
+    # no field can contain comma/quote/newline. This small consumer is not a
+    # general-purpose CSV parser and performs no numeric conversion.
+    node_csv=output/'check-feature-csv.cjs'
+    node_csv.write_text("const fs=require('node:fs');\nconst text=fs.readFileSync(process.argv[2],'utf8');\nconst lines=text.trimEnd().split('\\n');const header=lines.shift().split(',');\nconst rows=lines.map(line=>{const cells=line.split(',');if(cells.length!==header.length)throw Error('Unexpected CSV shape');return Object.fromEntries(header.map((h,i)=>[h,cells[i]]));});\nif(rows.some(r=>r.feature_unit!==''||r.feature_unit_presence!=='unspecified'||r.concentration_unit!=='ppmv'))throw Error('Units changed');\nfs.writeFileSync(process.argv[3],JSON.stringify({count:rows.length,tokens:rows.map(r=>r.value_token),source_rows:rows.map(r=>r.source_row)}),{flag:'wx'});\n")
+    run(['node',node_csv,table,output/'node-feature-view.json'])
+    view=json.loads((output/'node-feature-view.json').read_bytes())
+    assert view['count']==len(feature_rows) and view['tokens']==[r['value_token'] for r in feature_rows]
+    assert view['source_rows']==[r['source_row'] for r in feature_rows]
+    before_table=table.read_bytes()
+    run([python,'-I','-m','opensmell','sensor-feature-table',moved/'transferred.osmell','--output',table],expected=2)
+    assert table.read_bytes()==before_table
     observations[0]['results'][0]['data']['sensors'][0]['features']['delta_r']=.123456789
     stale=output/'stale.osmell';stale.write_text(json.dumps(document))
     run([python,'-I','-m','opensmell','extract-gas-sensor-record',stale,'--row',str(rows[0]),
          '--output',output/'must-not-recover.dat'],expected=1)
     assert not (output/'must-not-recover.dat').exists()
+    run([python,'-I','-m','opensmell','sensor-feature-table',stale,'--output',output/'must-not-project.csv'],expected=1)
+    assert not (output/'must-not-project.csv').exists()
     result={'result':'passed','physical_validation':False,'rows':list(rows),'batch':batch,
             'input_sha256':hashlib.sha256(raw).hexdigest(),'input_byte_count':len(raw),
             'source_sha256':hashlib.sha256(declaration).hexdigest(),'selected':selected,
             'graph_byte_count':len(graph.read_bytes()),'sdk_cli_same_bytes':True,
             'independent_node_opaque_transfer':True,'exact_source_declaration':True,
             'moved_removed_input_paths_recovered':True,'stale_missing_collision_refused':True,
+            'feature_csv':{'rows':len(feature_rows),'exact_source_tokens':True,'sdk_cli_same_csv':True,
+                           'independent_node_csv_view':True,'unit_unspecified_preserved':True,'stale_collision_refused':True},
             'scope':'Only selected exact lines recoverable; complete caller input fingerprinted, not embedded. No hardware/mapping or source authentication.'}
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

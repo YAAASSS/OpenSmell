@@ -115,6 +115,57 @@ The SDK API is also checked with a no-child guard in existing ordinary/clean and
 native Linux/Windows kit gates; no new CI job is added. Only synthetic records are
 bundled in CI/artifacts, never downloaded UCI data.
 
+## Use the retained features in pandas, R or another CSV consumer
+
+A separate installed passive entry exports a specialized CSV view ONLY after
+recomputing the complete sensor import from its retained lines/declaration:
+
+```sh
+opensmell sensor-feature-table transferred-sensors.osmell --output features.csv
+```
+
+SDK: `gas_sensor_feature_csv(graph_bytes)` from
+`opensmell.experimental.gas_sensor` returns the identical UTF8 CSV bytes. It does
+not change observation-table: the generic observation projection still leaves
+sensor features opaque. No ordinary reader or scheme registry changes semantics.
+
+The CSV has128 rows per retained Observation in caller selection/source feature
+order. Each row includes graph/input/declaration/source-line hashes, batch/source
+row and generated observation/stimulus/target IDs, feature index1..128, sensor
+position1..16, the existing feature name and **value_token** copied from the exact
+retained line. source_class_token and concentration_ppmv_token also keep original
+text. Signed zero, scientific notation, signs and decimal spelling are not
+normalized or parsed into new floating measurements by this view.
+
+concentration_unit is ppmv, as explicitly declared by the source contract.
+feature_unit is empty and feature_unit_presence is unspecified: the exporter never
+guesses per-feature units, scales, calibration or odor meaning. Do not treat ppmv
+as a feature unit or an actuator dose. These128 rows are features of ONE supplied
+observation, not128 independent measurements or new outcomes of an OpenSmell run.
+No aggregation, imputation, normalization, classification or rendering occurs.
+
+Keep the original graph alongside this CSV for complete declaration, unknown
+fields and exact selected source recovery; the CSV is not a new lossless graph
+serialization or source authentication. A stale/unsupported import refuses before
+CSV creation and an existing destination is preserved. Omit --output for stdout;
+'-' reads a graph from stdin. Existing1MiB graph/selected-line limits still apply.
+
+For explicit token-preserving analysis in pandas, read text without default NA
+coercion; no pandas dependency is added to the SDK:
+
+```python
+import pandas as pd
+features = pd.read_csv('features.csv', dtype=str, keep_default_na=False)
+assert (features['feature_unit_presence'] == 'unspecified').all()
+# Choose numeric interpretation/calibration separately for your analysis.
+```
+
+R or another CSV tool can likewise load columns as text; R was not executed in
+this implementation proof. The existing kit gates compare API/CLI CSV bytes,
+all source tokens and a separate Node CSV consumer after moving/removing input
+paths, including stale export and collision refusal. This is repository-owned
+software interoperability, not independent adoption or measured odor evidence.
+
 ## Reproduce with separately supplied UCI data
 
 On2026-12-04, UCI metadata lists CC-BY-4.0, while its older descriptive text states
@@ -131,7 +182,9 @@ python -m tools.verify_installed_sensor dist/kit.zip --batch-file /caller/batch1
 
 This installs local wheel/npm packages outside the checkout, compares SDK/CLI
 bytes, transfers via installed Node, removes input copies, moves the graph and
-recovers exact rows. It checks stale projection, missing selection and collisions.
+recovers exact rows and exports their exact-token feature CSV, also consumed by
+a separate Node program. It checks stale projection/export, missing selection
+and collisions.
 The output may contain caller selected source records: keep it local unless
 separately authorized to redistribute. Python build dependencies are inherited;
 clean dependency closure is verified separately by the existing offline kit job.

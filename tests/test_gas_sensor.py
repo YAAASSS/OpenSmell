@@ -122,3 +122,53 @@ def test_cli_normal_entry_exact_extract_and_no_overwrite(tmp_path,capsys):
     graph.write_text(json.dumps(d))
     assert main(['extract-gas-sensor-record',str(graph),'--row','2','--output',str(tmp_path/'stale.dat')])==1
     assert not (tmp_path/'stale.dat').exists()
+
+
+def test_feature_csv_preserves_exact_tokens_context_and_distinct_source_observations(monkeypatch):
+    import csv,io
+    from opensmell.experimental.gas_sensor import gas_sensor_feature_csv,FEATURE_CSV_FIELDS
+    def forbidden(*a,**k):pytest.fail('Passive feature export started a process')
+    monkeypatch.setattr(subprocess,'Popen',forbidden)
+    graph=imported();data=gas_sensor_feature_csv(graph)
+    rows=list(csv.DictReader(io.StringIO(data.decode())))
+    assert tuple(rows[0])==FEATURE_CSV_FIELDS and len(rows)==256
+    for start,source_row in [(0,2),(128,1)]:
+        tokens=RAW.splitlines()[source_row-1].decode().split()
+        selected=rows[start:start+128]
+        assert [r['value_token'] for r in selected]==[t.split(':')[1] for t in tokens[1:]]
+        assert [int(r['feature_index']) for r in selected]==list(range(1,129))
+        assert [int(r['sensor']) for r in selected]==[i//8+1 for i in range(128)]
+        assert all(r['source_row']==str(source_row) for r in selected)
+        assert all(r['source_class_token']==tokens[0].split(';')[0] for r in selected)
+        assert all(r['concentration_ppmv_token']==tokens[0].split(';')[1] for r in selected)
+        assert all(r['concentration_unit']=='ppmv' and r['feature_unit']=='' and r['feature_unit_presence']=='unspecified' for r in selected)
+        assert all(r['graph_sha256']==hashlib.sha256(graph).hexdigest() for r in selected)
+        assert len({r['observation_id'] for r in selected})==1
+    assert rows[0]['value_token']=='1e-3' and rows[128]['value_token']=='-0.000000'
+    assert rows[1]['value_token']=='0.000000'
+    assert rows[0]['observation_id']!=rows[128]['observation_id']
+    assert gas_sensor_feature_csv(graph)==data
+
+
+@pytest.mark.parametrize('bad',['changed-value','opaque-version','changed-late-record','no-context'])
+def test_feature_csv_refuses_stale_or_unsupported_projection(bad):
+    from opensmell.experimental.gas_sensor import gas_sensor_feature_csv
+    d=json.loads(imported())
+    if bad=='changed-value':d['resources'][2]['results'][0]['data']['sensors'][0]['features']['delta_r']=.55
+    elif bad=='opaque-version':d['resources'][4]['results'][0]['scheme']['version']='9'
+    elif bad=='changed-late-record':d[IMPORT_KEY]['records'][1]['data']=base64.b64encode(RAW.splitlines(keepends=True)[0].replace(b'1;10',b'1;11')).decode()
+    else:del d[IMPORT_KEY]
+    with pytest.raises((ValueError,TypeError)):gas_sensor_feature_csv(json.dumps(d).encode())
+
+
+def test_feature_csv_cli_revalidates_before_output_and_preserves_collision(tmp_path):
+    graph=tmp_path/'sensors.osmell';graph.write_bytes(imported())
+    out=tmp_path/'features.csv'
+    assert main(['sensor-feature-table',str(graph),'--output',str(out)])==0
+    before=out.read_bytes()
+    assert main(['sensor-feature-table',str(graph),'--output',str(out)])==2
+    assert out.read_bytes()==before
+    d=json.loads(graph.read_bytes());d['resources'][4]['results'][0]['data']['sensors'][15]['features']['ema_decay_0.1']=99
+    graph.write_text(json.dumps(d))
+    assert main(['sensor-feature-table',str(graph),'--output',str(tmp_path/'stale.csv')])==1
+    assert not (tmp_path/'stale.csv').exists()
