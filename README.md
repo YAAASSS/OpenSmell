@@ -2123,7 +2123,8 @@ opensmell.org
 
 The [persistent comparison entry](docs/quantitative-comparison.md#use-your-own-observation-graph-through-the-same-entry)
 accepts an explicit caller graph/profile and two Observation/result/odor-ID
-selections. Use try_kit.py --comparison to retain sources, choices and a fixed
+selections, or directly imports two selected prepared quantitative CSV records
+with a source declaration and explicit result/odor choices. Use try_kit.py --comparison to retain sources, choices and a fixed
 A/B/A dossier. Optional --simulate records separate Python/Node software receipts
 and passive historical-data analysis. A workspace can move and be reanalyzed;
 completion and repeated commands do not produce new measurements.

@@ -5,6 +5,25 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Prepared caller CSV to comparison — 2026-12-04
+
+The caller graph workspace (#67) is closed after exact-head/main and installed
+ordinary/native proof. The active whole-kit data/adoption slice adds direct
+prepared quantitative CSV/declaration input to the SAME comparison entry:
+--csv-selection RECORD RESULT_INDEX ODOR_ID twice, explicit profile/duration,
+no setup script or dialect/identity guessing. Reuse the installed bounded cohort,
+Core composition and preparation APIs; older CSV, reference and graph modes stay.
+Exit: actual extracted installed caller CSV with different values, multiline/opaque
+context and unselected invalid data -> two distinct plans -> exact whole CSV,
+declaration/graph/profile/choices and fixed dossier -> distinct optional Python/
+Node software receipts and equal historical analysis -> move/remove original
+paths/recover/reanalyze; deliberate retained CSV edit requires NEW reimport,
+old dossier stays fixed. Selected refusals, malformed/oversize input, bad indices,
+missing/mixed choices and collisions refuse before output/software. Counts remain
+caller-specific and third A repeat supplies no Observation. Close after proof;
+next choose a concrete SDK/data/hardware/adoption capability, not more diagnostics
+or template/catalog polish. Electrical/olfactory and independent adoption NOT RUN.
+
 ## Caller observation comparison workspace — 2026-12-03 evening
 
 The installed receipt analysis and persistent reference workspace (#65/#66) are

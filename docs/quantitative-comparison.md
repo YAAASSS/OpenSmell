@@ -61,6 +61,80 @@ leaves incomplete evidence; no resume, overwrite, hardware or measured odor clai
 This reference entry uses bundled synthetic rows1/2/result1 and the illustrative
 CH0 policy; the caller-owned path below uses explicit graph/result/profile choices.
 
+### Start directly from a prepared quantitative CSV
+
+Use this path when your source already follows the documented prepared
+Keller/Vosshall-shaped quantitative CSV contract (not arbitrary CSV or Excel):
+
+```sh
+python try_kit.py --comparison --csv my-ratings.csv --source my-source.json --profile my-profile.json --csv-selection 2 1 urn:caller:B --csv-selection 1 1 urn:caller:A --duration .1 --output-directory my-csv-comparison
+```
+
+Each --csv-selection is **one-based logical data record, zero-based result index,
+caller-owned odor ID**. Supply exactly two distinct positive records. The example
+chooses records2 then1 and explicitly selects result1; it is not a default index.
+Inspect your input contract/results before selecting them. The existing importer
+creates occurrence IDs for those exact records/bytes/declaration; no identity
+matching or fallback chooses them. A/B/A trial order and the third unassociated
+repeat remain explicit. Add --simulate only for separately selected fixed Python/
+Node software runs after local npm installation. Preparation needs only Python.
+
+--csv and --source together select the existing prepared quantitative importer
+only in --comparison mode. Older CSV/OdorNet, graph and reference paths retain
+their behavior. Do not mix --rows, --observation, --graph, --resource-id or --report
+with this path; the two triples contain its record/result/odor choices.
+
+CSV input is bounded to512KiB, raw source declaration to1MiB; existing source,
+cohort2MiB, composition4MiB sources/8MiB graph, profile/dossier/frame/live/duration
+bounds remain. A selected missing/refused record aborts with its record/error
+before workspace creation or software. An accepted unmeasured Observation can
+still refuse the requested result/mapping. Invalid units/scales, categorical
+result selections, collisions and malformed inputs never trigger auto fallback.
+Use the existing explicit streaming selector first for a larger source.
+
+inputs/original.csv retains the **entire exact CSV**, including unselected or
+invalid records, not a redacted export. inputs/source.json retains the exact
+declaration (including unknown fields); inputs/observations.osmell retains the
+normal cohort import, provenance, outcomes and raw context. workspace.json adds
+csv_selections alongside the actual Observation/result/odor choices. The fixed
+dossier and optional separate receipts/analysis use the existing paths. Analysis
+includes all results of each associated Observation, not only its plan result;
+counts depend on the caller input. Missing, declared zero and unknown category
+cells are not imputed, converted or merged. No new measurement follows completion.
+
+Move the whole workspace and remove the original input paths. Reanalyze either
+receipt using its README command, or recover the original whole CSV passively:
+
+```sh
+opensmell extract-keller-source my-csv-comparison/inputs/observations.osmell --output recovered.csv
+```
+
+After editing retained CSV/declaration/profile, rerun the normal entry on those
+inputs with the explicit triples into a NEW workspace. Editing the CSV does not
+mutate the existing composed graph or dossier. The generated README includes
+both CSV reimport and graph recomposition commands. A later write/live execution
+failure may leave incomplete evidence; no overwrite, reconnect, retry or resume.
+
+#### Reproduce the separate pinned scientific source proof
+
+From the source checkout, explicitly supply an ordinary/native kit archive and
+the exact local publisher workbook already documented by INSTALLED_KELLER_REFERENCE.md:
+
+```sh
+python -m tools.verify_csv_comparison_publisher dist/kit.zip --workbook /caller/12868_2016_287_MOESM1_ESM.xlsx --output /new/local-evidence
+```
+
+This verifier freshly installs the local wheel/npm packages outside the checkout,
+prepares source indices2500/2504 through the installed pinned-workbook CLI, then
+uses the NORMAL caller CSV comparison entry. No input graph is prepared by copied
+setup code. Expected CH0 plans0.26/0.39/0.26, historical counts8/5/0, both software
+receipts, same passive numeric CSV, exact whole CSV/declaration, removal of original
+preparation, move/recovery/reanalysis. Its output contains caller-supplied data;
+keep it local unless separately authorized to redistribute. It never fetches or
+embeds the workbook in the kit. Python build dependencies are inherited; this is
+not a new clean dependency-closure, hardware or independent adoption claim.
+CI uses declared synthetic inputs separately and never downloads this corpus.
+
 ### Use your own observation graph through the same entry
 
 No copied setup program is needed when you already have an Observation graph:

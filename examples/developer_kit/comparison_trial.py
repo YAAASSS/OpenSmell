@@ -10,7 +10,8 @@ import tempfile
 
 
 def execute(args, root, manifest):
-    from opensmell.experimental.perceptual_cohort import import_keller_cohort
+    from opensmell.experimental.perceptual_cohort import import_keller_cohort, COHORT_KEY, MAX_CSV_BYTES
+    from opensmell.experimental.perceptual_import import MAX_SOURCE_BYTES
     from opensmell.experimental.observation_core import MAX_GRAPH_BYTES
     from prepare_comparison import comparison_inputs
     from opensmell.experimental.experiment import prepare_experiment
@@ -23,8 +24,28 @@ def execute(args, root, manifest):
         node = shutil.which('node')
         if not node or not (root/'node_modules/@opensmell/graph-reader/experiment-cli.cjs').is_file() or not (root/'node_modules/@opensmell/lifecycle-client/index.cjs').is_file():
             raise ValueError('Simulation requires Node and both locally installed npm SDKs')
-    caller = getattr(args, 'graph', None) is not None
-    if caller:
+    csv_caller = getattr(args, 'csv', None) is not None
+    caller = csv_caller or getattr(args, 'graph', None) is not None
+    csv_selections = None
+    if csv_caller:
+        if (getattr(args, 'source', None) is None or getattr(args, 'profile', None) is None
+                or getattr(args, 'csv_selection', None) is None or len(args.csv_selection)!=2):
+            raise ValueError('CSV comparison requires source, profile and two explicit record/result/odor selections')
+        csv_selections=[{'data_record':int(row),'result_index':int(index),'odor_id':odor}
+                        for row,index,odor in args.csv_selection]
+        with args.csv.open('rb') as f: source_csv=f.read(MAX_CSV_BYTES+1)
+        with args.source.open('rb') as f: source_raw=f.read(MAX_SOURCE_BYTES+1)
+        if len(source_raw)>MAX_SOURCE_BYTES:raise ValueError('Source declaration exceeds1MiB')
+        with args.profile.open('rb') as f: profile=f.read(1048577)
+        observed=import_keller_cohort(source_csv,rows=[s['data_record'] for s in csv_selections],source=json.loads(source_raw))
+        selected=json.loads(observed)[COHORT_KEY]['results']
+        for row in selected:
+            if row['status']!='accepted':
+                raise ValueError('Comparison CSV record '+str(row['data_record'])+' refused: '+row['error'])
+        selections=[(row['observation_id'],choice['result_index'],choice['odor_id'])
+                    for row,choice in zip(selected,csv_selections)]
+        originals={'original.csv':source_csv,'source.json':source_raw}
+    elif caller:
         if getattr(args, 'profile', None) is None or getattr(args, 'observation', None) is None:
             raise ValueError('Caller comparison requires graph, profile and two explicit selections')
         with args.graph.open('rb') as f: observed=f.read(MAX_GRAPH_BYTES+1)
@@ -52,13 +73,15 @@ def execute(args, root, manifest):
         prepare_experiment(table_raw,graph_raw,profile,prepared)
         output.mkdir(parents=True,exist_ok=False)
         result={'status':'incomplete','experimental':True,'physical_validation':False,
-                'source_kind':'caller-supplied historical observations' if caller else 'declared synthetic historical data',
+                'source_kind':'caller-supplied prepared quantitative CSV' if csv_caller else 'caller-supplied historical observations' if caller else 'declared synthetic historical data',
+                'input_mode':'prepared_csv' if csv_caller else 'graph' if caller else 'reference',
                 'selections':[{'observation_id':oid,'result_index':int(index),'odor_id':odor} for oid,index,odor in selections],'kit_source':manifest['source'],
                 'kit_manifest_sha256':hashlib.sha256((root/'manifest.json').read_bytes()).hexdigest(),
                 'trial_order':['first','second','third'],'simulation_requested':args.simulate,
                 'limits':['No new measurement is inferred from a repeated/completed command.',
                           'Explicit caller profile; no inferred units, identity, calibration or physical validation.' if caller else 'Illustrative rating0..100 to CH0 mapping; no calibration or physical validation.',
                           'Trusted fixed software endpoints only; checkpoint writes are best effort, no automatic retry/resume.']}
+        if csv_selections is not None:result['csv_selections']=csv_selections
         def save():
             (output/'workspace.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
         save()
@@ -71,12 +94,13 @@ def execute(args, root, manifest):
                 (inputs/name).write_bytes(raw)
             intro = ('# Explicit caller quantitative comparison\n\nThis workspace retains the exact caller graph and profile with two explicitly\nselected historical Observations/results and caller-owned odor IDs. A/B/A plans\nuse the supplied unit/scale policy; no reference values or counts are assumed.\n' if caller else '# Explicit synthetic quantitative comparison\n\nThis workspace retains two historical synthetic Observations and A/B/A plans.\nThe profile explicitly maps flower rating0..100 to CH0:0.26/0.80/0.26.\n')
             expected = ('Counts depend on supplied observations; third trial is unassociated.\n' if caller else 'The expected analysis is partial: numeric counts4/2/0, third trial unassociated.\n')
-            (output/'README.md').write_text(intro+'''Other supplied results remain observations, not extra commands. The third command
+            csv_help = ('''\nThe exact whole caller CSV (including unselected/refused records) and source\ndeclaration are inputs/original.csv and inputs/source.json. This is not a redacted\nexport. workspace.json csv_selections records the two one-based logical records,\nzero-based result indices and caller-owned odor IDs. No result or ID is guessed.\nTo reimport CSV/declaration changes, explicitly choose those records/results again\nwith the installed kit and a NEW workspace (replace all placeholders):\n\n    python /path/to/kit/try_kit.py --comparison --csv inputs/original.csv --source inputs/source.json --profile inputs/profile.json --csv-selection RECORD_A RESULT_INDEX_A ODOR_A --csv-selection RECORD_B RESULT_INDEX_B ODOR_B --duration SECONDS --output-directory new-csv-workspace\n\nImport remains the bounded prepared quantitative contract, not arbitrary CSV or\nExcel. A selected refusal aborts preparation; an accepted unmeasured Observation\ncan still fail the explicit result/mapping choice. Missing is never filled with0.\n''' if csv_caller else '')
+            (output/'README.md').write_text(intro+csv_help+'''Other supplied results remain observations, not extra commands. The third command
 repeat has no new Observation. No hardware, calibrated odor or measured outcome
 is established by this workspace or its optional software run.
 
 inputs/ retains the exact editable supplied graph/profile (and original CSV/
-declaration in reference mode), explicit trial choices and one-use associations. dossier/ is a fixed prepared
+declaration in CSV/reference mode), explicit trial choices and one-use associations. dossier/ is a fixed prepared
 snapshot: do not edit it in place. After changing inputs, prepare a NEW dossier:
 
     opensmell prepare-experiment inputs/trials.csv --graph inputs/composed.osmell --profile inputs/profile.json --output-directory new-dossier

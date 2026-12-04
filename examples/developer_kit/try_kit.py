@@ -40,7 +40,7 @@ def main():
     parser.add_argument("--comparison", action="store_true", help="Prepare a persistent reference or explicitly selected caller comparison workspace")
     parser.add_argument("--output-directory", type=Path, help="New comparison workspace; never overwrite or resume")
     parser.add_argument("--report", type=Path, help="Write full software observations to a new JSON file")
-    parser.add_argument("--csv", type=Path, help="Caller CSV (OdorNet-shaped, at most 8 MiB)")
+    parser.add_argument("--csv", type=Path, help="Caller CSV: comparison uses prepared quantitative512KiB; older mode OdorNet8MiB")
     parser.add_argument("--source", type=Path, help="Explicit source/license declaration JSON")
     parser.add_argument("--profile", type=Path, help="Explicit mapping profile JSON")
     parser.add_argument("--rows", type=int, nargs="+", help="1–1000 unique positive data-record indexes")
@@ -48,16 +48,23 @@ def main():
     parser.add_argument("--graph", type=Path, help="Caller Generic ResourceGraph; comparison2MiB, single-resource mode1MiB")
     parser.add_argument("--observation", nargs=3, action="append", metavar=("ID", "RESULT_INDEX", "ODOR_ID"),
                         help="Comparison only: two explicit Observation/result/caller odor selections from --graph")
+    parser.add_argument("--csv-selection", nargs=3, action="append", metavar=("RECORD", "RESULT_INDEX", "ODOR_ID"),
+                        help="Comparison only: two explicit prepared quantitative CSV record/result/odor selections")
     parser.add_argument("--resource-id", help="Explicit graph resource to map")
     parser.add_argument("--duration", type=float, help="Explicit comparison seconds; graph default5, graph simulation requires5")
     args = parser.parse_args()
     if args.comparison:
         if (not args.output_directory or args.duration is None or any(x is not None for x in
-                (args.report,args.csv,args.source,args.rows,args.resource_id))):
-            parser.error("--comparison requires --output-directory and explicit --duration; CSV/report modes are separate")
-        caller = any(x is not None for x in (args.graph,args.profile,args.observation))
-        if caller and (args.graph is None or args.profile is None or args.observation is None or len(args.observation)!=2):
-            parser.error("Caller comparison requires --graph, --profile and exactly two --observation ID RESULT_INDEX ODOR_ID selections")
+                (args.report,args.rows,args.resource_id))):
+            parser.error("--comparison requires --output-directory and explicit --duration; --rows/report/resource-id modes are separate")
+        if args.csv is not None or args.source is not None or args.csv_selection is not None:
+            if (args.csv is None or args.source is None or args.profile is None
+                    or args.csv_selection is None or len(args.csv_selection)!=2
+                    or args.graph is not None or args.observation is not None):
+                parser.error("CSV comparison requires --csv, --source, --profile and exactly two --csv-selection RECORD RESULT_INDEX ODOR_ID triples; graph choices are separate")
+        elif any(x is not None for x in (args.graph,args.profile,args.observation)):
+            if args.graph is None or args.profile is None or args.observation is None or len(args.observation)!=2:
+                parser.error("Caller comparison requires --graph, --profile and exactly two --observation ID RESULT_INDEX ODOR_ID selections")
         if not math.isfinite(args.duration) or args.duration <= 0:
             parser.error("Comparison duration must be finite and positive")
         if args.output_directory.exists() or args.output_directory.is_symlink():
@@ -65,6 +72,8 @@ def main():
         manifest=check_manifest()
         from comparison_trial import execute
         return execute(args,ROOT,manifest)
+    if args.csv_selection is not None:
+        parser.error("--csv-selection requires --comparison")
     if args.observation is not None:
         parser.error("--observation requires --comparison")
     if args.output_directory is not None:

@@ -94,6 +94,27 @@ workspace, use its README for passive reanalysis. Counts depend on supplied
 Observations (all their results), not just the selected plan result. See
 COMPARISON.md for bounds, source recovery, refusal and recomposition.
 
+### Start with your own prepared quantitative CSV
+
+The same comparison entry also imports two explicitly chosen records directly,
+without a setup script. Use the existing prepared Keller/Vosshall column contract
+and a source declaration; no arbitrary CSV/Excel dialect is inferred:
+
+```sh
+python try_kit.py --comparison --csv my-ratings.csv --source my-source.json --profile my-profile.json --csv-selection 2 1 urn:caller:B --csv-selection 1 1 urn:caller:A --duration .1 --output-directory my-csv-comparison
+```
+
+Each triple is one-based logical record, zero-based result index, caller odor ID.
+Supply exactly two distinct records and an explicit compatible profile; result1
+is an example, never a fallback. Selected refusals/unmeasured mapping errors abort
+before output/software. The whole exact CSV and declaration, including unselected
+invalid records and unknown fields, are retained. This is not a redacted export.
+Add --simulate only for the fixed Python/Node software endpoints. Historical
+analysis is separate from execution and its counts depend on the supplied data.
+Use the generated README to move/reanalyze/reimport into NEW output after edits.
+COMPARISON.md documents512KiB CSV/1MiB declaration and the existing composition,
+dossier, duration and live capability bounds. Older CSV mode remains categorical.
+
 ## Optional offline target
 
 If this archive includes `install_offline.py` and `offline-requirements.txt`,
