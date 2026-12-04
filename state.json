@@ -11,11 +11,17 @@
     "branch": "feat/csv-comparison-20261204",
     "commit": "c5d83d818537a686101af8d7249cdb4c4d5ef1f2",
     "objective": "Normal kit explicit caller prepared quantitative CSV -> mobile comparison/software/analysis",
-    "resume": "Fetch clean main, rebuild kit and repeat actual installed publisher CSV normal path, inspect main CI/artifacts, save handoff and release.",
+    "resume": "Main5ac3704 rebuilt clean and actual installed scientific caller CSV proof passed; finish main CI/artifact/handoff closure.",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/68",
     "tests": "2756local +29focused overlap; installed ordinary/native and final pinned-workbook CSV proof pass; final head20/20 success",
     "merged": true,
-    "main": "5ac37047526e604343ecbb91fed210785cfad7d0"
+    "main": "5ac37047526e604343ecbb91fed210785cfad7d0",
+    "proofs": [
+      "csv-comparison-full-tests.log",
+      "csv-comparison-native/result.json",
+      "csv-comparison-final-publisher/result.json",
+      "csv-comparison-main-publisher/result.json"
+    ]
   },
   "last_result": {
     "session_kind": "scheduled",
