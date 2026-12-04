@@ -1650,7 +1650,10 @@ The installed [selected sensor import](docs/sensor-import.md) accepts explicit
 UCI270 batch lines, preserves selected source bytes and a complete-input
 fingerprint, and exchanges the graph with the independent Node reader. Sensor
 features stay separate from odor ratings, inferred chemistry and actuator plans;
-whole unselected source files are not embedded or recoverable.
+whole unselected source files are not embedded or recoverable. The installed
+`sensor-feature-table` view then exports original feature tokens and provenance
+for external CSV analysis without guessing feature units or changing generic
+opaque-scheme inspection.
 
 The [quantitative comparison](docs/quantitative-comparison.md) composes explicit
 Core selections from different supplied observations into one source-retaining

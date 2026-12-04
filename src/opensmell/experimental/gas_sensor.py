@@ -4,6 +4,7 @@ The sensor-result convention is the existing research experiment's opaque0.1
 scheme. This importer does not register/promote it into Core or infer identities.
 """
 import base64
+import csv
 import hashlib
 import io
 import json
@@ -173,12 +174,8 @@ def _snapshot(value, bound):
     return raw
 
 
-def extract_gas_sensor_record(raw, *, row):
-    """Recompute the complete selected graph and recover one retained exact line.
-
-    Parent fingerprint/row/offset declarations cannot authenticate an unembedded
-    input. Unknown sensor scheme remains opaque to ordinary graph consumers.
-    """
+def _validated_import(raw):
+    """Recompute all selected records before a specialized consumer projects them."""
     if not isinstance(raw,bytes) or len(raw)>MAX_GRAPH_BYTES:raise ValueError('Sensor graph bytes required within1MiB')
     document=decode_bytes(raw)
     if not isinstance(document,dict) or 'opensmell' in document:raise ValueError('Expected unambiguous sensor Generic ResourceGraph')
@@ -194,7 +191,50 @@ def extract_gas_sensor_record(raw, *, row):
     expected=decode_bytes(_compose(records,batch=context.get('batch'),source_raw=source,input_identity=context.get('input')))
     canonical=lambda d:json.dumps(d,sort_keys=True,ensure_ascii=True,allow_nan=False)
     if canonical(document)!=canonical(expected):raise ValueError('Sensor projection disagrees with retained records/source; reimport')
+    return document, context, records
+
+
+def extract_gas_sensor_record(raw, *, row):
+    """Recover one exact selected line after revalidating the entire projection.
+
+    Unembedded parent fingerprints/row/offset declarations are not authentication.
+    """
+    _, _, records = _validated_import(raw)
     _integer(row,1,MAX_INPUT_BYTES,'Requested row')
     for record in records:
         if record['row']==row:return record['raw']
     raise ValueError('Requested physical source row is not retained')
+
+
+FEATURE_CSV_FIELDS = ('graph_sha256','input_sha256','source_declaration_sha256','batch','source_row',
+    'observation_id','stimulus_id','target_id','source_line_sha256','source_class_token',
+    'concentration_ppmv_token','concentration_unit','feature_index','sensor','feature',
+    'value_token','feature_unit','feature_unit_presence')
+
+
+def gas_sensor_feature_csv(raw):
+    """Export validated selected features for external analysis, with exact tokens.
+
+    This is an application CSV view, not a sensor scheme promotion. Keep the
+    graph for complete source/declaration/unknowns. No aggregation, coercion,
+    unit inference, pooling, calibration, commands or measured outcome claims.
+    """
+    document,context,records=_validated_import(raw)
+    graph_hash=_hash(raw)
+    observations={r['context']['source_row']:r for r in document['resources'] if r['type']=='observation'}
+    table=io.StringIO(newline='');writer=csv.DictWriter(table,fieldnames=FEATURE_CSV_FIELDS,lineterminator='\n')
+    writer.writeheader()
+    for record in records:
+        observation=observations[record['row']]
+        tokens=record['raw'].decode('ascii').split();code,concentration=tokens[0].split(';')
+        common={'graph_sha256':graph_hash,'input_sha256':context['input']['sha256'],
+                'source_declaration_sha256':context['source_snapshot']['sha256'],
+                'batch':context['batch'],'source_row':record['row'],'observation_id':observation['id'],
+                'stimulus_id':observation['stimulus']['resource_id'],'target_id':observation['target']['resource_id'],
+                'source_line_sha256':_hash(record['raw']),'source_class_token':code,
+                'concentration_ppmv_token':concentration,'concentration_unit':'ppmv',
+                'feature_unit':'','feature_unit_presence':'unspecified'}
+        for index,token in enumerate(tokens[1:],1):
+            writer.writerow({**common,'feature_index':index,'sensor':(index-1)//8+1,
+                             'feature':FEATURES[(index-1)%8],'value_token':token.split(':')[1]})
+    return table.getvalue().encode('utf-8')
