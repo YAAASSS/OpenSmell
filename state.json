@@ -8,19 +8,15 @@
     "expires_at": "2026-12-04T21:00:23.370Z"
   },
   "open_work": {
-    "branch": "feat/sensor-import-20261204",
-    "commit": "501242700cb2f50cba0cf73873796c3e01f8a1bc",
-    "objective": "Installed selected UCI sensor import/extraction and independent Node byte transfer",
-    "resume": "Verify connected source-absent installed exchange synthetic/UCI, repeat final full suite and ordinary/native kit; exact-head CI then merge/main proof.",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/69",
-    "merged": true,
-    "main": "df3ab5b626392e2ec7fb6fc64e4d0f4d6ad7c57c",
-    "tests": "Import69:2796 local tests,43 focused overlap, installed synthetic/UCI exact transfer/recovery, final ordinary/native proofs, head20/20 success",
-    "next_work": {
-      "branch": "feat/sensor-feature-table-20261204",
-      "objective": "Validated retained source features -> provenance/exact-token CSV for external analysis",
-      "status": "local implementation and46 sensor tests pass; finish installed consumer proof then publish"
-    }
+    "branch": "feat/sensor-feature-table-20261204",
+    "commit": "06868ca42b6881760bb9f9c7b2b0362bec8c677a",
+    "objective": "Retained sensor observations -> exact-token/provenance CSV for external analysis",
+    "previous_merged": {
+      "head": "501242700cb2f50cba0cf73873796c3e01f8a1bc",
+      "tree": "bd56ffaed282c92fab36b001fe097a06ffa47b10",
+      "merged": "df3ab5b626392e2ec7fb6fc64e4d0f4d6ad7c57c"
+    },
+    "resume": "Verify49 focused/whole suite and installed synthetic/UCI API/CLI/Node CSV consumers, CI exact head, merge then main proof."
   },
   "last_result": {
     "session_kind": "scheduled",
