@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-04T17:00:23.370Z",
     "expires_at": "2026-12-04T21:00:23.370Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/sensor-import-20261204",
+    "commit": "de098c206101dd18dc3d0481c75857f3fdd3ac53",
+    "objective": "Installed selected UCI sensor import/extraction and independent Node byte transfer",
+    "resume": "Verify exact-head CI and actual installed synthetic/primary-source paths, fix failures, merge and verify main."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-04T06:00",
