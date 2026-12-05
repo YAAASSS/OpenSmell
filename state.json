@@ -8,23 +8,16 @@
     "expires_at": "2026-12-05T21:00:16.518Z"
   },
   "open_work": {
-    "branch": "feat/lsl-numeric-capture-20261205",
-    "commit": "b29fa31a5147476f22f31a1122ef1065045ec1e1",
-    "objective": "Explicit bounded numeric LSL stream -> self-contained raw-timestamp/source-metadata record -> passive moved CSV without SDK/pylsl",
-    "resume": "Exact-head20/20 green and merged; rebuild actual clean main, repeat real extracted separate-source numeric LSL proof, verify main CI, save handoff and release.",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/72",
-    "checks": {
-      "python_full": {
-        "passed": 2844,
-        "skipped": 3,
-        "seconds": 111.75,
-        "new_cases": 29
-      },
-      "focused_overlap": 38,
-      "actual_lsl": "Full extracted separate-process proof passed:4 complete samples,2 partial,wrong-unit/duplicate rejected; exact values/stamps/negativezero/unknownXML/absentunit, moved python-I-S inspect/export, original contract removed, absent/stale/collision guards",
-      "ci": "Exact head pending"
+    "branch": "fix/lsl-native-loss-20261205",
+    "commit": "44faa9c0e7651cd89fddbb30a723f4841a235353",
+    "previous_merged": {
+      "head": "b29fa31a5147476f22f31a1122ef1065045ec1e1",
+      "tree": "7e0ea52721b9730a76691372891da7c094eea3d5",
+      "merged": "e2a20cd56e4df81b699175d310ae0a5f6e04c87b",
+      "pr": 72
     },
-    "merged": "e2a20cd56e4df81b699175d310ae0a5f6e04c87b"
+    "objective": "Correct detected native pylsl.util.LostError classification while preserving prefix/no recovery",
+    "resume": "Regression demonstrated error instead of lost on pinned namespace;39 focused checks pass. Verify exact-head CI, merge, repeat extracted real proof from final main and update existing handoff."
   },
   "last_result": {
     "session_kind": "scheduled",
