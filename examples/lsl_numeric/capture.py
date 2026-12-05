@@ -189,7 +189,7 @@ def capture(source_id, raw_contract, samples, duration, discovery, output, *, ls
         except Exception as error:
             if isinstance(error, TimeoutError): status = 'incomplete'
             elif isinstance(error, (ValueError, TypeError, ET.ParseError)): status = 'invalid'
-            elif lsl is not None and isinstance(error, getattr(lsl, 'LostError', ())): status = 'lost'
+            elif lsl is not None and isinstance(error, getattr(getattr(lsl, 'util', lsl), 'LostError', ())): status = 'lost'
             else: status = 'error'
             payload.update(status=status, error=type(error).__name__ + ': ' + str(error))
         finally:

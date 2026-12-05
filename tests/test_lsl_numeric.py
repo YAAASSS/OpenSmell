@@ -170,3 +170,18 @@ def test_record_and_metadata_bounds():
     with pytest.raises(ValueError): capture.inspect_record(b'x' * (2 * 1048576 + 1))
     with pytest.raises(ValueError): capture.metadata('x' * (131072 + 1))
     with pytest.raises(ValueError): capture.number(10 ** 400)
+
+
+def test_native_pylsl_util_loss_namespace_preserves_lost_state(tmp_path):
+    # pylsl1.18.7 exports LostError from util, not from its package root.
+    class LostError(Exception): pass
+    fake = Fake(rows=[([1., 2.], 3.)])
+    fake.util = types.SimpleNamespace(LostError=LostError)
+    original = fake.pull_sample
+    def pull(timeout):
+        if not fake.rows: raise LostError('Native util loss')
+        return original(timeout)
+    fake.pull_sample = pull
+    payload, path, _ = collect(tmp_path, fake)
+    assert payload['status'] == 'lost' and len(payload['samples']) == 1 and fake.closed
+    assert capture.inspect_record(path.read_bytes())['status'] == 'lost'
