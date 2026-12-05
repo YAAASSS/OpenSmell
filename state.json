@@ -17,7 +17,8 @@
       "pr": 72
     },
     "objective": "Correct detected native pylsl.util.LostError classification while preserving prefix/no recovery",
-    "resume": "Regression demonstrated error instead of lost on pinned namespace;39 focused checks pass. Verify exact-head CI, merge, repeat extracted real proof from final main and update existing handoff."
+    "resume": "Regression demonstrated error instead of lost on pinned namespace;39 focused checks pass. Verify exact-head CI, merge, repeat extracted real proof from final main and update existing handoff.",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/73"
   },
   "last_result": {
     "session_kind": "scheduled",
