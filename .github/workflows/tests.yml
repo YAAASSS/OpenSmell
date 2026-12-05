@@ -39,6 +39,10 @@ jobs:
       - name: Install OpenSmell
         run: python -m pip install -e ".[dev]"
 
+      - name: Install optional pinned sensor analysis example
+        if: matrix.python-version == '3.12'
+        run: python -m pip install --only-binary=:all: -r examples/sensor_analysis/requirements.txt
+
       - name: Run tests
         run: python -m pytest
 
@@ -143,6 +147,19 @@ jobs:
         run: |
           python -m tools.build_developer_kit --output dist/opensmell-developer-kit.zip
           python -m tools.verify_developer_kit dist/opensmell-developer-kit.zip
+
+      - name: Verify extracted optional scientific sensor baseline
+        run: |
+          python -m pip download --only-binary=:all: -r examples/sensor_analysis/requirements.txt --dest "$RUNNER_TEMP/sensor-analysis-wheels"
+          python -m tools.verify_installed_sensor_baseline dist/opensmell-developer-kit.zip --analysis-wheelhouse "$RUNNER_TEMP/sensor-analysis-wheels" --output dist/sensor-baseline-proof
+
+      - name: Retain synthetic sensor analysis proof
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: synthetic-sensor-baseline-proof
+          path: dist/sensor-baseline-proof
+          retention-days: 14
 
       - name: Verify installed selected perceptual import and JavaScript transfer
         run: python -m tools.verify_installed_perceptual dist/opensmell-0.1.0-py3-none-any.whl

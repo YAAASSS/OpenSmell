@@ -374,3 +374,8 @@ For passive receipt/observation joins and CSV analysis, see [TRIAL_ANALYSIS.md](
 For explicit quantitative Core selection, see [CORE_PERCEPTUAL.md](CORE_PERCEPTUAL.md).
 
 For a selected observation/result export to Core and exact source recovery, see [OBSERVATION_CORE.md](OBSERVATION_CORE.md).
+
+SENSOR_BASELINE.md adds an optional pinned scikit-learn historical class baseline.
+Use prepare_sensor_analysis.py then sensor_baseline.py on explicit train/test
+graph/CSV pairs; source retention, train-only scaling and moved reanalysis are
+shown there. The optional scientific wheels are separate from the closed SDK kit.

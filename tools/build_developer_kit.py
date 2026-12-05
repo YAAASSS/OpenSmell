@@ -21,6 +21,10 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "SENSOR_BASELINE.md": "docs/sensor-baseline.md",
+    "sensor_baseline.py": "examples/sensor_analysis/baseline.py",
+    "prepare_sensor_analysis.py": "examples/sensor_analysis/prepare_synthetic.py",
+    "sensor-analysis-requirements.txt": "examples/sensor_analysis/requirements.txt",
     "SENSOR_IMPORT.md": "docs/sensor-import.md",
     "data/synthetic_gas_sensor.dat": "examples/synthetic_gas_sensor.dat",
     "data/synthetic_gas_sensor_source.json": "examples/synthetic_gas_sensor_source.json",
