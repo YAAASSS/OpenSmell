@@ -21,6 +21,10 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "LSL_NUMERIC.md": "docs/lsl-numeric.md",
+    "lsl_numeric_capture.py": "examples/lsl_numeric/capture.py",
+    "lsl_numeric_source.py": "examples/lsl_numeric/source.py",
+    "data/lsl_numeric_contract.json": "examples/lsl_numeric/contract.json",
     "SENSOR_BASELINE.md": "docs/sensor-baseline.md",
     "sensor_baseline.py": "examples/sensor_analysis/baseline.py",
     "prepare_sensor_analysis.py": "examples/sensor_analysis/prepare_synthetic.py",

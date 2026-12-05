@@ -379,3 +379,8 @@ SENSOR_BASELINE.md adds an optional pinned scikit-learn historical class baselin
 Use prepare_sensor_analysis.py then sensor_baseline.py on explicit train/test
 graph/CSV pairs; source retention, train-only scaling and moved reanalysis are
 shown there. The optional scientific wheels are separate from the closed SDK kit.
+
+LSL_NUMERIC.md adds an optional explicit numeric stream capture, independent
+authored software source and passive moved-record CSV export without pylsl/SDK.
+Use lsl_numeric_capture.py with data/lsl_numeric_contract.json; units and raw
+timestamps remain declared/separate, not synchronized or calibrated measurements.

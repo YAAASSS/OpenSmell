@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit bounded numeric acquisition — 2026-12-05 evening
+
+The optional sensor baseline (#71) is closed after exact-head/main and real
+installed synthetic/UCI proof. The active whole-kit scientific acquisition slice
+adds a copied numeric LSL receiver and independent authored source, distinct from
+existing execution markers: explicit source ID/channel/unit contract -> bounded
+irregular double64 samples/raw source stamps/separate receiver arrival clock ->
+portable self-contained record -> moved passive inspect/CSV without pylsl/SDK.
+Exit: actual separate source/receiver in extracted installed kit, exact emitted
+values/stamps including signed zero/duplicate/regressing stamps, complete metadata
+and unknowns/unit presence retained; missing/ambiguous/mismatched/partial/stale/
+collision refusal, bounded deadlines, no correction/reconnect or inferred command
+association. Existing optional LSL CI job verifies the first slice; no new job,
+SDK/schema/protocol/RFC promotion. Close after this usable acquisition path;
+no generic recorder/diagnostic catalogue. Human physical/adoption remain NOT RUN.
+
 ## Explicit historical sensor analysis — 2026-12-05
 
 Selected installed import and exact-token CSV (#69/#70) are closed. The active

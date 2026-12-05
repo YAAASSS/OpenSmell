@@ -1646,6 +1646,11 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The optional [numeric LSL capture](docs/lsl-numeric.md) records an explicitly
+selected numeric stream with raw timestamps and complete metadata, then exports
+a moved record without LSL. Its independent software fixture demonstrates the
+path without claiming synchronized clocks, calibrated sensors or odor outcomes.
+
 The optional [scientific sensor baseline](docs/sensor-baseline.md) consumes
 explicit retained train/test graph+CSV pairs through scikit-learn, fits only on
 training data and retains sources, model parameters, predictions and historical

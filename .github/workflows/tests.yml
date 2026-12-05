@@ -310,7 +310,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install explicit optional scientific consumer environment
-        run: python -m pip install . "build>=1.2" "pytest>=8" rdkit==2025.9.6
+        run: python -m pip install . "build>=1.2" "pytest>=8" "setuptools>=68" "wheel>=0.41" rdkit==2025.9.6
       - name: Test actual molecule parsing and SDF round-trip
         run: python -m pytest -q tests/test_rdkit_example.py tests/test_scientific_plan_trial.py
       - name: Build wheel and verify installed SDK with independent SDF reader
@@ -339,7 +339,7 @@ jobs:
           node-version: "22"
       - name: Install SDK and explicitly acquire optional pinned LSL runtime
         run: |
-          python -m pip install . "build>=1.2" "pytest>=8"
+          python -m pip install . "build>=1.2" "pytest>=8" "setuptools>=68" "wheel>=0.41"
           python -m pip download --only-binary=:all: --dest dist/lsl-dependencies pylsl==1.18.7 numpy==2.2.6
       - name: Verify marker projection without optional SDK dependency
         run: python -m pytest -q tests/test_lsl_example.py
@@ -347,6 +347,11 @@ jobs:
         run: |
           python -m build --wheel
           python -m tools.verify_installed_lsl dist/opensmell-0.1.0-py3-none-any.whl --dependency-directory dist/lsl-dependencies --evidence-directory dist/lsl-proof
+      - name: Verify extracted bounded numeric LSL capture
+        run: |
+          python -m pytest -q tests/test_lsl_numeric.py
+          python -m tools.build_developer_kit --output dist/lsl-developer-kit.zip
+          python -m tools.verify_installed_lsl_numeric dist/lsl-developer-kit.zip --dependency-directory dist/lsl-dependencies --output-directory dist/lsl-proof/numeric
       - name: Retain actual LSL evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
