@@ -12,7 +12,7 @@
     "commit": "d34335d8394f8268da4c1a255268a183412911e0",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/71",
     "objective": "Optional actual scikit-learn historical class baseline from explicit retained sensor CSV/graphs",
-    "resume": "YAML startup issue corrected without weakening checks; verify final exact-head full CI, installed synthetic/UCI proofs passed, merge and rebuild main.",
+    "resume": "Exact-head18/18 green and merged; rebuild actual clean main, repeat installed synthetic/UCI analysis proof, verify main CI, save handoff and release.",
     "checks": {
       "python_full": {
         "passed": 2818,
@@ -23,7 +23,8 @@
       "synthetic_installed": "passed; actual sklearn1.7.2, training-only scaler stats, exact moved report/model/predictions",
       "actual_uci_installed": "passed;12 train(batch1)/12 test(batch2),6 correct, source-retaining/moved reanalysis identical; not corpus benchmark",
       "ci": "Final YAML-corrected exact head pending; prior invalid workflow startup corrected"
-    }
+    },
+    "merged": "9dc1ecfdfa46dee961f74549cec3e3b5c8d62f5d"
   },
   "last_result": {
     "session_kind": "scheduled",
