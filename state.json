@@ -12,7 +12,18 @@
     "commit": "b29fa31a5147476f22f31a1122ef1065045ec1e1",
     "objective": "Explicit bounded numeric LSL stream -> self-contained raw-timestamp/source-metadata record -> passive moved CSV without SDK/pylsl",
     "resume": "Verify full suite and real extracted LSL proof (normal2s discovery for ambiguity); exact-head CI/reviews then merge/rebuild main and handoff.",
-    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/72"
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/72",
+    "checks": {
+      "python_full": {
+        "passed": 2844,
+        "skipped": 3,
+        "seconds": 111.75,
+        "new_cases": 29
+      },
+      "focused_overlap": 38,
+      "actual_lsl": "Full extracted separate-process proof passed:4 complete samples,2 partial,wrong-unit/duplicate rejected; exact values/stamps/negativezero/unknownXML/absentunit, moved python-I-S inspect/export, original contract removed, absent/stale/collision guards",
+      "ci": "Exact head pending"
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
