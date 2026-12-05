@@ -9,10 +9,10 @@
   },
   "open_work": {
     "branch": "feat/sensor-baseline-20261205",
-    "commit": "1082cd13b7d8293ea44e22269837cd17f85ca631",
+    "commit": "d34335d8394f8268da4c1a255268a183412911e0",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/71",
     "objective": "Optional actual scikit-learn historical class baseline from explicit retained sensor CSV/graphs",
-    "resume": "Final installed synthetic/UCI proof with pinned local wheelhouse, inspect exact-head CI/reviews, merge and rebuild main; full local suite collected in sensor-baseline-full-tests.log."
+    "resume": "YAML startup issue corrected without weakening checks; verify final exact-head full CI, installed synthetic/UCI proofs passed, merge and rebuild main."
   },
   "last_result": {
     "session_kind": "scheduled",
