@@ -1,0 +1,10 @@
+{
+  "name": "OpenSmell numeric software fixture",
+  "type": "OpenSmellNumericExample",
+  "channel_format": "double64",
+  "nominal_srate": 0,
+  "channels": [{"label": "synthetic.a", "unit": "arbitrary"}, {"label": "synthetic.b"}],
+  "origin": "software_fixture",
+  "scope": "Authored software values, not sensor/olfactory measurements or a calibration",
+  "org.caller.future": {"token": 900719925474099312345}
+}
