@@ -17,9 +17,10 @@
       "pr": 72
     },
     "objective": "Correct detected native pylsl.util.LostError classification while preserving prefix/no recovery",
-    "resume": "Regression demonstrated error instead of lost on pinned namespace;39 focused checks pass. Verify exact-head CI, merge, repeat extracted real proof from final main and update existing handoff.",
+    "resume": "Fix exact-head16/16 and full2845+3 skip passed; both PR72/73 merged. Rebuild final main and repeat actual numeric LSL proof, final main CI, replace existing handoff version0, release.",
     "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/73",
-    "native_loss_proof": "Observed pylsl1.18.7 exports only util.LostError; regression failed error before fix;39 focused checks pass. Actual util.handle_error(-2) injection also returns lost,1 retained sample,closed; not network timing evidence."
+    "native_loss_proof": "Observed pylsl1.18.7 exports only util.LostError; regression failed error before fix;39 focused checks pass. Actual util.handle_error(-2) injection also returns lost,1 retained sample,closed; not network timing evidence.",
+    "merged": "ced0c8d7c014824384673d03a9f1cb0e216973b2"
   },
   "last_result": {
     "session_kind": "scheduled",
