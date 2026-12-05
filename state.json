@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-05T17:00:16.518Z",
     "expires_at": "2026-12-05T21:00:16.518Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feat/lsl-numeric-capture-20261205",
+    "commit": "b29fa31a5147476f22f31a1122ef1065045ec1e1",
+    "objective": "Explicit bounded numeric LSL stream -> self-contained raw-timestamp/source-metadata record -> passive moved CSV without SDK/pylsl",
+    "resume": "Verify full suite and real extracted LSL proof (normal2s discovery for ambiguity); exact-head CI/reviews then merge/rebuild main and handoff."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-05T06:00",
