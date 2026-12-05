@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit historical sensor analysis — 2026-12-05
+
+Selected installed import and exact-token CSV (#69/#70) are closed. The active
+whole-kit scientific/adoption slice is the optional copied scikit-learn example:
+explicit retained train/test graph+CSV pairs from distinct batches/parents ->
+train-only scaler/nearest-centroid -> retained inputs, model parameters,
+predictions, source/split manifest and historical class metrics. No SDK expansion,
+new schema, transport, inferred units/chemistry or physical outcome.
+Exit: normal extracted installed entry with authored synthetic data and separately
+supplied UCI selection, scaler test-data invariance, overlap/stale/mixed/incomplete
+refusal before output, exact unknown/source retention and identical moved-input
+reanalysis in the recorded runtime. Optional pinned dependencies stay outside the
+closed SDK target; existing CI job exercises synthetic proof. Close after this
+one usable external-library integration, not a model/diagnostic catalogue.
+Human electrical/olfactory and independent adoption remain NOT RUN.
+
 ## Retained sensor features for external analysis — 2026-12-04 evening
 
 The installed selected import/Node transfer (#69) is closed after exact-head and

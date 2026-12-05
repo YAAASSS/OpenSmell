@@ -1,0 +1,6 @@
+# Optional example only; not SDK dependencies or part of the closed offline kit.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+joblib==1.5.2
+threadpoolctl==3.6.0

@@ -1646,6 +1646,11 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The optional [scientific sensor baseline](docs/sensor-baseline.md) consumes
+explicit retained train/test graph+CSV pairs through scikit-learn, fits only on
+training data and retains sources, model parameters, predictions and historical
+class metrics for moved reanalysis. It adds no SDK dependency or odor prediction.
+
 The installed [selected sensor import](docs/sensor-import.md) accepts explicit
 UCI270 batch lines, preserves selected source bytes and a complete-input
 fingerprint, and exchanges the graph with the independent Node reader. Sensor
