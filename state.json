@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-06T05:00:06.536Z",
     "expires_at": "2026-12-06T09:00:06.536Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feature/lsl-observations-20261206",
+    "commit": "131f1ab556138763aa97bf9e3e2c56bd65089202",
+    "pr": 74,
+    "action": "Collect full-suite and extracted real numeric/Node proof, verify exact-head CI then merge"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-05T18:00",
