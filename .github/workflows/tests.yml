@@ -349,7 +349,7 @@ jobs:
           python -m tools.verify_installed_lsl dist/opensmell-0.1.0-py3-none-any.whl --dependency-directory dist/lsl-dependencies --evidence-directory dist/lsl-proof
       - name: Verify extracted bounded numeric LSL capture
         run: |
-          python -m pytest -q tests/test_lsl_numeric.py
+          python -m pytest -q tests/test_lsl_numeric.py tests/test_lsl_observations.py
           python -m tools.build_developer_kit --output dist/lsl-developer-kit.zip
           python -m tools.verify_installed_lsl_numeric dist/lsl-developer-kit.zip --dependency-directory dist/lsl-dependencies --output-directory dist/lsl-proof/numeric
       - name: Retain actual LSL evidence

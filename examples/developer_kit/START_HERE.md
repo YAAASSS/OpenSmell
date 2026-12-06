@@ -384,3 +384,11 @@ LSL_NUMERIC.md adds an optional explicit numeric stream capture, independent
 authored software source and passive moved-record CSV export without pylsl/SDK.
 Use lsl_numeric_capture.py with data/lsl_numeric_contract.json; units and raw
 timestamps remain declared/separate, not synchronized or calibrated measurements.
+
+## Turn a retained numeric sample into an SDK graph
+
+After the explicit LSL capture recipe, follow `LSL_NUMERIC_OBSERVATIONS.md`:
+`lsl_numeric_observations.py project` requires a record-bound sample/channel/
+property/unit/origin policy, then `table` and `recover-capture` work from a moved
+graph without LSL. Existing SDK models carry a deliberately opaque numeric
+application result; no perceptual rating or stimulus is inferred.
