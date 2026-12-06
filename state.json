@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feature/numeric-trial-association-20261206",
-    "commit": "ad6a3fe01d8424cee7e9dbcb58f7f3b0d6aef8d6",
+    "commit": "b3c3964078b26f8e914e317f4ca68481b34b52fb",
     "pr": 75,
-    "action": "Collect full suite and actual installed LSL/Python/Node/Stop/software uncertainty proof; verify exact-head CI then merge"
+    "action": "Collect corrected --no-save real extracted proof and exact-head CI before merge"
   },
   "last_result": {
     "session_kind": "scheduled",
