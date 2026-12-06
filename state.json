@@ -11,7 +11,8 @@
     "branch": "feature/lsl-observations-20261206",
     "commit": "131f1ab556138763aa97bf9e3e2c56bd65089202",
     "pr": 74,
-    "action": "Collect full-suite and extracted real numeric/Node proof, verify exact-head CI then merge"
+    "merged_main": "64ad8ff74c42611c6c918ff2196102c0fe4f7a1c",
+    "action": "Verify merged main CI and fresh extracted actual LSL/SDK/Node proof; save handoff and release"
   },
   "last_result": {
     "session_kind": "scheduled",
