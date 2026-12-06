@@ -49,6 +49,11 @@ def main():
         location = run([python, '-I', '-c', 'import opensmell;print(opensmell.__file__)']).strip()
         assert Path(location).is_relative_to(environment)
         result['installed_sdk'] = location
+        reader_package, = (kit / 'packages').glob('opensmell-graph-reader-*.tgz')
+        client_package, = (kit / 'packages').glob('opensmell-lifecycle-client-*.tgz')
+        run([*npm_command(), 'install', '--offline', '--ignore-scripts', '--no-save', '--no-audit', '--no-fund', '--package-lock=false', reader_package, client_package])
+        comparison = output / 'software comparison'
+        run([python, kit / 'try_kit.py', '--comparison', '--duration', '.1', '--output-directory', comparison, '--simulate'])
         original_contract = kit / 'data/lsl_numeric_contract.json'
         original = original_contract.read_bytes()
         for mode, expected, count in [('complete', 'complete', 4), ('short', 'incomplete', 2),
@@ -139,8 +144,6 @@ def main():
         # Remove paths; the moved graph alone carries exact record/policy/unknowns.
         moved_graph = output / 'moved numeric graph.json'; graph.rename(moved_graph)
         record.unlink(); policy_path.unlink()
-        reader_package, = (kit / 'packages').glob('opensmell-graph-reader-*.tgz')
-        run([*npm_command(), 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false', reader_package])
         node_copy = output / 'node-transferred graph.json'
         node_report = json.loads(run(['node', kit / 'node_modules/@opensmell/graph-reader/cli.cjs', moved_graph, '--copy', node_copy], 3))
         assert node_report['status'] == 'partial' and node_copy.read_bytes() == moved_graph.read_bytes()
@@ -168,6 +171,83 @@ def main():
             'exact_capture_recovery': True, 'selected_properties': [r['property'] for r in selected_rows],
             'unit_presence': [r['unit_presence'] for r in selected_rows], 'signed_zero_preserved': True,
             'ordinary_analysis_opaque': True, 'stale_incomplete_collision_refused': True}
+        # Associate numeric values with actual Python and Node application receipts
+        # using explicit IDs, never source/arrival timestamp comparisons.
+        trial_app = kit / 'numeric_trial_analysis.py'
+        observation_id = graph_value['resources'][2]['id']
+        binding = output / 'caller numeric bindings.csv'
+        binding.write_text('trial_id,observation_id,caller_note\nfirst,' + observation_id + ',independent software fixture association\n')
+        bundles = []
+        first_csv = None
+        for name in ('python', 'node'):
+            bundle = output / ('numeric association ' + name)
+            summary = json.loads(run([python, '-I', trial_app, 'analyze', comparison / 'dossier',
+                '--report', comparison / 'reports' / (name + '.json'), '--observations', moved_graph,
+                '--bindings', binding, '--output-directory', bundle], 3))
+            assert summary == {'status': 'partial', 'numeric_value_count': 2, 'execution': 'not_attempted', 'physical_validation': False}
+            rows = list(csv.DictReader((bundle / 'numeric.csv').open()))
+            assert [r['value'] for r in rows] == ['0.0', '-0.0']
+            assert all(r['trial_id'] == 'first' and r['receipt_state'] == 'completed' for r in rows)
+            trials = list(csv.DictReader((bundle / 'trials.csv').open()))
+            assert [t['numeric_value_count'] for t in trials] == ['2', '0', '0']
+            if first_csv is None: first_csv = (bundle / 'numeric.csv').read_bytes()
+            else: assert (bundle / 'numeric.csv').read_bytes() == first_csv
+            bundles.append(bundle)
+        # Real installed Python Stop receipt; values remain caller-supplied.
+        stop_report = output / 'python-stop.json'
+        run([python, '-I', '-m', 'opensmell', 'run-experiment', comparison / 'dossier',
+             '--software-command-json', json.dumps([str(python), '-I', '-m', 'opensmell', 'simulate-device']),
+             '--expected-device-id', 'opensmell-local-simulator-001', '--action', 'stop-first', '--output', stop_report])
+        stop_bundle = output / 'numeric stopped association'
+        run([python, '-I', trial_app, 'analyze', comparison / 'dossier', '--report', stop_report,
+             '--observations', moved_graph, '--bindings', binding, '--output-directory', stop_bundle], 3)
+        stopped = json.loads((stop_bundle / 'analysis.json').read_bytes())
+        assert [t['receipt_state'] for t in stopped['tables']['trials']] == ['stopped', 'not_attempted', 'not_attempted']
+        assert all(r['receipt_state'] == 'stopped' for r in stopped['tables']['numeric'])
+        # Owned separate software endpoint intentionally exits on its second render.
+        # This is software uncertainty, not a physical connection loss claim.
+        loss_source = output / 'owned loss fixture.py'
+        loss_source.write_text("from opensmell.experimental.lifecycle_simulator import SimulatedEndpoint\nimport sys,json\nendpoint=SimulatedEndpoint();renders=0\nfor line in sys.stdin:\n request=json.loads(line)\n if request['type']=='render':\n  renders+=1\n  if renders==2: sys.exit(0)\n print(endpoint.exchange(line),flush=True)\n")
+        loss_report = output / 'python-unknown.json'
+        run([python, '-I', '-m', 'opensmell', 'run-experiment', comparison / 'dossier',
+             '--software-command-json', json.dumps([str(python), '-I', str(loss_source)]),
+             '--expected-device-id', 'opensmell-local-simulator-001', '--action', 'complete', '--output', loss_report], 1)
+        second_binding = output / 'caller second association.csv'
+        second_binding.write_text('trial_id,observation_id\nsecond,' + observation_id + '\n')
+        unknown_bundle = output / 'numeric unknown association'
+        run([python, '-I', trial_app, 'analyze', comparison / 'dossier', '--report', loss_report,
+             '--observations', moved_graph, '--bindings', second_binding, '--output-directory', unknown_bundle], 3)
+        unknown = json.loads((unknown_bundle / 'analysis.json').read_bytes())
+        assert [t['receipt_state'] for t in unknown['tables']['trials']] == ['completed', 'unknown', 'not_attempted']
+        assert len(unknown['tables']['numeric']) == 2 and all(r['receipt_state'] == 'unknown' for r in unknown['tables']['numeric'])
+        ambiguous = output / 'caller ambiguous association.csv'
+        ambiguous.write_text('trial_id,observation_id\nfirst,' + observation_id + '\nsecond,' + observation_id + '\n')
+        excluded = output / 'numeric ambiguous association'
+        run([python, '-I', trial_app, 'analyze', comparison / 'dossier', '--report', comparison / 'reports/python.json',
+             '--observations', moved_graph, '--bindings', ambiguous, '--output-directory', excluded], 3)
+        assert json.loads((excluded / 'analysis.json').read_bytes())['tables']['numeric'] == []
+        # Remove every original dossier/receipt/graph/binding path. Bundle alone
+        # must revalidate and reproduce exact output without launching software.
+        shutil.rmtree(comparison); moved_graph.unlink(); node_copy.unlink(); binding.unlink()
+        for bundle in bundles:
+            moved_bundle = bundle.with_name('moved ' + bundle.name); bundle.rename(moved_bundle)
+            replay = output / ('reanalysis ' + bundle.name)
+            run([python, '-I', trial_app, 'reanalyze', moved_bundle, '--output-directory', replay], 3)
+            assert (replay / 'numeric.csv').read_bytes() == (moved_bundle / 'numeric.csv').read_bytes()
+            assert (replay / 'analysis.json').read_bytes() == (moved_bundle / 'analysis.json').read_bytes()
+            before = (replay / 'analysis.json').read_bytes()
+            run([python, '-I', trial_app, 'reanalyze', moved_bundle, '--output-directory', replay], 1)
+            assert (replay / 'analysis.json').read_bytes() == before
+            changed_bundle = output / ('changed ' + bundle.name)
+            shutil.copytree(moved_bundle, changed_bundle)
+            (changed_bundle / 'numeric.csv').write_bytes(b'changed retained output')
+            refused = output / ('no changed reanalysis ' + bundle.name)
+            run([python, '-I', trial_app, 'reanalyze', changed_bundle, '--output-directory', refused], 1)
+            assert not refused.exists()
+        result['numeric_trial_association'] = {'actual_installed_python_and_node_receipts': True,
+            'equal_numeric_csv': True, 'counts': [2,0,0], 'actual_stop_and_software_unknown': True,
+            'ambiguous_excluded': True, 'moved_self_contained_reanalysis_equal': True,
+            'changed_derived_csv_and_collision_refused': True, 'clock_or_causal_inference': False}
         absent = output / 'absent.json'
         contract_file = work / 'caller-contract.json'; contract_file.write_bytes(original)
         run([python, '-I', kit / 'lsl_numeric_capture.py', 'capture', '--source-id', 'absent-' + uuid.uuid4().hex,

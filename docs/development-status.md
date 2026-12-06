@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit numeric Observation / trial association — 2026-12-06 evening
+
+The capture-to-SDK bridge (#74) is closed after exact-head/main and fresh installed
+proof. The same whole-kit data/experiment result now adds a copied passive entry:
+explicit numeric graph + existing dossier + Python/Node receipt + caller ID
+bindings -> self-contained source-retaining bundle and numeric/trial CSV -> moved
+reanalysis without original paths or software execution. Existing SDK receipt and
+one-use binding checks are reused; arbitrary numeric values remain an example
+scheme opaque to ordinary perceptual analysis. No SDK/schema/protocol promotion.
+Exit: actual extracted installed LSL acquisition/bridge and Python/Node receipts,
+equal numeric CSV, Stop/unknown/unattempted states separate from supplied values,
+ambiguous exclusion, exact unknown/source/clock/unit retention, moved identical
+reanalysis, stale/collision refusal. Existing optional LSL CI gate carries proof.
+Close after one usable link, not a recorder/association/diagnostics catalogue.
+See [the explicit association workflow](numeric-trial-analysis.md). Human physical
+and independent adoption evidence remain NOT RUN.
+
 ## Explicit retained numeric sample to SDK graph — 2026-12-06
 
 Numeric acquisition (#72) and native loss classification (#73) are closed. The

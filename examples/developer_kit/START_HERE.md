@@ -392,3 +392,11 @@ After the explicit LSL capture recipe, follow `LSL_NUMERIC_OBSERVATIONS.md`:
 property/unit/origin policy, then `table` and `recover-capture` work from a moved
 graph without LSL. Existing SDK models carry a deliberately opaque numeric
 application result; no perceptual rating or stimulus is inferred.
+
+## Associate numeric observations with existing trial receipts
+
+`NUMERIC_TRIAL_ANALYSIS.md` shows the copied `numeric_trial_analysis.py` entry:
+explicit dossier/receipt/numeric graph/ID bindings -> source-retaining bundle,
+numeric and trial CSV, then moved passive reanalysis. It never launches software
+or infers association from clocks. Ambiguous bindings are excluded and reported;
+completion never creates a measurement. The existing SDK analysis stays unchanged.
