@@ -1646,6 +1646,10 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The [explicit numeric sample bridge](docs/lsl-numeric-observations.md) turns a
+retained capture and caller-owned selection policy into an SDK graph, moved CSV
+and recoverable exact source. Numeric values remain separate from odor ratings.
+
 The optional [numeric LSL capture](docs/lsl-numeric.md) records an explicitly
 selected numeric stream with raw timestamps and complete metadata, then exports
 a moved record without LSL. Its independent software fixture demonstrates the

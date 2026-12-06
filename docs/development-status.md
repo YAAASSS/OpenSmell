@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit retained numeric sample to SDK graph — 2026-12-06
+
+Numeric acquisition (#72) and native loss classification (#73) are closed. The
+same whole-kit data/SDK slice adds a copied passive bridge: exact retained capture
++ record-bound explicit sample/channel/property/unit/origin policy -> existing
+SDK Stimulus/ObservationTarget/Observation graph -> moved revalidated numeric CSV
+and exact capture recovery. Stimulus stays unspecified; arbitrary numeric values
+remain an application-specific opaque result, never perceptual ratings.
+Exit: extracted installed SDK and real source/receiver record, source paths removed,
+selection order/signed zero/unit absence/unknowns/full XML/raw and arrival clocks
+preserved, stale/incomplete/changed graph/collision refusal. Existing optional LSL
+CI gate exercises the normal entry; no SDK/schema/protocol/RFC promotion.
+Close after one usable bridge, not an LSL diagnostics/catalogue. Next choose a
+concrete whole-kit scientific/hardware/adoption capability based on dependencies;
+human electrical/olfactory and independent adoption remain NOT RUN.
+See [the explicit bridge](lsl-numeric-observations.md).
+
 ## Explicit bounded numeric acquisition — 2026-12-05 evening
 
 The optional sensor baseline (#71) is closed after exact-head/main and real
