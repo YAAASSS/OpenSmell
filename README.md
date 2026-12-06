@@ -1646,6 +1646,10 @@ The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).
 
+The [explicit numeric/trial association](docs/numeric-trial-analysis.md) links a
+retained numeric Observation to an existing trial through caller-selected IDs,
+preserving acquired values and execution states separately in a movable bundle.
+
 The [explicit numeric sample bridge](docs/lsl-numeric-observations.md) turns a
 retained capture and caller-owned selection policy into an SDK graph, moved CSV
 and recoverable exact source. Numeric values remain separate from odor ratings.
