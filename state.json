@@ -11,7 +11,8 @@
     "branch": "feature/numeric-trial-association-20261206",
     "commit": "0899476d3870d9b87009729a67aa092231ab89de",
     "pr": 75,
-    "action": "Actual installed and full local proofs passed; follow CI of this exact head, merge, verify main and handoff"
+    "merged_main": "9c9240c27579a153f5472e33c6b9c77a1ef80191",
+    "action": "Verify merged main CI and fresh extracted actual LSL/SDK/Python/Node/Stop/software uncertainty proof; save handoff and release"
   },
   "last_result": {
     "session_kind": "scheduled",
