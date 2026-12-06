@@ -51,7 +51,7 @@ def main():
         result['installed_sdk'] = location
         reader_package, = (kit / 'packages').glob('opensmell-graph-reader-*.tgz')
         client_package, = (kit / 'packages').glob('opensmell-lifecycle-client-*.tgz')
-        run([*npm_command(), 'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund', '--package-lock=false', reader_package, client_package])
+        run([*npm_command(), 'install', '--offline', '--ignore-scripts', '--no-save', '--no-audit', '--no-fund', '--package-lock=false', reader_package, client_package])
         comparison = output / 'software comparison'
         run([python, '-I', kit / 'try_kit.py', '--comparison', '--duration', '.1', '--output-directory', comparison, '--simulate'])
         original_contract = kit / 'data/lsl_numeric_contract.json'
