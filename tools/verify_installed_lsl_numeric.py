@@ -53,7 +53,7 @@ def main():
         client_package, = (kit / 'packages').glob('opensmell-lifecycle-client-*.tgz')
         run([*npm_command(), 'install', '--offline', '--ignore-scripts', '--no-save', '--no-audit', '--no-fund', '--package-lock=false', reader_package, client_package])
         comparison = output / 'software comparison'
-        run([python, '-I', kit / 'try_kit.py', '--comparison', '--duration', '.1', '--output-directory', comparison, '--simulate'])
+        run([python, kit / 'try_kit.py', '--comparison', '--duration', '.1', '--output-directory', comparison, '--simulate'])
         original_contract = kit / 'data/lsl_numeric_contract.json'
         original = original_contract.read_bytes()
         for mode, expected, count in [('complete', 'complete', 4), ('short', 'incomplete', 2),
@@ -238,9 +238,11 @@ def main():
             before = (replay / 'analysis.json').read_bytes()
             run([python, '-I', trial_app, 'reanalyze', moved_bundle, '--output-directory', replay], 1)
             assert (replay / 'analysis.json').read_bytes() == before
-            (moved_bundle / 'numeric.csv').write_bytes(b'changed retained output')
+            changed_bundle = output / ('changed ' + bundle.name)
+            shutil.copytree(moved_bundle, changed_bundle)
+            (changed_bundle / 'numeric.csv').write_bytes(b'changed retained output')
             refused = output / ('no changed reanalysis ' + bundle.name)
-            run([python, '-I', trial_app, 'reanalyze', moved_bundle, '--output-directory', refused], 1)
+            run([python, '-I', trial_app, 'reanalyze', changed_bundle, '--output-directory', refused], 1)
             assert not refused.exists()
         result['numeric_trial_association'] = {'actual_installed_python_and_node_receipts': True,
             'equal_numeric_csv': True, 'counts': [2,0,0], 'actual_stop_and_software_unknown': True,
