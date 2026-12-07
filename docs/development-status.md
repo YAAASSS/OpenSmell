@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Standalone Node scientific sensor inference — 2026-12-07
+
+The numeric acquisition/Observation/explicit trial link (#72–75) is closed. The
+whole-kit scientific/JavaScript result now adds a copied Node22+ consumer of the
+existing optional baseline's nonexecutable scaler/centroid model. Normal CLI:
+retained baseline -> known source/table/model checks -> test predictions with
+Python agreement and exact sources -> moved repeat without Python/sklearn.
+Pure CommonJS predict API also accepts a caller-owned explicitly ordered128-value
+vector. No fitting, SDK/schema/protocol promotion or inferred units/odor identity.
+Exit: actual installed Python/scikit-learn preparation, copied Node-only/no-child
+consumer, synthetic constants/zero/ties/refusals and pinned UCI12/12 class agreement
+(6 source classes correct, illustrative only), original bytes retained, moved
+identical results, stale/collision rejection. Existing scientific CI proof carries
+synthetic verification; no new job or corpus redistribution. Close after this one
+portable inference slice, not a model/diagnostic catalogue. Human physical and
+independent adoption remain NOT RUN. See [the consumer](node-sensor-predictions.md).
+
 ## Explicit numeric Observation / trial association — 2026-12-06 evening
 
 The capture-to-SDK bridge (#74) is closed after exact-head/main and fresh installed

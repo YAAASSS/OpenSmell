@@ -400,3 +400,12 @@ explicit dossier/receipt/numeric graph/ID bindings -> source-retaining bundle,
 numeric and trial CSV, then moved passive reanalysis. It never launches software
 or infers association from clocks. Ambiguous bindings are excluded and reported;
 completion never creates a measurement. The existing SDK analysis stays unchanged.
+
+## Use the scientific sensor model from Node
+
+After the separate optional Python baseline preparation, run
+`node sensor_predict.cjs /caller/baseline --output-directory /caller/node-predictions`.
+Keep `sensor_json.cjs` beside it. `NODE_SENSOR_PREDICTIONS.md` explains the
+Node-only CLI, new-vector CommonJS API, moved source-retaining repeat, disagreement
+and refusal behavior. No npm, Python, sklearn, fitting or device access in the
+consumer; no odor-prediction or scientific performance guarantee.
