@@ -21,6 +21,9 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "sensor_predict.cjs": "examples/sensor_analysis/predict.cjs",
+    "sensor_json.cjs": "packages/javascript/json.cjs",
+    "NODE_SENSOR_PREDICTIONS.md": "docs/node-sensor-predictions.md",
     "numeric_trial_analysis.py": "examples/lsl_numeric/trial_analysis.py",
     "NUMERIC_TRIAL_ANALYSIS.md": "docs/numeric-trial-analysis.md",
     "lsl_numeric_observations.py": "examples/lsl_numeric/observations.py",
