@@ -11,7 +11,8 @@
     "branch": "feature/node-sensor-inference-20261207",
     "commit": "e2440eca19aa65b9b7cfcef2d01caab6ae2808f9",
     "pr": 76,
-    "action": "Collect full suite and extracted installed synthetic/UCI Node-only/no-child proofs; verify exact-head CI then merge"
+    "merged_main": "716ed8e869e17bd67cf8de0ae841ce35c3c497eb",
+    "action": "Verify merged main CI and fresh extracted synthetic/public Node-only proofs; save Monday handoff/review and release"
   },
   "last_result": {
     "session_kind": "scheduled",
