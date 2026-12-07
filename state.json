@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-07T05:03:48.748Z",
     "expires_at": "2026-12-07T09:03:48.748Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feature/node-sensor-inference-20261207",
+    "commit": "e2440eca19aa65b9b7cfcef2d01caab6ae2808f9",
+    "pr": 76,
+    "action": "Collect full suite and extracted installed synthetic/UCI Node-only/no-child proofs; verify exact-head CI then merge"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-06T18:00",
