@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-10T17:14:08.612Z",
     "expires_at": "2026-12-10T17:44:08.612Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "fix/coordination-contents-cas-20261210",
+    "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/77",
+    "commit": "eec404bc8e5b3e85084e69c5ab2c2f7eb1c77d07",
+    "objective": "Repair blocked coordination writes; align task prompt; merge after CI and release via exact state blob SHA"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-07T06:00",
@@ -1167,6 +1172,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "manual-coordination-repair-2026-12-10T17:14:08.612Z"
+    "revision": "manual-coordination-repair-2026-12-10T17:14:08.612Z-pending-1796923064921"
   }
 }
