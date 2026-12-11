@@ -11,7 +11,7 @@
     "branch": "feature/mixture-observation-20261211",
     "commit": "ed479a0c37ef1674fa7ba5f23bcf2f1b1871fec9",
     "pr": 79,
-    "action": "Await full suite/exact head CI; review and merge, fresh main installed verifier and handoff"
+    "action": "Full2970 passed/6 optional skips,47 focused and installed wheel/npm proof plus opaque sensor fixture passed. Wait exact-head CI then merge and repeat installed proof from clean main; no product failure."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1069,6 +1069,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mixture-observation-1797008468178-e32243def0ae8-1797008784918-344c4a4c2efbc8"
+    "revision": "mixture-observation-1797008468178-e32243def0ae8-1797008904746-ca6728596c3e5"
   }
 }
