@@ -1952,6 +1952,14 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Associate a declared mixture with an Observation
+
+The installed [association workflow](docs/mixture-observations.md) retains an
+explicit mixture and original Observation graph, adding a separate declared edge
+without rewriting stimulus or results. Use `opensmell associate-mixture`; copied
+Node bytes can be revalidated and both originals recovered after moving the file.
+The relation is caller-declared, never evidence of presentation or measurement.
+
 ### Author an explicit mixture
 
 The installed [experimental mass-parts composition](docs/mixtures.md) retains
