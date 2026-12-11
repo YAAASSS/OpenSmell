@@ -5,6 +5,21 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Authored source-retaining mixture — 2026-12-11
+
+Portable scientific inference #76 is closed; coordination repair #77 is merged.
+The SDK/format slice now adds installed compose-mixture/inspect-mixture and exact
+component extraction: 2..8 explicit Core sources, relative mass-parts strings,
+complete original bytes/unknowns and independent Node opaque transfer. Draft
+RFC-0019 defines a bounded application convention; no Core/registry promotion,
+normalization, implicit descriptors, chemical identity or actuator mapping.
+Exit: normal installed wheel CLI outside checkout, moved recovery after original
+paths removed, Node exact transfer, stale late component/unsupported basis and
+collision refusals. Close this first authored composition; next evaluate explicit
+Observation association to a declared mixture using existing graph conventions,
+without inferring measurement, composition authenticity or renderability. Human
+physical and independent adoption remain NOT RUN. See [the guide](mixtures.md).
+
 ## Standalone Node scientific sensor inference — 2026-12-07
 
 The numeric acquisition/Observation/explicit trial link (#72–75) is closed. The
