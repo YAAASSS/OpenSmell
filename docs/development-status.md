@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Declared mixture / Observation link — 2026-12-11 evening
+
+Authored mass-parts composition #78 is closed with final main10/10 success.
+The SDK/data slice now adds a passive installed association graph: existing
+Observation graph + explicit ID + declared mixture -> exact retained sources,
+unchanged original resources and separate unregistered association resources ->
+independent installed Node opaque transfer -> moved source/component recovery.
+No stimulus/target/results rewrite or inferred presentation/measurement/identity.
+Exit: normal wheel and npm CLI outside checkout, exact bytes and unknown integers,
+whole revalidation/selected reference and stale/collision refusals, original
+observation-table projection unchanged after recovery. Draft RFC-0019 extension;
+no registry/Core/device maturity promotion. Close this first linkage, not a
+relation/diagnostics catalogue. Next choose a concrete whole-kit adoption entry
+for the authored mixture/Observation workflow, with runnable supplied authored
+fixtures and install instructions; no physical action. See
+[the normal entry](mixture-observations.md). Physical/adoption remain NOT RUN.
+
 ## Authored source-retaining mixture — 2026-12-11
 
 Portable scientific inference #76 is closed; coordination repair #77 is merged.

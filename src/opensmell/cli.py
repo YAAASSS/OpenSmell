@@ -735,6 +735,34 @@ def _mixture_command(args):
     return 0
 
 
+def _mixture_observation_command(args):
+    from .experimental.mixture_observation import (
+        associate_mixture, inspect_mixture_association, extract_association_source,
+        GRAPH_LIMIT, MIXTURE_LIMIT, LIMIT,
+    )
+    def read(path, limit):
+        with Path(path).open("rb") as source:
+            return source.read(limit + 1)
+    try:
+        if args.command == "associate-mixture":
+            result = associate_mixture(read(args.mixture, MIXTURE_LIMIT), read(args.graph, GRAPH_LIMIT),
+                                       observation_id=args.observation_id)
+        elif args.command == "inspect-mixture-association":
+            print(json.dumps(inspect_mixture_association(read(args.file, LIMIT)), indent=2))
+            return 0
+        else:
+            result = extract_association_source(read(args.file, LIMIT), args.source)
+        with Path(args.output).open("xb") as target:
+            target.write(result)
+    except OSError as error:
+        print(json.dumps({"status": "error", "error": str(error)}), file=sys.stderr)
+        return 2
+    except (OpenSmellError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as error:
+        print(json.dumps({"status": "invalid", "error": str(error)}), file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="opensmell",
@@ -884,7 +912,20 @@ def main(argv: list[str] | None = None) -> int:
     mix.add_argument("file")
     mix.add_argument("--index", type=int, required=True)
     mix.add_argument("--output", required=True)
+    assoc = commands.add_parser("associate-mixture", help="Declare an association without rewriting Observation context")
+    assoc.add_argument("--mixture", required=True)
+    assoc.add_argument("--graph", required=True)
+    assoc.add_argument("--observation-id", required=True)
+    assoc.add_argument("--output", required=True)
+    assoc = commands.add_parser("inspect-mixture-association", help="Revalidate a retained mixture/Observation association")
+    assoc.add_argument("file")
+    assoc = commands.add_parser("extract-association-source", help="Recover exact mixture or original graph")
+    assoc.add_argument("file")
+    assoc.add_argument("--source", choices=("mixture", "graph"), required=True)
+    assoc.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command in {"associate-mixture", "inspect-mixture-association", "extract-association-source"}:
+        return _mixture_observation_command(args)
     if args.command in {"compose-mixture", "inspect-mixture", "extract-mixture-component"}:
         return _mixture_command(args)
     if args.command in {"import-gas-sensor", "extract-gas-sensor-record", "sensor-feature-table"}:
