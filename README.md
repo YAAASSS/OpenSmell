@@ -1952,6 +1952,14 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Author an explicit mixture
+
+The installed [experimental mass-parts composition](docs/mixtures.md) retains
+2..8 supplied Core sources intact, with caller-declared relative mass parts,
+whole-document revalidation and exact component recovery after Python/Node
+opaque exchange. Use `opensmell compose-mixture`; no odor or device mapping is
+inferred. The scheme remains unregistered and RFC-0019 remains Draft.
+
 ### Next investigations
 
 - [x] validate the current serial/device path on physical ESP32 hardware

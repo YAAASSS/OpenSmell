@@ -709,6 +709,32 @@ def _text_result(result: dict[str, Any], *, detailed: bool) -> str:
     return "\n".join(lines)
 
 
+def _mixture_command(args):
+    from .experimental.mixture import (compose_mass_parts, inspect_mass_parts,
+                                       extract_component, LIMIT, COMPONENT_LIMIT)
+    def read(path, limit):
+        with Path(path).open("rb") as source:
+            return source.read(limit + 1)
+    try:
+        if args.command == "compose-mixture":
+            result = compose_mass_parts([(read(path, COMPONENT_LIMIT), parts)
+                                         for path, parts in args.component], odor_id=args.odor_id)
+        elif args.command == "inspect-mixture":
+            print(json.dumps(inspect_mass_parts(read(args.file, LIMIT)), indent=2))
+            return 0
+        else:
+            result = extract_component(read(args.file, LIMIT), args.index)
+        with Path(args.output).open("xb") as target:
+            target.write(result)
+    except OSError as error:
+        print(json.dumps({"status": "error", "error": str(error)}), file=sys.stderr)
+        return 2
+    except (OpenSmellError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as error:
+        print(json.dumps({"status": "invalid", "error": str(error)}), file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="opensmell",
@@ -848,7 +874,19 @@ def main(argv: list[str] | None = None) -> int:
     reference = commands.add_parser("reference-graph", help="Export known structural references as GraphML with exact source; no device action")
     reference.add_argument("file", help="Generic ResourceGraph file or stdin (-); 8 MiB maximum")
     reference.add_argument("--output-directory", required=True, help="New bundle directory; never overwrite")
+    mix = commands.add_parser("compose-mixture", help="Author experimental relative mass parts; no rendering")
+    mix.add_argument("--component", nargs=2, action="append", required=True, metavar=("CORE", "PARTS"))
+    mix.add_argument("--odor-id", required=True, help="New distinct UUID URN")
+    mix.add_argument("--output", required=True, help="New Core file; never overwrite")
+    mix = commands.add_parser("inspect-mixture", help="Revalidate all retained mass-parts sources")
+    mix.add_argument("file")
+    mix = commands.add_parser("extract-mixture-component", help="Recover exact component after full revalidation")
+    mix.add_argument("file")
+    mix.add_argument("--index", type=int, required=True)
+    mix.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command in {"compose-mixture", "inspect-mixture", "extract-mixture-component"}:
+        return _mixture_command(args)
     if args.command in {"import-gas-sensor", "extract-gas-sensor-record", "sensor-feature-table"}:
         return _gas_sensor_command(args)
     if args.command in {"init-workspace", "init-quantitative-workspace"}:

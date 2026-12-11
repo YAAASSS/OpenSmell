@@ -219,6 +219,8 @@ jobs:
       - name: Verify RFC-0008 generic graph conformance in JavaScript
         run: node tools/verify_generic_resource_graph_conformance.js
 
+      - name: Verify authored mixture opaque Python/Node exchange
+        run: python -m pytest tests/test_mixture.py -q
       - name: Verify RFC-0008 generic graph interoperability in JavaScript
         run: node tools/verify_generic_resource_graph_vectors.js
 
