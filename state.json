@@ -9,9 +9,10 @@
   },
   "open_work": {
     "branch": "feature/authored-mixture-20261211",
+    "pr": 78,
     "commit": "eaf62f91d58acc74410b54aac230fa076c03a350",
-    "action": "24 targeted + installed wheel proof passed. Full suite2945 passed/6 optional skips;2 existing scientific cases require pinned sklearn runtime; correcting local dependency and rerunning affected suite. Await CI exact head.",
-    "pr": 78
+    "merged_main": "82f1455a182a2f3fd53cf9461c125fca1223abfa",
+    "action": "Verify main tree, fresh installed wheel normal entry, main CI; save handoff and release"
   },
   "last_result": {
     "session_kind": "manual_requested",
@@ -992,6 +993,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mixture-1796965364639-173065ff6c7ca-1796965696484-8656db18f2bd9"
+    "revision": "mixture-1796965364639-173065ff6c7ca-1796966010718-20abfc8e2fa8d8"
   }
 }
