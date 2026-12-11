@@ -7,7 +7,11 @@
     "acquired_at": "2026-12-11T05:02:44.639Z",
     "expires_at": "2026-12-11T09:02:44.639Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feature/authored-mixture-20261211",
+    "commit": "eaf62f91d58acc74410b54aac230fa076c03a350",
+    "action": "Wait exact-head CI and full suite; verify installed proof and merge"
+  },
   "last_result": {
     "session_kind": "manual_requested",
     "slot": "manual-2026-12-10T17:14:08.612Z",
@@ -987,6 +991,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mixture-1796965364639-173065ff6c7ca-1796965364640-cd0bfa1533cf48"
+    "revision": "mixture-1796965364639-173065ff6c7ca-1796965636816-07dbbba6f7244"
   }
 }
