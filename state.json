@@ -8,11 +8,10 @@
     "expires_at": "2026-12-11T21:01:08.178Z"
   },
   "open_work": {
-    "branch": "feature/authored-mixture-20261211",
-    "commit": "eaf62f91d58acc74410b54aac230fa076c03a350",
-    "pr": 78,
-    "merged_main": "82f1455a182a2f3fd53cf9461c125fca1223abfa",
-    "action": "Read final main CI48719045139/48719045212; if green close checkpoint and advance explicit Observation/mixture association. Already merged and clean main wheel proof passed; do not redo composition."
+    "branch": "feature/mixture-observation-20261211",
+    "commit": "ed479a0c37ef1674fa7ba5f23bcf2f1b1871fec9",
+    "pr": 79,
+    "action": "Await full suite/exact head CI; review and merge, fresh main installed verifier and handoff"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1070,6 +1069,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mixture-observation-1797008468178-e32243def0ae8-1797008468178-5ce12d5ed5e53"
+    "revision": "mixture-observation-1797008468178-e32243def0ae8-1797008784918-344c4a4c2efbc8"
   }
 }
