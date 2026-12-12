@@ -152,6 +152,8 @@ def main():
                 raise ValueError("Extracted kit SDK Stop must leave later plans unattempted")
         from .comparison_workspace_proof import verify as verify_workspace
         verify_workspace(kit,python,work/'comparison-workspace',run)
+        from .mixture_workspace_proof import verify as verify_mixture_workspace
+        verify_mixture_workspace(kit, python, work/'mixture-workspace', run)
         output = kit / "trial.json"
         result = run([python, "try_kit.py", "--report", output])
         report = json.loads(result.stdout)

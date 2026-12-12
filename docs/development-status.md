@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Runnable authored mixture starter — 2026-12-12
+
+Association #79 is closed with final main10/10 success. The adoption slice now
+provides packaged wholly authored component/Observation/choices plus installed
+init-mixture-workspace/prepare-mixture-workspace, and the same persistent path in
+extracted try_kit.py --mixture. No real data relabeled synthetic; caller edits keep
+their provenance. Default preparation is passive; separate --verify-node uses the
+fixed locally installed opaque reader. Existing SDK conventions and bounds apply.
+Exit: actual wheel/ZIP outside checkout, moved/deleted inputs and reprepare equality,
+edited parts/new result with old association unchanged, exact source/component
+recovery and stale/collision/mixed-mode refusals. Existing ordinary archive/clean
+kit and interoperability gates carry proof. Close this first runnable entry, not
+an onboarding/diagnostics catalogue. Next choose a concrete whole-kit external
+consumer or manual-bench preparation gap from evidence, rather than more mixture
+variants. Physical and independent adoption remain NOT RUN. See
+[the normal entry](mixture-workspace.md).
+
 ## Declared mixture / Observation link — 2026-12-11 evening
 
 Authored mass-parts composition #78 is closed with final main10/10 success.

@@ -1,0 +1,23 @@
+{
+  "opensmell": "0.1",
+  "example": "Authored software fixture, not a measured odor or identified chemical",
+  "odor": {
+    "id": "urn:uuid:11111111-1111-4111-8111-111111111111",
+    "representations": [
+      {
+        "type": "semantic",
+        "scheme": {
+          "id": "org.opensmell.example.symbolic-component",
+          "version": "0.1"
+        },
+        "data": {
+          "label": "Authored component A",
+          "unknown_integer": 9007199254740993123
+        },
+        "provenance": {
+          "source": "OpenSmell authored mixture starter; no external dataset or empirical observation"
+        }
+      }
+    ]
+  }
+}

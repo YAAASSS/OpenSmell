@@ -37,8 +37,11 @@ def check_manifest():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--mixture", action="store_true", help="Prepare a persistent wholly authored mixture/Observation workspace")
+    parser.add_argument("--input-directory", type=Path, help="Mixture only: edited or moved source workspace; otherwise use packaged authored inputs")
+    parser.add_argument("--verify-node", action="store_true", help="Mixture only: explicitly verify fixed installed Node reader opaque transfer")
     parser.add_argument("--comparison", action="store_true", help="Prepare a persistent reference or explicitly selected caller comparison workspace")
-    parser.add_argument("--output-directory", type=Path, help="New comparison workspace; never overwrite or resume")
+    parser.add_argument("--output-directory", type=Path, help="New persistent comparison or mixture workspace; never overwrite or resume")
     parser.add_argument("--report", type=Path, help="Write full software observations to a new JSON file")
     parser.add_argument("--csv", type=Path, help="Caller CSV: comparison uses prepared quantitative512KiB; older mode OdorNet8MiB")
     parser.add_argument("--source", type=Path, help="Explicit source/license declaration JSON")
@@ -53,6 +56,16 @@ def main():
     parser.add_argument("--resource-id", help="Explicit graph resource to map")
     parser.add_argument("--duration", type=float, help="Explicit comparison seconds; graph default5, graph simulation requires5")
     args = parser.parse_args()
+    if args.mixture:
+        if (not args.output_directory or args.comparison or args.simulate or any(x is not None for x in
+                (args.report, args.csv, args.source, args.profile, args.rows, args.graph, args.observation,
+                 args.csv_selection, args.resource_id, args.duration))):
+            parser.error("--mixture requires --output-directory; mapping, simulation and comparison options are separate")
+        manifest = check_manifest()
+        from mixture_trial import execute
+        return execute(args, ROOT, manifest)
+    if args.input_directory is not None or args.verify_node:
+        parser.error("--input-directory and --verify-node require --mixture")
     if args.comparison:
         if (not args.output_directory or args.duration is None or any(x is not None for x in
                 (args.report,args.rows,args.resource_id))):
@@ -77,7 +90,7 @@ def main():
     if args.observation is not None:
         parser.error("--observation requires --comparison")
     if args.output_directory is not None:
-        parser.error("--output-directory requires --comparison")
+        parser.error("--output-directory requires --comparison or --mixture")
     if args.duration is None:args.duration=5
     if args.graph is not None or args.resource_id is not None:
         if not all((args.graph, args.resource_id, args.profile, args.report)) or any(x is not None for x in (args.csv, args.source, args.rows)):

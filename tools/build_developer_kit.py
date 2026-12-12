@@ -21,6 +21,8 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "MIXTURE_WORKSPACE.md": "docs/mixture-workspace.md",
+    "mixture_trial.py": "examples/developer_kit/mixture_trial.py",
     "sensor_predict.cjs": "examples/sensor_analysis/predict.cjs",
     "sensor_json.cjs": "packages/javascript/json.cjs",
     "NODE_SENSOR_PREDICTIONS.md": "docs/node-sensor-predictions.md",
