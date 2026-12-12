@@ -397,6 +397,21 @@ def _init_workspace_command(args):
         print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr); return 2
 
 
+def _mixture_workspace_command(args):
+    from .experimental.starter import init_mixture_workspace, prepare_mixture_workspace
+    try:
+        result = (init_mixture_workspace(args.directory) if args.command == "init-mixture-workspace"
+                  else prepare_mixture_workspace(args.directory, args.output_directory))
+        print(json.dumps(result, allow_nan=False))
+        return 0
+    except OSError as error:
+        print(json.dumps({"status": "error", "error": str(error)}), file=sys.stderr)
+        return 2
+    except (OpenSmellError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as error:
+        print(json.dumps({"status": "invalid", "error": str(error)}), file=sys.stderr)
+        return 1
+
+
 def _plan_core_command(args):
     from .experimental.core_planning import plan_core_bytes, MAX_CORE_BYTES
     try:
@@ -923,7 +938,14 @@ def main(argv: list[str] | None = None) -> int:
     assoc.add_argument("file")
     assoc.add_argument("--source", choices=("mixture", "graph"), required=True)
     assoc.add_argument("--output", required=True)
+    mix_workspace = commands.add_parser("init-mixture-workspace", help="Copy wholly authored mixture/Observation inputs; no preparation or execution")
+    mix_workspace.add_argument("directory")
+    mix_workspace = commands.add_parser("prepare-mixture-workspace", help="Prepare edited explicit mixture/Observation inputs into a NEW retained workspace")
+    mix_workspace.add_argument("directory")
+    mix_workspace.add_argument("--output-directory", required=True)
     args = parser.parse_args(argv)
+    if args.command in {"init-mixture-workspace", "prepare-mixture-workspace"}:
+        return _mixture_workspace_command(args)
     if args.command in {"associate-mixture", "inspect-mixture-association", "extract-association-source"}:
         return _mixture_observation_command(args)
     if args.command in {"compose-mixture", "inspect-mixture", "extract-mixture-component"}:

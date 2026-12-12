@@ -1952,6 +1952,15 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Try a complete authored mixture workspace
+
+Use `opensmell init-mixture-workspace inputs`, then
+`opensmell prepare-mixture-workspace inputs --output-directory prepared`.
+The [installed starter](docs/mixture-workspace.md) includes wholly authored sources,
+explicit choices, exact recovery and an editable persistent result. The extracted
+kit exposes the same path via `try_kit.py --mixture`, with separate optional Node
+opaque transfer. No measurements, chemical identities or device actions are inferred.
+
 ### Associate a declared mixture with an Observation
 
 The installed [association workflow](docs/mixture-observations.md) retains an

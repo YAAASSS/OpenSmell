@@ -409,3 +409,14 @@ Keep `sensor_json.cjs` beside it. `NODE_SENSOR_PREDICTIONS.md` explains the
 Node-only CLI, new-vector CommonJS API, moved source-retaining repeat, disagreement
 and refusal behavior. No npm, Python, sklearn, fitting or device access in the
 consumer; no odor-prediction or scientific performance guarantee.
+
+## Try an authored mixture without supplying initial data
+
+After wheel installation, run
+`python try_kit.py --mixture --output-directory my-mixture`.
+This passive persistent workspace uses wholly authored component/Observation
+fixtures, not relabeled scientific data or physical measurements. Edit its
+explicit choices and reprepare into a NEW directory using --input-directory.
+Optional --verify-node checks only fixed reader opaque transfer after local npm
+installation; it is separate from preparation and never sends a device command.
+See MIXTURE_WORKSPACE.md for moved recovery, bounds and limitations.

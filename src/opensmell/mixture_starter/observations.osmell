@@ -1,0 +1,50 @@
+{
+  "format": "org.opensmell.experimental.generic-resource-graph",
+  "version": "0.1",
+  "example": "Wholly authored fixture, not empirical acquisition or participant data",
+  "unknown_context": {
+    "retained_integer": 9007199254740993123
+  },
+  "resources": [
+    {
+      "id": "urn:uuid:44444444-4444-4444-8444-444444444444",
+      "type": "stimulus",
+      "conditions": [],
+      "note": "Authored original stimulus left unspecified, not evidence that a mixture was presented"
+    },
+    {
+      "id": "urn:uuid:55555555-5555-4555-8555-555555555555",
+      "type": "observation_target",
+      "kind": "authored_software_fixture"
+    },
+    {
+      "id": "urn:uuid:66666666-6666-4666-8666-666666666666",
+      "type": "observation",
+      "stimulus": {
+        "resource_id": "urn:uuid:44444444-4444-4444-8444-444444444444"
+      },
+      "target": {
+        "resource_id": "urn:uuid:55555555-5555-4555-8555-555555555555"
+      },
+      "results": [
+        {
+          "scheme": {
+            "id": "org.opensmell.example.illustrative-response",
+            "version": "0.1"
+          },
+          "data": {
+            "value": 0,
+            "unit": null,
+            "note": "Authored zero, not a sensor sample or measured perceptual rating"
+          },
+          "provenance": {
+            "source": "Authored software fixture"
+          }
+        }
+      ],
+      "context": {
+        "data_basis": "authored synthetic, no empirical measurement"
+      }
+    }
+  ]
+}
