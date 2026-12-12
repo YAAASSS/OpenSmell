@@ -8,11 +8,10 @@
     "expires_at": "2026-12-12T21:01:06.070Z"
   },
   "open_work": {
-    "branch": "feature/mixture-workspace-20261212",
-    "commit": "ea7bd82c23ce1b10de1a05e5187bd63b02290bae",
-    "pr": 80,
-    "merged_main": "2507901502d47911a4374b80f716ab3e4724b4b1",
-    "action": "Read final main CI48934715672/48934715614. If green close checkpoint; advance bounded primary-schema MPEG-V feasibility/source interoperability. Clean main full extracted kit proof already passed; do not redo starter."
+    "branch": "feature/mpegv-scent-2010-20261212",
+    "commit": "ff37eb8f97a868442f4633283e26fb852f5cf2bc",
+    "pr": 81,
+    "action": "Await final full suite and exact-head CI; review/merge, clean main ZIP plus installed primary-XSD/Node proof; handoff"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -967,6 +966,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mpegv-1797094866070-a38937e4dc4778-1797094866071-38be6ed128e0c8"
+    "revision": "mpegv-1797094866070-a38937e4dc4778-1797095570967-97cc98088109c8"
   }
 }
