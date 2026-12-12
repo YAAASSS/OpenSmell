@@ -420,3 +420,11 @@ explicit choices and reprepare into a NEW directory using --input-directory.
 Optional --verify-node checks only fixed reader opaque transfer after local npm
 installation; it is separate from preparation and never sends a device command.
 See MIXTURE_WORKSPACE.md for moved recovery, bounds and limitations.
+
+## Import an explicit historical MPEG-V Scent description
+
+With the wheel installed, run
+`opensmell import-mpegv-scent data/authored-scent.xml --source data/authored-scent-source.json --effect authored_a --output effects.osmell`.
+MPEGV_SCENT.md explains the narrow2010 flat/untimed profile, full XML recovery,
+optional opaque Node exchange and refusals. The effect is intent, not a device
+command or measured odor, and this is not full MPEG-V conformance.

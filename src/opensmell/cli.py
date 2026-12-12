@@ -778,6 +778,30 @@ def _mixture_observation_command(args):
     return 0
 
 
+def _mpegv_command(args):
+    from .experimental.mpegv import import_mpegv_scent, inspect_mpegv_scent, extract_mpegv_source, XML_LIMIT, SOURCE_LIMIT, LIMIT
+    def read(path, limit):
+        with Path(path).open("rb") as source:
+            return source.read(limit+1)
+    try:
+        if args.command == "import-mpegv-scent":
+            result = import_mpegv_scent(read(args.file, XML_LIMIT), read(args.source, SOURCE_LIMIT), effect_ids=args.effect)
+        elif args.command == "inspect-mpegv-scent":
+            print(json.dumps(inspect_mpegv_scent(read(args.file, LIMIT)), indent=2))
+            return 0
+        else:
+            result = extract_mpegv_source(read(args.file, LIMIT), args.source)
+        with Path(args.output).open("xb") as target:
+            target.write(result)
+    except OSError as error:
+        print(json.dumps({"status":"error", "error":str(error)}), file=sys.stderr)
+        return 2
+    except (OpenSmellError, ValueError, TypeError, KeyError, RecursionError, OverflowError) as error:
+        print(json.dumps({"status":"invalid", "error":str(error)}), file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="opensmell",
@@ -943,7 +967,20 @@ def main(argv: list[str] | None = None) -> int:
     mix_workspace = commands.add_parser("prepare-mixture-workspace", help="Prepare edited explicit mixture/Observation inputs into a NEW retained workspace")
     mix_workspace.add_argument("directory")
     mix_workspace.add_argument("--output-directory", required=True)
+    mpeg = commands.add_parser("import-mpegv-scent", help="Import selected flat untimed MPEG-V2010 Scent intent; no command or XSD conformance claim")
+    mpeg.add_argument("file")
+    mpeg.add_argument("--source", required=True, help="Caller source_name/license/reference JSON declaration")
+    mpeg.add_argument("--effect", action="append", required=True, help="Explicit source Effect ID, in requested order")
+    mpeg.add_argument("--output", required=True)
+    mpeg = commands.add_parser("inspect-mpegv-scent", help="Reconstruct the complete supported projection")
+    mpeg.add_argument("file")
+    mpeg = commands.add_parser("extract-mpegv-source", help="Recover exact XML or declaration after whole revalidation")
+    mpeg.add_argument("file")
+    mpeg.add_argument("--source", choices=("xml", "declaration"), default="xml")
+    mpeg.add_argument("--output", required=True)
     args = parser.parse_args(argv)
+    if args.command in {"import-mpegv-scent", "inspect-mpegv-scent", "extract-mpegv-source"}:
+        return _mpegv_command(args)
     if args.command in {"init-mixture-workspace", "prepare-mixture-workspace"}:
         return _mixture_workspace_command(args)
     if args.command in {"associate-mixture", "inspect-mixture-association", "extract-association-source"}:

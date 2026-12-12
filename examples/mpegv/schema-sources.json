@@ -1,0 +1,73 @@
+{
+  "profile": "mpegv2010-flat-untimed-scent",
+  "retrieved": "2026-12-12",
+  "scope": "Publicly retrieved historical2010 namespace schemas, not ISO2019 conformance or redistribution permission",
+  "files": [
+    {
+      "file": "MPEG-V-SEV.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-V_schema_files/MPEG-V-SEV.xsd",
+      "sha256": "9803dd0fcc36c5913fa64eb682a2007923077f1288a204f99eb25fdc465b368f",
+      "byte_count": 14108
+    },
+    {
+      "file": "MPEG-V-SEDL.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-V_schema_files/MPEG-V-SEDL.xsd",
+      "sha256": "dbd123a14057dec0784d42d017d65e188d01b2a0303a51ed86825fb804e9b11c",
+      "byte_count": 9314
+    },
+    {
+      "file": "MPEG-V-CT.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-V_schema_files/MPEG-V-CT.xsd",
+      "sha256": "4c5cf0614290e45f5c6919c71092788bf96070a396b418f43d56c3c6b750a4cd",
+      "byte_count": 4286
+    },
+    {
+      "file": "SchemaCentricCanonicalization.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-V_schema_files/SchemaCentricCanonicalization.xsd",
+      "sha256": "d429fefe5cd0d008b35e9db298f04ad1e046e4571c7d864bae3796969165e117",
+      "byte_count": 883
+    },
+    {
+      "file": "XSI-2nd.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-21_schema_files/dia-2nd/XSI-2nd.xsd",
+      "sha256": "21de6c78d64470a5c0e1015e1298b97ea08db1a6e85027e6448fdbbbd7bd9e0d",
+      "byte_count": 1567
+    },
+    {
+      "file": "UED-2nd.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-21_schema_files/dia-2nd/UED-2nd.xsd",
+      "sha256": "4e665f684a894c0707062fccfb7d2d9579453dd5f76af6f7d06bf0346f568dfc",
+      "byte_count": 63162
+    },
+    {
+      "file": "DIA-2nd.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-21_schema_files/dia-2nd/DIA-2nd.xsd",
+      "sha256": "5a43c5e4346322e481d0e8fb1586d1bc738fdb613dc149c9691ed05492af6b7c",
+      "byte_count": 2739
+    },
+    {
+      "file": "ConvD-2nd.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-21_schema_files/dia-2nd/ConvD-2nd.xsd",
+      "sha256": "74fa8086ddcebac51a6bd4fe8e4cbf842aece851ca0b91554621f5255bf60a34",
+      "byte_count": 2096
+    },
+    {
+      "file": "mpeg7-v2.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-7_schema_files/mpeg7-v2.xsd",
+      "sha256": "e6fefd81b168789b1734b3ff5c14321903b1ab60e177a046e896bd16721f2191",
+      "byte_count": 416185
+    },
+    {
+      "file": "xml.xsd",
+      "url": "https://www.w3.org/2001/03/xml.xsd",
+      "sha256": "0ed94db44402526e7a683424d0bd4b65e5bc50e65d9b9a762b11b30bae06d0c8",
+      "byte_count": 4726
+    },
+    {
+      "file": "mpeg7-udp-2004.xsd",
+      "url": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-21_schema_files/dia-2nd/mpeg7-udp-2004.xsd",
+      "sha256": "027a3adde38b05fddce56f7a3cded437dec414d40e5e8e65f62483ea7a5f2b0e",
+      "byte_count": 68474
+    }
+  ]
+}

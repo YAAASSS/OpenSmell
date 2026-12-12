@@ -154,6 +154,8 @@ def main():
         verify_workspace(kit,python,work/'comparison-workspace',run)
         from .mixture_workspace_proof import verify as verify_mixture_workspace
         verify_mixture_workspace(kit, python, work/'mixture-workspace', run)
+        from .mpegv_kit_proof import verify as verify_mpegv
+        verify_mpegv(kit, python, work/'mpegv-source', run)
         output = kit / "trial.json"
         result = run([python, "try_kit.py", "--report", output])
         report = json.loads(result.stdout)

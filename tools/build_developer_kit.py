@@ -21,6 +21,9 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "MPEGV_SCENT.md": "docs/mpegv-scent.md",
+    "data/authored-scent.xml": "examples/mpegv/authored.xml",
+    "data/authored-scent-source.json": "examples/mpegv/source.json",
     "MIXTURE_WORKSPACE.md": "docs/mixture-workspace.md",
     "mixture_trial.py": "examples/developer_kit/mixture_trial.py",
     "sensor_predict.cjs": "examples/sensor_analysis/predict.cjs",
