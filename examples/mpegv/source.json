@@ -1,0 +1,7 @@
+{
+  "source_name": "OpenSmell authored untimed MPEG-V2010 example",
+  "license": "Apache-2.0 for this newly authored example; external XSDs are not redistributed",
+  "reference": "https://standards.iso.org/ittf/PubliclyAvailableStandards/MPEG-V_schema_files/MPEG-V-SEV.xsd",
+  "data_basis": "Authored intent, no measurement, chemical identity or physical output",
+  "unknown_context": {"large_integer": 9007199254740993123}
+}

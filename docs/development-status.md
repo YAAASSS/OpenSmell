@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Retained MPEG-V2010 untimed Scent import — 2026-12-12 evening
+
+Starter #80 is closed with final main10/10 success. The next whole-kit external
+format slice uses actually retrieved public ISO SEV/SEDL2010 namespace schemas,
+not an invented dialect or current-edition claim: installed import/inspect/exact
+XML+declaration recovery, explicit selected flat untimed Scent descriptions and
+independent installed Node opaque transfer. New resources remain unregistered.
+No Observation, time conversion, vocabulary/chemical join, normalized intensity,
+plan, command or physical result. Unknown unselected XML remains source-opaque.
+Exit: authored fixture accepted by independent lxml/public unmodified XSDs,
+installed outside-checkout SDK/Node, moved byte-identical recovery, QName scope,
+DTD/entity/timing/units/stale/collision refusals, normal kit payload/ordinary gates.
+Close this first description exchange; next evaluate explicit timing with a real
+primary time contract before implementing timeline conversion. No full MPEG-V
+conformance or external adoption claim. See [the normal entry](mpegv-scent.md).
+Physical/olfactory and independent adoption remain NOT RUN.
+
 ## Runnable authored mixture starter — 2026-12-12
 
 Association #79 is closed with final main10/10 success. The adoption slice now

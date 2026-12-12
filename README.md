@@ -1952,6 +1952,14 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Import a retained MPEG-V2010 Scent description
+
+The installed [bounded Scent importer](docs/mpegv-scent.md) selects explicit flat,
+untimed2010 effects and retains exact XML/provenance for Python/Node opaque
+exchange and moved recovery. Use `opensmell import-mpegv-scent`; no vocabulary,
+chemical identity, timing conversion, actuator mapping or full conformance is
+inferred. The source subset is independently exercised against public ISO XSDs.
+
 ### Try a complete authored mixture workspace
 
 Use `opensmell init-mixture-workspace inputs`, then

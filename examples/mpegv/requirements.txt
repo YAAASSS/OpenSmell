@@ -1,0 +1,2 @@
+# Optional independent proof only, never an SDK or closed-kit dependency.
+lxml==6.1.1
