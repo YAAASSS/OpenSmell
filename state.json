@@ -12,7 +12,15 @@
     "commit": "ff37eb8f97a868442f4633283e26fb852f5cf2bc",
     "pr": 81,
     "merged_main": "9c34c2295488ab956ef447984a1a15c9339bc3ba",
-    "action": "Verify main tree, fresh clean main ZIP/ordinary installed verifier and primary-XSD installed Node proof; handoff and release"
+    "action": "All local/fresh-main proofs pass; finish main CI (Tests49002857402, firmware49002857469), save Work handoff and release. No further code needed.",
+    "proof": {
+      "main_archive_sha256": "abf6a2e1ee897cf81415dab7c64366c01b76f03dc03b02016c5a36a94ac49dc7",
+      "clean_main": true,
+      "ordinary_extracted": true,
+      "installed_primary_xsd_node": true,
+      "head_ci": "20/20",
+      "local_full": "3019 passed/6 optional skips"
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -967,6 +975,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mpegv-1797094866070-a38937e4dc4778-1797095876997-105a52c379143"
+    "revision": "mpegv-1797094866070-a38937e4dc4778-1797096095443-9e6e2f31f88c88"
   }
 }
