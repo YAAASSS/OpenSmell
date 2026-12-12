@@ -11,7 +11,8 @@
     "branch": "feature/mixture-workspace-20261212",
     "commit": "ea7bd82c23ce1b10de1a05e5187bd63b02290bae",
     "pr": 80,
-    "action": "Await final head CI/full suite; review and merge, then build clean main ZIP and repeat installed extracted workspace proof; handoff"
+    "merged_main": "2507901502d47911a4374b80f716ab3e4724b4b1",
+    "action": "Verify merged tree, rebuild clean main ZIP, repeat installed extracted workspace and direct CLI proof; handoff and release"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -969,6 +970,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mixture-starter-1797051499340-dd9d43478b02f8-1797051850284-2b54993a86aaf8"
+    "revision": "mixture-starter-1797051499340-dd9d43478b02f8-1797052205441-a0acfa5141558"
   }
 }
