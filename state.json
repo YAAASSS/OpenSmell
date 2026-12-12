@@ -11,7 +11,8 @@
     "branch": "feature/mpegv-scent-2010-20261212",
     "commit": "ff37eb8f97a868442f4633283e26fb852f5cf2bc",
     "pr": 81,
-    "action": "Await final full suite and exact-head CI; review/merge, clean main ZIP plus installed primary-XSD/Node proof; handoff"
+    "merged_main": "9c34c2295488ab956ef447984a1a15c9339bc3ba",
+    "action": "Verify main tree, fresh clean main ZIP/ordinary installed verifier and primary-XSD installed Node proof; handoff and release"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -966,6 +967,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "mpegv-1797094866070-a38937e4dc4778-1797095570967-97cc98088109c8"
+    "revision": "mpegv-1797094866070-a38937e4dc4778-1797095876997-105a52c379143"
   }
 }
