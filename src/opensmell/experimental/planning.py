@@ -25,8 +25,8 @@ def plan_with_profile(
 ) -> RenderingPlan:
     """Map a graph request and validate the plan against supplied capabilities.
 
-    Profile 0.1 supports the existing semantic and perceptual demonstration
-    mappers. No channel meaning or physical effect is inferred from input data.
+    Profile 0.1 supports semantic/perceptual demonstration mappers and the
+    snapshot-backed literal Scent application policy. No channel meaning or physical effect is inferred from input data.
     See Draft RFC-0015 for this experimental configuration envelope.
     """
     if not isinstance(graph, GenericResourceGraph):

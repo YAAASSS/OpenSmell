@@ -79,11 +79,12 @@ def export_scent_plan(raw):
     profile={'format':'org.opensmell.experimental.mapping-profile','version':'0.1',
              'mapper':'scent-literal','prepared':_snapshot(raw),
              'capabilities':decode_bytes(policy)['capabilities']}
+    profile_raw=(json.dumps(profile,ensure_ascii=True,allow_nan=False,indent=2)+'\n').encode()
     artifact={'format':'org.opensmell.experimental.offline-plan','version':'0.1',
               'status':'planned','execution':'not_attempted',
               'capability_basis':'supplied_profile_not_live_device',
               'source':{'input':'retained-scent-graph','sha256':hashlib.sha256(source).hexdigest(),'document':decode_bytes(source)},
-              'profile':{'input':'retained-scent-policy','sha256':hashlib.sha256(policy).hexdigest(),'document':profile},
+              'profile':{'input':'derived-scent-profile','sha256':hashlib.sha256(profile_raw).hexdigest(),'document':profile},
               'request':{'resource_id':selected['id'],'duration':doc['plan']['duration']},
               'plan':doc['plan'],
               'limitations':['Explicit caller literal policy only; not source intensity normalization, execution or measured odor.']}
