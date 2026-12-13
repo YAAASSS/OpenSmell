@@ -39,8 +39,8 @@ The copied SDK-only recipe accepts an explicit graph and TWO caller policies:
 
 ```sh
 python examples/mpegv/prepare_comparison.py source.osmell examples/mpegv/plan-policy.json examples/mpegv/plan-policy-b.json --output-directory comparison
-opensmell run-experiment comparison --software-command-json '["python","-I","-m","opensmell","simulate-device"]' --expected-device-id opensmell-local-simulator-001 --output python-receipt.json
-opensmell run-experiment comparison --software-command-json '["node","examples/lifecycle_adapter/device.cjs"]' --expected-device-id opensmell-node-simulator-001 --output node-receipt.json
+opensmell run-experiment comparison --software-command-json '["python","-I","-m","opensmell","simulate-device"]' --expected-device-id opensmell-local-simulator-001 --action complete --output python-receipt.json
+opensmell run-experiment comparison --software-command-json '["node","examples/lifecycle_adapter/device.cjs"]' --expected-device-id opensmell-node-simulator-001 --action complete --output node-receipt.json
 ```
 
 The authored A/B policies explicitly choose CH0 .25/.75 and .1s on the same
