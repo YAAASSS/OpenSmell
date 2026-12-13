@@ -803,13 +803,15 @@ def _mpegv_command(args):
 
 
 def _scent_plan_command(args):
-    from .experimental.scent_plan import prepare_scent_plan, inspect_scent_plan, extract_scent_plan_source, LIMIT, POLICY_LIMIT
+    from .experimental.scent_plan import prepare_scent_plan, inspect_scent_plan, extract_scent_plan_source, export_scent_plan, LIMIT, POLICY_LIMIT
     def read(path, limit):
         with Path(path).open("rb") as f: return f.read(limit+1)
     try:
         raw=read(args.file,LIMIT)
         if args.command == "prepare-scent-plan":
             result=prepare_scent_plan(raw,read(args.policy,POLICY_LIMIT))
+        elif args.command == "export-scent-plan":
+            result=export_scent_plan(raw)
         elif args.command == "inspect-scent-plan":
             print(json.dumps(inspect_scent_plan(raw),indent=2)); return 0
         else: result=extract_scent_plan_source(raw,args.source)
@@ -999,12 +1001,14 @@ def main(argv: list[str] | None = None) -> int:
     mpeg.add_argument("--output", required=True)
     p=commands.add_parser("prepare-scent-plan",help="Prepare literal caller-policy Scent plan offline; no source intensity/time inference")
     p.add_argument("file"); p.add_argument("--policy",required=True); p.add_argument("--output",required=True)
+    p=commands.add_parser("export-scent-plan",help="Export revalidated Scent policy to normal offline-plan0.1 for frames/sequences/dossiers")
+    p.add_argument("file"); p.add_argument("--output",required=True)
     p=commands.add_parser("inspect-scent-plan",help="Revalidate retained Scent source/policy and plan")
     p.add_argument("file")
     p=commands.add_parser("extract-scent-plan-source",help="Recover exact graph or policy after complete revalidation")
     p.add_argument("file"); p.add_argument("--source",choices=("graph","policy"),default="graph"); p.add_argument("--output",required=True)
     args = parser.parse_args(argv)
-    if args.command in {"prepare-scent-plan","inspect-scent-plan","extract-scent-plan-source"}:
+    if args.command in {"prepare-scent-plan","inspect-scent-plan","extract-scent-plan-source","export-scent-plan"}:
         return _scent_plan_command(args)
     if args.command in {"import-mpegv-scent", "inspect-mpegv-scent", "extract-mpegv-source"}:
         return _mpegv_command(args)

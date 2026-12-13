@@ -25,8 +25,8 @@ def plan_with_profile(
 ) -> RenderingPlan:
     """Map a graph request and validate the plan against supplied capabilities.
 
-    Profile 0.1 supports the existing semantic and perceptual demonstration
-    mappers. No channel meaning or physical effect is inferred from input data.
+    Profile 0.1 supports semantic/perceptual demonstration mappers and the
+    snapshot-backed literal Scent application policy. No channel meaning or physical effect is inferred from input data.
     See Draft RFC-0015 for this experimental configuration envelope.
     """
     if not isinstance(graph, GenericResourceGraph):
@@ -35,6 +35,9 @@ def plan_with_profile(
         raise TypeError("mapping profile must be an object")
     if profile.get("format") != MAPPING_PROFILE_FORMAT or profile.get("version") != "0.1":
         raise ValueError("unsupported mapping profile format/version")
+    if profile.get("mapper") == "scent-literal":
+        from .scent_plan import map_scent_profile
+        return map_scent_profile(graph, request, profile)
     bindings = profile.get("bindings")
     if not isinstance(bindings, list) or not bindings:
         raise ValueError("mapping profile bindings must be a non-empty array")

@@ -433,3 +433,8 @@ command or measured odor, and this is not full MPEG-V conformance.
 
 See SCENT_PLAN.md for installed prepare-scent-plan, exact source/policy recovery
 and separately requested Python/Node software completion. No odor outcome inferred.
+
+## Scent policy comparison dossier
+
+See SCENT_COMPARISON.md for export-scent-plan and the SDK-only A/B/A recipe,
+normal run-experiment, moved source/policy recovery and separate software receipts.

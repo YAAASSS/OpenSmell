@@ -66,3 +66,45 @@ def extract_scent_plan_source(raw,source='graph'):
     _,graph,policy=_validate(raw)
     if source not in ('graph','policy'):raise ValueError('choose graph or policy')
     return graph if source=='graph' else policy
+
+
+def export_scent_plan(raw):
+    """Export existing offline-plan0.1, retaining the complete prepared input.
+
+    This is a new application mapper profile, not a new executor or wire frame.
+    """
+    doc,source,policy=_validate(raw)
+    selected=next(e for e in inspect_mpegv_scent(source)['effects']
+                  if e['source_effect_id']==doc['selection']['effect_id'])
+    profile={'format':'org.opensmell.experimental.mapping-profile','version':'0.1',
+             'mapper':'scent-literal','prepared':_snapshot(raw),
+             'capabilities':decode_bytes(policy)['capabilities']}
+    profile_raw=(json.dumps(profile,ensure_ascii=True,allow_nan=False,indent=2)+'\n').encode()
+    artifact={'format':'org.opensmell.experimental.offline-plan','version':'0.1',
+              'status':'planned','execution':'not_attempted',
+              'capability_basis':'supplied_profile_not_live_device',
+              'source':{'input':'retained-scent-graph','sha256':hashlib.sha256(source).hexdigest(),'document':decode_bytes(source)},
+              'profile':{'input':'derived-scent-profile','sha256':hashlib.sha256(profile_raw).hexdigest(),'document':profile},
+              'request':{'resource_id':selected['id'],'duration':doc['plan']['duration']},
+              'plan':doc['plan'],
+              'limitations':['Explicit caller literal policy only; not source intensity normalization, execution or measured odor.']}
+    from .frame_export import encode_plan_frame
+    encoded=(json.dumps(artifact,ensure_ascii=True,allow_nan=False,indent=2)+'\n').encode()
+    if len(encoded)>8*1048576:raise ValueError('offline export exceeds8MiB')
+    encode_plan_frame(encoded,json.dumps(profile['capabilities'],allow_nan=False).encode())
+    return encoded
+
+
+def map_scent_profile(graph,request,profile):
+    """Revalidate all retained bindings before the normal planning/frame paths."""
+    from .generic_graph import generic_graph_to_dict
+    prepared=_recover(profile.get('prepared'),LIMIT)
+    doc,source,policy=_validate(prepared)
+    p=decode_bytes(policy)
+    if profile.get('capabilities')!=p['capabilities']:raise ValueError('Scent profile capabilities differ from retained policy')
+    if generic_graph_to_dict(graph)!=decode_bytes(source):raise ValueError('Scent source differs from retained graph')
+    selected=next(e for e in inspect_mpegv_scent(source)['effects']
+                  if e['source_effect_id']==doc['selection']['effect_id'])
+    if request.resource_id!=selected['id'] or request.duration!=doc['plan']['duration']:
+        raise ValueError('Scent request selection/duration differs from retained policy')
+    return RenderingPlan([DeviceCommand(**c) for c in doc['plan']['commands']],doc['plan']['duration'])

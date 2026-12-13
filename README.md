@@ -1952,6 +1952,13 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Run a retained Scent policy comparison
+
+Use `opensmell export-scent-plan` to connect a prepared Scent policy to the existing
+frame, sequence and experiment dossier entries. The [comparison recipe](docs/scent-comparison.md)
+retains two explicit policies on one source and verifies A/B/A software receipts
+with the Python/Node reference endpoints. No measurement or odor result is inferred.
+
 ### Plan an explicitly configured Scent application
 
 The installed [Scent planning bridge](docs/scent-planning.md) retains an imported
