@@ -43,7 +43,7 @@ def verify(kit,python,output,run):
  graph.unlink();(output/'stop-a.json').unlink();(output/'stop-b.json').unlink()
  for label,cmd,device in [('python',[str(python),'-I','-m','opensmell','simulate-device'],'opensmell-local-simulator-001'),('node',['node',str(kit/'software/device.cjs')],'opensmell-node-simulator-001')]:
   receipt=output/(label+'-dossier.json')
-  args=[python,'-I','-m','opensmell','run-experiment',dossier,'--software-command-json',json.dumps(cmd),'--expected-device-id',device,'--output',receipt]
+  args=[python,'-I','-m','opensmell','run-experiment',dossier,'--software-command-json',json.dumps(cmd),'--expected-device-id',device,'--action','complete','--output',receipt]
   run(args);report=json.loads(receipt.read_bytes());assert report['status']=='completed'
   steps=report['sequence']['steps'];assert [s['state'] for s in steps]==['completed']*3
   assert [s['plan']['commands'][0]['intensity'] for s in steps]==[.25,.75,.25]
@@ -56,5 +56,5 @@ def verify(kit,python,output,run):
  run([python,'-I','-m','opensmell','run-sequence',dossier/'plan-001.json',dossier/'plan-002.json','--software-command-json',command,'--expected-device-id','opensmell-local-simulator-001','--output',output/'sequence.json'])
  changed=json.loads((dossier/'plan-002.json').read_bytes());changed['plan']['commands'][0]['intensity']=.8;(dossier/'plan-002.json').write_text(json.dumps(changed))
  # Loader refuses before the lazy command can be started (even a nonexistent one).
- run([python,'-I','-m','opensmell','run-experiment',dossier,'--software-command-json','["must-not-launch"]','--expected-device-id','opensmell-local-simulator-001','--output',output/'refused-dossier.json'],expected=1)
+ run([python,'-I','-m','opensmell','run-experiment',dossier,'--software-command-json','["must-not-launch"]','--expected-device-id','opensmell-local-simulator-001','--action','complete','--output',output/'refused-dossier.json'],expected=1)
  return {'passed':True,'python_node_same_plan_completed':True,'moved_exact_sources':True,'stale_collision_refused':True,'physical_validation':False}
