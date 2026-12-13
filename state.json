@@ -11,7 +11,7 @@
     "branch": "feature/scent-application-plan-20261213",
     "commit": "e3bc2b636bad7e37c80758ead8a631ab6fd2e2ef",
     "pr": 82,
-    "action": "Head18/18 green and merged; verify exact main tree and clean rebuilt-main installed kit, handoff.",
+    "action": "Merged #82; clean main ZIP/full extracted installed proof passed, archive682804cf7e8c90c47033ff4d803a245f0124aab12a213c0835ae2bb0a7d5b500. Finish main CI, save Work handoff, release.",
     "merged_main": "a8a3e681e1450542530e6c7cd2be0ee2ee4e51a5"
   },
   "last_result": {
@@ -1039,6 +1039,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-plan-1797138330480-190f005fad705-1797139151673-14448558eec638"
+    "revision": "scent-plan-1797138330480-190f005fad705-1797139243287-c126885d47509"
   }
 }
