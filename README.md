@@ -1952,6 +1952,14 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Plan an explicitly configured Scent application
+
+The installed [Scent planning bridge](docs/scent-planning.md) retains an imported
+source and a literal application policy, with explicit effect/URI/source binding
+and capability checks. Use `opensmell prepare-scent-plan`; included Python/Node
+examples demonstrate separately observed software completion. No source intensity,
+timing or chemical/perceptual equivalence is inferred.
+
 ### Import a retained MPEG-V2010 Scent description
 
 The installed [bounded Scent importer](docs/mpegv-scent.md) selects explicit flat,

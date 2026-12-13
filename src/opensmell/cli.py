@@ -802,6 +802,25 @@ def _mpegv_command(args):
     return 0
 
 
+def _scent_plan_command(args):
+    from .experimental.scent_plan import prepare_scent_plan, inspect_scent_plan, extract_scent_plan_source, LIMIT, POLICY_LIMIT
+    def read(path, limit):
+        with Path(path).open("rb") as f: return f.read(limit+1)
+    try:
+        raw=read(args.file,LIMIT)
+        if args.command == "prepare-scent-plan":
+            result=prepare_scent_plan(raw,read(args.policy,POLICY_LIMIT))
+        elif args.command == "inspect-scent-plan":
+            print(json.dumps(inspect_scent_plan(raw),indent=2)); return 0
+        else: result=extract_scent_plan_source(raw,args.source)
+        with Path(args.output).open("xb") as f: f.write(result)
+    except OSError as error:
+        print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr); return 2
+    except (OpenSmellError,ValueError,TypeError,KeyError,RecursionError,OverflowError) as error:
+        print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr); return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="opensmell",
@@ -978,7 +997,15 @@ def main(argv: list[str] | None = None) -> int:
     mpeg.add_argument("file")
     mpeg.add_argument("--source", choices=("xml", "declaration"), default="xml")
     mpeg.add_argument("--output", required=True)
+    p=commands.add_parser("prepare-scent-plan",help="Prepare literal caller-policy Scent plan offline; no source intensity/time inference")
+    p.add_argument("file"); p.add_argument("--policy",required=True); p.add_argument("--output",required=True)
+    p=commands.add_parser("inspect-scent-plan",help="Revalidate retained Scent source/policy and plan")
+    p.add_argument("file")
+    p=commands.add_parser("extract-scent-plan-source",help="Recover exact graph or policy after complete revalidation")
+    p.add_argument("file"); p.add_argument("--source",choices=("graph","policy"),default="graph"); p.add_argument("--output",required=True)
     args = parser.parse_args(argv)
+    if args.command in {"prepare-scent-plan","inspect-scent-plan","extract-scent-plan-source"}:
+        return _scent_plan_command(args)
     if args.command in {"import-mpegv-scent", "inspect-mpegv-scent", "extract-mpegv-source"}:
         return _mpegv_command(args)
     if args.command in {"init-mixture-workspace", "prepare-mixture-workspace"}:
