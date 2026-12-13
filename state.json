@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-13T05:05:30.480Z",
     "expires_at": "2026-12-13T09:05:30.480Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feature/scent-application-plan-20261213",
+    "commit": "d89c5ad4e68ef974069599fe0ddbecb007687b3d",
+    "pr": 82,
+    "action": "Complete local full proof and exact-head CI; review/merge, rebuild main kit, handoff"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-12T18:00",
@@ -1033,6 +1038,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-plan-1797138330480-190f005fad705-1797138330481-e48713c007c388"
+    "revision": "scent-plan-1797138330480-190f005fad705-1797138644933-93a0b496c675b8"
   }
 }
