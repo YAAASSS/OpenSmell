@@ -48,8 +48,8 @@ recovery and revalidation remain self-contained. Hashes are not authentication.
 
 ## Independent installed Node consumer
 
-Install the kit's locally packed `@opensmell/lifecycle-client` as described in
-JAVASCRIPT_LIFECYCLE.md. Export `view.json` with the installed inspection command
+Install the kit's locally packed `@opensmell/lifecycle-client` with
+`npm install --offline --ignore-scripts --no-audit --no-fund packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz`. Export `view.json` with the installed inspection command
 above; the Node example receives this explicit view, not an unvalidated source
 projection. It does NOT revalidate the Python application policy. With the
 installed SDK available to `python`, explicitly select its software endpoint:
