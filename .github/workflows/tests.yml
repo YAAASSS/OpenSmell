@@ -220,7 +220,7 @@ jobs:
         run: node tools/verify_generic_resource_graph_conformance.js
 
       - name: Verify retained untimed MPEG-V2010 Scent import and opaque Node transfer
-        run: python -m pytest tests/test_mpegv.py -q
+        run: python -m pytest tests/test_mpegv.py tests/test_scent_plan.py -q
       - name: Verify authored mixture opaque Python/Node exchange
         run: python -m pytest tests/test_mixture.py tests/test_mixture_observation.py tests/test_mixture_starter.py -q
       - name: Verify RFC-0008 generic graph interoperability in JavaScript

@@ -5,6 +5,21 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Explicit retained Scent application planning — 2026-12-13
+
+#81 is closed with final main10/10 success. This slice connects the historical
+source exchange to ordinary offline RenderingPlan/capability checks through a
+caller-owned literal policy. Exact source+policy retained; selected effect/URI/SHA
+must match, inactive effects refuse, no XML intensity/time/vocabulary inference.
+Normal installed CLI/API and kit Python/Node software examples provide the entry.
+Exit: actual installed wheel/npm outside checkout, moved exact recovery, identical
+plans and separately observed software completion; stale/missing/capability and
+collision refusals. Close this single-effect bridge after proof; no catalogue of
+mapping or timing variants. Next assess a reproducible developer-owned experiment
+using this bridge and existing retained execution receipts, without treating a
+software completion as a measured odor. Physical/adoption remain NOT RUN.
+See [Scent application planning](scent-planning.md).
+
 ## Retained MPEG-V2010 untimed Scent import — 2026-12-12 evening
 
 Starter #80 is closed with final main10/10 success. The next whole-kit external

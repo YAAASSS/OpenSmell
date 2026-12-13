@@ -428,3 +428,8 @@ With the wheel installed, run
 MPEGV_SCENT.md explains the narrow2010 flat/untimed profile, full XML recovery,
 optional opaque Node exchange and refusals. The effect is intent, not a device
 command or measured odor, and this is not full MPEG-V conformance.
+
+## Explicit Scent application plan
+
+See SCENT_PLAN.md for installed prepare-scent-plan, exact source/policy recovery
+and separately requested Python/Node software completion. No odor outcome inferred.
