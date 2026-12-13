@@ -11,7 +11,7 @@
     "branch": "feature/scent-sequence-20261213",
     "commit": "7d774fcc60a4f0436afc1ce4a88b9bb941b411fe",
     "pr": 83,
-    "action": "Final head20/20 passed and merged; verify exact main tree and clean rebuilt-main installed kit, handoff.",
+    "action": "Merged #83, final head20/20; clean-main ZIP/full extracted installed A/B/A+Stop proof passed, archive35b10758e4c9df76432b81a494ec954c0a46836e843c66099f0ec8a026d811fb. Finish main CI, save Work, release.",
     "merged_main": "ead8205110b93b38edbaf47ce29cd2b03b40f1c6"
   },
   "last_result": {
@@ -990,6 +990,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-sequence-1797181530565-bfd0f177e78dd8-1797182607659-a582736c2e21a8"
+    "revision": "scent-sequence-1797181530565-bfd0f177e78dd8-1797182746068-9c4fd9cccea26"
   }
 }
