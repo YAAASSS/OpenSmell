@@ -9,9 +9,9 @@
   },
   "open_work": {
     "branch": "feature/scent-sequence-20261213",
-    "commit": "f87d8fc7e36ec379eb10628a5e59b0959c1a8037",
+    "commit": "5e2af3eb217f44f7b138e6225c7c90c266724426",
     "pr": 83,
-    "action": "Complete local full/installed kit proof, final-head CI, review/merge, clean main kit proof and handoff"
+    "action": "Final examples select explicit complete; rerun installed kit, final full suite and exact-head CI before merge/main proof."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -989,6 +989,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-sequence-1797181530565-bfd0f177e78dd8-1797181876027-236098b7c5d5b"
+    "revision": "scent-sequence-1797181530565-bfd0f177e78dd8-1797181938034-a686d4d1f223c8"
   }
 }
