@@ -35,6 +35,9 @@ def plan_with_profile(
         raise TypeError("mapping profile must be an object")
     if profile.get("format") != MAPPING_PROFILE_FORMAT or profile.get("version") != "0.1":
         raise ValueError("unsupported mapping profile format/version")
+    if profile.get("mapper") == "scent-literal":
+        from .scent_plan import map_scent_profile
+        return map_scent_profile(graph, request, profile)
     bindings = profile.get("bindings")
     if not isinstance(bindings, list) or not bindings:
         raise ValueError("mapping profile bindings must be a non-empty array")

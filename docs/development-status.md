@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Scent policy in normal offline sequences and dossiers — 2026-12-13 evening
+
+#82 is closed with final main10/10. Export the retained Scent plan to ordinary
+offline-plan0.1 with a snapshot-backed scent-literal mapping profile; existing
+planner/frame/sequence/dossier paths revalidate every source/policy/request binding.
+Copied SDK-only A/B/A recipe composes existing prepared-experiment0.2, not a new
+executor. Normal installed CLI and kit prove moved exact sources, Python/Node
+software endpoint receipts, Stop/unattempted tail, lost reply and stale preflight.
+Exit: actual wheel/ZIP outside checkout, both endpoint completions and distinct
+IDs, exact policy recovery, no transport on invalid final step, existing gates.
+Close this integration after proof. Next evaluate one reproducible developer
+experiment spanning this source/plan/dossier and supplied retained observations,
+without inventing measurements or more importer variants. Independent JavaScript
+Core dossier mapper does not support Scent yet; do not imply it does. No physical,
+olfactory or independent adoption evidence. See [normal entry](scent-comparison.md).
+
 ## Explicit retained Scent application planning — 2026-12-13
 
 #81 is closed with final main10/10 success. This slice connects the historical
