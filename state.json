@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-14T05:05:47.430Z",
     "expires_at": "2026-12-14T09:05:47.430Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "feature/scent-analysis-workspace-20261214",
+    "commit": "0e130d4363d75e0992de8e46ace1f868f39117c6",
+    "pr": 84,
+    "action": "Complete local full suite and extracted installed workspace/analysis proof; exact-head CI, review/merge, clean main kit proof and Monday handoff"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-13T18:00",
@@ -1071,6 +1076,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-analysis-1797224747430-2ca0549766d1c-1797224747430-f414cd5f56723"
+    "revision": "scent-analysis-1797224747430-2ca0549766d1c-1797225165608-905179936fb69"
   }
 }
