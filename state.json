@@ -11,7 +11,7 @@
     "branch": "feature/scent-analysis-workspace-20261214",
     "commit": "0e130d4363d75e0992de8e46ace1f868f39117c6",
     "pr": 84,
-    "action": "Final head20/20 passed and merged; verify exact main tree and clean rebuilt-main installed workspace/analysis proof, Monday handoff.",
+    "action": "Merged #84, final head20/20; clean-main ZIP/full extracted installed workspace/analysis proof passed, archive17b563204cb32c42938bc5affdfdeea6cfc56756d7582db934bff85d4e29427c. Finish main CI, save Monday Work, release.",
     "merged_main": "0ca4f4993b976ea10e539adabf1a08c24f6c298e"
   },
   "last_result": {
@@ -1077,6 +1077,6 @@
   "last_weekly_review_brussels_date": "2026-12-07",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "scent-analysis-1797224747430-2ca0549766d1c-1797225543222-ac8c1224c9284"
+    "revision": "scent-analysis-1797224747430-2ca0549766d1c-1797225659012-caf2582d730b68"
   }
 }
