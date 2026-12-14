@@ -1952,6 +1952,13 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Analyze a retained Scent comparison with supplied observations
+
+The [persistent workspace recipe](docs/scent-workspace.md) retains five explicit
+source/policy/Observation/binding inputs, keeps software execution separate, and
+uses installed analyze-experiment for moved passive reanalysis. Unknown receipt
+states, zero and missing/null units stay visible; no measurement is generated.
+
 ### Run a retained Scent policy comparison
 
 Use `opensmell export-scent-plan` to connect a prepared Scent policy to the existing

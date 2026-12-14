@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Persistent Scent/Observation analysis workspace — 2026-12-14
+
+#83 is closed with final main10/10. Existing analyze-experiment composes with the
+Scent dossier, so this slice adds a copied SDK-only passive workspace recipe,
+not a new analysis API/format. Five explicit source/policy/Observation/binding
+inputs retained exactly; normal run-experiment stays separate, and reanalysis
+recompiles source/policies before invoking existing analysis. Wholly authored
+fixtures are labeled; caller replacements keep their own provenance. Unknown,
+stopped and unattempted receipt states remain beside supplied values, not new
+measurements. Exit: installed/extracted outside checkout, normal analysis CLI,
+Python/Node endpoint CSV equality, moved equal reanalysis, exact sources, ambiguous
+one-use joins, stale/collision refusal and partial Stop/loss. Close this first
+end-to-end Scent experiment after proof; no mapper/onboarding variants by default.
+Next choose a whole-kit adoption or independent integration gap from evidence;
+physical/olfactory and independent adoption remain unobserved by this work.
+See [normal entry](scent-workspace.md).
+
 ## Scent policy in normal offline sequences and dossiers — 2026-12-13 evening
 
 #82 is closed with final main10/10. Export the retained Scent plan to ordinary

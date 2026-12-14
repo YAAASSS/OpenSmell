@@ -1,0 +1,175 @@
+{
+  "format": "org.opensmell.experimental.generic-resource-graph",
+  "version": "0.1",
+  "resources": [
+    {
+      "type": "stimulus",
+      "id": "authored-unspecified-stimulus",
+      "conditions": [],
+      "note": "Wholly authored software fixture; no presentation or chemical source asserted"
+    },
+    {
+      "type": "observation",
+      "id": "authored-observation-a1",
+      "stimulus": {
+        "resource_id": "authored-unspecified-stimulus"
+      },
+      "results": [
+        {
+          "scheme": {
+            "id": "org.opensmell.perceptual.measurements",
+            "version": "0.1"
+          },
+          "data": {
+            "measurements": [
+              {
+                "property": "authored-zero",
+                "value": 0,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": "example-rating"
+              },
+              {
+                "property": "authored-missing-unit",
+                "value": 3,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                }
+              },
+              {
+                "property": "authored-null-unit",
+                "value": 4,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": null
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "source": "Wholly authored software test values, NOT measured, acquired or elicited by any execution"
+      },
+      "context": {
+        "unknown_count": 1180591620717411303424,
+        "condition": "caller authored fixture"
+      }
+    },
+    {
+      "type": "observation",
+      "id": "authored-observation-b",
+      "stimulus": {
+        "resource_id": "authored-unspecified-stimulus"
+      },
+      "results": [
+        {
+          "scheme": {
+            "id": "org.opensmell.perceptual.measurements",
+            "version": "0.1"
+          },
+          "data": {
+            "measurements": [
+              {
+                "property": "authored-zero",
+                "value": 0,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": "example-rating"
+              },
+              {
+                "property": "authored-missing-unit",
+                "value": 3,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                }
+              },
+              {
+                "property": "authored-null-unit",
+                "value": 4,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": null
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "source": "Wholly authored software test values, NOT measured, acquired or elicited by any execution"
+      },
+      "context": {
+        "unknown_count": 1180591620717411303424,
+        "condition": "caller authored fixture"
+      }
+    },
+    {
+      "type": "observation",
+      "id": "authored-observation-a2",
+      "stimulus": {
+        "resource_id": "authored-unspecified-stimulus"
+      },
+      "results": [
+        {
+          "scheme": {
+            "id": "org.opensmell.perceptual.measurements",
+            "version": "0.1"
+          },
+          "data": {
+            "measurements": [
+              {
+                "property": "authored-zero",
+                "value": 0,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": "example-rating"
+              },
+              {
+                "property": "authored-missing-unit",
+                "value": 3,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                }
+              },
+              {
+                "property": "authored-null-unit",
+                "value": 4,
+                "scale": {
+                  "min": 0,
+                  "max": 10
+                },
+                "unit": null
+              }
+            ]
+          }
+        }
+      ],
+      "provenance": {
+        "source": "Wholly authored software test values, NOT measured, acquired or elicited by any execution"
+      },
+      "context": {
+        "unknown_count": 1180591620717411303424,
+        "condition": "caller authored fixture"
+      }
+    }
+  ],
+  "provenance": "Wholly authored illustration; no measured odor, participant or device",
+  "future": {
+    "keep": [
+      null,
+      1180591620717411303424
+    ]
+  }
+}
