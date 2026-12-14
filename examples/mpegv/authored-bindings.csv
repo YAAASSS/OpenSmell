@@ -1,0 +1,4 @@
+trial_id,observation_id,caller_note
+a1,authored-observation-a1,"explicit, authored"
+b,authored-observation-b,authored
+a2,authored-observation-a2,authored

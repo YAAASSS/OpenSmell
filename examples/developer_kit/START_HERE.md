@@ -438,3 +438,9 @@ and separately requested Python/Node software completion. No odor outcome inferr
 
 See SCENT_COMPARISON.md for export-scent-plan and the SDK-only A/B/A recipe,
 normal run-experiment, moved source/policy recovery and separate software receipts.
+
+## Supplied observations for a Scent comparison
+
+See SCENT_WORKSPACE.md and scent_workspace.py for passive preparation, separately
+supplied receipts and moved reanalysis with exact caller inputs. Included values
+are wholly authored software fixtures, not measurements elicited by execution.

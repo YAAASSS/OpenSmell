@@ -154,6 +154,8 @@ def main():
         verify_workspace(kit,python,work/'comparison-workspace',run)
         from .mixture_workspace_proof import verify as verify_mixture_workspace
         verify_mixture_workspace(kit, python, work/'mixture-workspace', run)
+        from .scent_workspace_proof import verify as verify_scent_workspace
+        verify_scent_workspace(kit,python,work/'scent-observation-workspace',run)
         from .scent_plan_kit_proof import verify as verify_scent_plan
         verify_scent_plan(kit,python,work/'scent-plan-proof',run)
         from .mpegv_kit_proof import verify as verify_mpegv

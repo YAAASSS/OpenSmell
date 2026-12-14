@@ -21,6 +21,10 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "SCENT_WORKSPACE.md": "docs/scent-workspace.md",
+    "scent_workspace.py": "examples/mpegv/scent_workspace.py",
+    "data/authored-scent-observations.osmell": "examples/mpegv/authored-observations.osmell",
+    "data/authored-scent-bindings.csv": "examples/mpegv/authored-bindings.csv",
     "SCENT_COMPARISON.md": "docs/scent-comparison.md",
     "prepare_scent_comparison.py": "examples/mpegv/prepare_comparison.py",
     "data/scent-plan-policy-b.json": "examples/mpegv/plan-policy-b.json",
