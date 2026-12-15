@@ -42,6 +42,20 @@ limits. In its commands, use the kit paths above and `profiles/perceptual.json`
 in place of `offline_perceptual_profile.json`. `try_kit.py` retains its categorical
 cohort contract; it does not guess the kind of scientific input.
 
+## Recover an experiment from its complete analysis JSON
+
+After receiving an existing trial-analysis0.1 JSON, the installed Python SDK can
+restore the original dossier, receipt, observations and bindings into a NEW path:
+
+```sh
+opensmell restore-analysis received-analysis.json --output-directory restored
+```
+
+Follow `ANALYSIS_RESTORE.md` and the generated README for passive reanalysis.
+All original plan snapshots are required. No command is replayed; partial/unknown
+receipt states remain separate from supplied data. CSV alone cannot recover the
+originals. The same entry supports ordinary and per-trial Scent dossiers.
+
 ## Import selected electronic sensor records without rendering
 
 SENSOR_IMPORT.md adds a separate passive installed SDK path with the authored

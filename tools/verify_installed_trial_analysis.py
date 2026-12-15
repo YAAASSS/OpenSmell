@@ -114,6 +114,12 @@ with open(sys.argv[2],'x') as out:json.dump(r,out)
         stale=work/'stale.json';stale.write_text(json.dumps(bad))
         cli('analyze-experiment',moved,'--report',stale,'--observations',observations,'--bindings',bindings,'--output-directory',output/'stale',code=1)
         assert not (output/'stale').exists()
+        from .analysis_restore_proof import capture,verify as verify_restore
+        cases={name:capture(output/name,moved) for name in ('joined','uncertain','ambiguous')}
+        shutil.rmtree(moved);observations.unlink();bindings.unlink();report.unlink();uncertain.unlink()
+        for name in ('joined','uncertain','ambiguous'):shutil.rmtree(output/name)
+        def restore_run(command,expected=0):return run(command,expected)
+        proof['analysis_only_recovery']=verify_restore(python,output/'analysis-only-recovery',cases,restore_run)
         proof.update(result='passed',measurement_counts=[4,2,0],pandas_consumer=True,
               ambiguous_without_double_count=True,uncertain_state_preserved=True,stale_before_output=True,
               collision_preserved=True,exact_inputs_preserved=True,execution='not_attempted_for_analysis')

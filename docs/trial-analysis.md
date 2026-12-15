@@ -91,6 +91,14 @@ rows = pd.read_csv("new-analysis/measurements.csv", dtype="string", keep_default
 # Select explicit property/unit/scale groups before any caller-chosen conversion.
 ```
 
+## Recover without the original dossier
+
+Keep the complete analysis.json: installed `opensmell restore-analysis FILE
+--output-directory NEW` recovers exact retained dossier/source/plan/receipt bytes
+and passively recomputes the analysis. Original step plan snapshots are required;
+missing originals refuse rather than being regenerated. See the
+[recovery entry and limits](https://github.com/YAAASSS/OpenSmell/blob/main/docs/analysis-restore.md).
+
 ## SDK
 
 ```python

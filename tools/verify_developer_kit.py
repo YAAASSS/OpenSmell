@@ -155,7 +155,7 @@ def main():
         from .mixture_workspace_proof import verify as verify_mixture_workspace
         verify_mixture_workspace(kit, python, work/'mixture-workspace', run)
         from .scent_workspace_proof import verify as verify_scent_workspace
-        verify_scent_workspace(kit,python,work/'scent-observation-workspace',run)
+        scent_proof = verify_scent_workspace(kit,python,work/'scent-observation-workspace',run)
         from .scent_plan_kit_proof import verify as verify_scent_plan
         verify_scent_plan(kit,python,work/'scent-plan-proof',run)
         from .mpegv_kit_proof import verify as verify_mpegv
@@ -291,7 +291,7 @@ def main():
                           "perceptual_entry": "installed CSV/JS/plan from included files; missing versus zero preserved",
                           "caller_graphs": "both origins, changed profiles, passive plans/refusals and explicit both-client/endpoints",
                           "sequence_entry": "two distinct plans completed and cooperative SDK Stop on both software references",
-                          "offline_installation": args.offline, "sensor_import": sensor_proof, "physical_validation": False}))
+                          "analysis_only_recovery": scent_proof["analysis_only_recovery"], "offline_installation": args.offline, "sensor_import": sensor_proof, "physical_validation": False}))
 
 
 if __name__ == "__main__":
