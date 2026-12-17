@@ -102,3 +102,30 @@ These are repository-maintained software observations with declared synthetic or
 authored data. Ordinary proof environments inherit dependencies; the existing
 optional offline kit target remains separate. No outside adoption, physical run
 or olfactory measurement is demonstrated.
+
+## Separate new software trial with the installed Node client
+
+For a restored Core quantitative dossier supported by the independent Node
+consumer, first passively inspect/reanalyze as above. Then, only when you choose
+a NEW software trial, explicitly select a trusted software endpoint:
+
+```sh
+node node_modules/@opensmell/graph-reader/experiment-cli.cjs restored/dossier \
+  --software-command-json '["node","software/device.cjs"]' \
+  --expected-device-id opensmell-node-simulator-001 --output new-software-receipt.json
+```
+
+Run from the extracted kit root with its two local npm packages installed.
+The client independently revalidates the restored original dossier/plans and
+assigns fresh request IDs; the original receipt and analysis remain untouched.
+This command is a separate new execution, never part of restoration. Existing
+historical Observations are not measurements of this new run. Unsupported Scent
+or ordinary graph-only dossiers still refuse in the independent Node mapper;
+Python restoration support does not broaden Node planning support.
+
+The existing installed Node and native kit proof gates exercise this normal CLI
+on a recovered Core comparison: unchanged plan snapshots and dossier context,
+fresh IDs, a separate completed receipt and byte-identical prior analysis.
+Native-kit execution uses only the compiled actual sketch's host harness with
+mock GPIO/time, explicitly selected by the verifier. It is not a board operation
+or physical/olfactory validation.

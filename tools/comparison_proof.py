@@ -101,7 +101,7 @@ const {LifecycleClient,ProcessTransport}=require('@opensmell/lifecycle-client');
         run([*cli,'comparison-stale-'+name,'--software-command-json',spy_command,'--expected-device-id',identity,'--output',output/(name+'.json')],expected=1,environment=node_env)
         assert not (output/(name+'.json')).exists()
     assert not spy.exists() and (output/'complete.json').read_bytes()==original
-    analysis=verify_analysis(kit,python,output,raw,observations,run)
+    analysis=verify_analysis(kit,python,output,raw,observations,run,software_command=command,expected_device_id=identity)
     result={'analysis':analysis,'result':'passed','physical_validation':False,'plans_CH0':[.26,.8,.26],
             'installed_python_cli_and_sdk':True,'python_execution_same_dossier':True,'installed_node_no_python_on_path':True,
             'exact_two_observation_sources':True,'opaque_large_integer_retained':True,
