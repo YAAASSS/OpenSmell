@@ -1952,6 +1952,14 @@ the latest send: source/provenance, mapping, plan, observed exchanges and last
 execution state. Export before another send or server shutdown. These are client
 records, not measured olfactory results. See the [evidence guide](apps/local_demo/README.md#inspect-and-export-one-execution).
 
+### Recover an experiment from its complete analysis
+
+Use `opensmell restore-analysis received-analysis.json --output-directory restored`
+to recover exact original dossier/source/plan/receipt bytes and recompute the
+analysis without the original paths. The [passive recovery guide](docs/analysis-restore.md)
+covers ordinary and per-trial dossiers, incomplete receipts and refusal when
+original plans are missing. Restoration never replays a command or creates data.
+
 ### Analyze a retained Scent comparison with supplied observations
 
 The [persistent workspace recipe](docs/scent-workspace.md) retains five explicit

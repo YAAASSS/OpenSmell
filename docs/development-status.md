@@ -5,6 +5,27 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Analysis-only dossier recovery — 2026-12-15
+
+The complete Scent workspace slice is closed (#84); this adoption/recovery slice
+serves all currently supported prepared dossier families rather than extending
+that mapper. Installed restore-analysis takes only existing trial-analysis0.1,
+recovers exact original files from retained snapshots and recomputes the known
+analysis before exclusive output. It does not regenerate missing original plans,
+replay receipts or infer measurements. Existing Python/Node application report
+schemas remain distinct; unknown outer analysis fields survive in the source.
+Exit: actual wheel/ZIP outside checkout; original0.1/0.2 dossier and input removal;
+byte-identical files/CSVs and normal passive reanalysis; actual installed Node
+consumer receipts, partial/Stop/unknown/ambiguous joins, collision/stale/missing
+plan refusal and no process/socket from restoration. See [normal entry](analysis-restore.md).
+Close this recovery slice after proof; no archive variants or recovery UI by default.
+Next evaluate one bounded hardware-readiness result: reconcile the documented
+ESP32 manual bench capabilities/wiring/firmware entry with a reproducible compile
+and software transcript, implementing only a demonstrated integration gap.
+Physical/olfactory and independent adoption remain unobserved, not prerequisites
+for further independent SDK/data work. SDK/format and data provenance contracts
+remain unchanged; existing scientific examples stay independently runnable.
+
 ## Persistent Scent/Observation analysis workspace — 2026-12-14
 
 #83 is closed with final main10/10. Existing analyze-experiment composes with the

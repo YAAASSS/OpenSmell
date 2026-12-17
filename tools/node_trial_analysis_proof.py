@@ -69,5 +69,12 @@ assert r['status']=='partial'
             'passive_no_process':True,'stale_no_output':True,'collision_preserves_output':True,
             'scope':'Separately supplied synthetic historical observations; receipts generate no measurements'}
     (output/'analysis-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    from .analysis_restore_proof import capture,verify as verify_restore
+    # Actual independent installed Node receipts, including stopped/unknown/tail.
+    # The original comparison dossier is kept for the separate later native proof.
+    cases={name:capture(output/('analysis-'+name),kit/('comparison-live' if name=='live' else 'comparison moved'))
+           for name in ('python','node','stop','lose','refuse','live')}
+    result['analysis_only_recovery']=verify_restore(python,output/'analysis-only-recovery',cases,run)
+    (output/'analysis-result.json').write_text(json.dumps(result,indent=2)+'\n')
     graph.unlink();bindings.unlink()
     return result

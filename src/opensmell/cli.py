@@ -279,6 +279,19 @@ def _observation_core_command(args):
         print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr); return 1
 
 
+def _restore_analysis_command(args):
+    from .experimental.analysis_restore import restore_analysis, MAX_BYTES
+    import csv
+    try:
+        with Path(args.file).open("rb") as source:
+            raw=source.read(MAX_BYTES+1)
+        print(json.dumps(restore_analysis(raw,args.output_directory),allow_nan=False)); return 0
+    except OSError as error:
+        print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr); return 2
+    except (OpenSmellError,ValueError,TypeError,KeyError,RecursionError,OverflowError,csv.Error) as error:
+        print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr); return 1
+
+
 def _analyze_experiment_command(args):
     from .experimental.trial_analysis import analyze_experiment, write_analysis_directory
     from .experimental.trial_analysis import MAX_REPORT_BYTES, MAX_OBSERVATION_BYTES, MAX_BINDING_BYTES
@@ -939,6 +952,9 @@ def main(argv: list[str] | None = None) -> int:
     observation_source = commands.add_parser("extract-observation-source", help="Recover exact original graph from a consistent selected observation Core export")
     observation_source.add_argument("file", help="Exported Core file or stdin (-); max4MiB")
     observation_source.add_argument("--output", help="New graph file; stdout when omitted")
+    restore = commands.add_parser("restore-analysis",help="Recover exact retained experiment inputs/plans and passively recompute analysis; never replay")
+    restore.add_argument("file",help="Existing trial-analysis0.1 JSON; max256MiB")
+    restore.add_argument("--output-directory",required=True,help="New restored dossier/sources/analysis folder; never overwrite")
     analysis = commands.add_parser("analyze-experiment", help="Passively join explicit observation IDs to a prepared dossier's execution receipts")
     analysis.add_argument("directory", help="Selected prepared-experiment directory")
     analysis.add_argument("--report", required=True, help="Retained run-experiment receipt report; max64MiB")
@@ -1033,6 +1049,8 @@ def main(argv: list[str] | None = None) -> int:
         return _prepare_experiment_command(args)
     if args.command in {"export-observation-core", "extract-observation-source"}:
         return _observation_core_command(args)
+    if args.command == "restore-analysis":
+        return _restore_analysis_command(args)
     if args.command == "analyze-experiment":
         return _analyze_experiment_command(args)
     if args.command == "run-experiment":

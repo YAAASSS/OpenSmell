@@ -61,4 +61,14 @@ def verify(kit,python,output,run):
  stopped=json.loads((output/'stop-analysis/analysis.json').read_bytes())
  assert [t['receipt_state'] for t in stopped['tables']['trials']]==['stopped','not_attempted','not_attempted']
  assert len(stopped['tables']['measurements'])==9
- return {'passed':True,'normal_installed_analyze_experiment':True,'moved_reanalysis_equal':True,'python_node_measurement_csv_equal':True,'exact_caller_sources':True,'caller_not_relabeled':True,'stop_values_separate':True,'stale_collision_refused':True,'physical_validation':False}
+ from .analysis_restore_proof import capture,verify as verify_restore
+ cases={label:capture(path,workspace/'dossier') for label,path in analyses.items()}
+ cases['stop']=capture(output/'stop-analysis',stop_workspace/'dossier')
+ # Only analysis bytes and independent expected-file bytes remain in memory.
+ # Remove all original source workspaces, reports and analyses before recovery.
+ for path in list(output.iterdir()):
+  if path.is_dir():shutil.rmtree(path)
+  else:path.unlink()
+ restored=verify_restore(python,output/'analysis-only-recovery',cases,run)
+ assert all(v['dossier_version']=='0.2' for v in restored['cases'].values())
+ return {'passed':True,'analysis_only_recovery':restored,'normal_installed_analyze_experiment':True,'moved_reanalysis_equal':True,'python_node_measurement_csv_equal':True,'exact_caller_sources':True,'caller_not_relabeled':True,'stop_values_separate':True,'stale_collision_refused':True,'physical_validation':False}
