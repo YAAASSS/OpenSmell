@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 
-def verify(kit, python, output, observations_raw, observation_ids, run):
+def verify(kit, python, output, observations_raw, observation_ids, run, *, software_command, expected_device_id):
     graph=kit/'analysis-observations.osmell';graph.write_bytes(observations_raw)
     bindings=kit/'analysis-bindings.csv'
     binding_raw=('trial_id,observation_id,caller_note\r\nfirst,'+observation_ids[0]+',historical-source-A\r\nsecond,'+observation_ids[1]+',historical-source-B\r\n').encode()
@@ -75,6 +75,25 @@ assert r['status']=='partial'
     cases={name:capture(output/('analysis-'+name),kit/('comparison-live' if name=='live' else 'comparison moved'))
            for name in ('python','node','stop','lose','refuse','live')}
     result['analysis_only_recovery']=verify_restore(python,output/'analysis-only-recovery',cases,run)
+    (output/'analysis-result.json').write_text(json.dumps(result,indent=2)+'\n')
+    # Explicit NEW software run, separate from passive restoration and original
+    # historical observations. Transport comes from the caller, never the file.
+    recovered=output/'analysis-only-recovery/node-restored'
+    original=(recovered/'analysis-source.json').read_bytes()
+    fresh=output/'restored-new-run.json'
+    run(['node',kit/'node_modules/@opensmell/graph-reader/experiment-cli.cjs',
+         recovered/'dossier','--software-command-json',json.dumps(software_command),
+         '--expected-device-id',expected_device_id,'--output',fresh])
+    report=json.loads(fresh.read_bytes())
+    assert report['status']=='completed' and all(s['state']=='completed' for s in report['steps'])
+    prior=json.loads((recovered/'execution-report.json').read_bytes())
+    assert {s['request_id'] for s in report['steps']}.isdisjoint({s['request_id'] for s in prior['steps']})
+    assert report['prepared_experiment']==prior['prepared_experiment']
+    assert [s['input'] for s in report['steps']]==[s['input'] for s in prior['steps']]
+    assert (recovered/'analysis-source.json').read_bytes()==original
+    result['restored_dossier_independent_node_new_run']={'status':'completed',
+        'fresh_request_ids':True,'exact_original_plans':True,'prior_analysis_unchanged':True,
+        'scope':'Separate explicitly selected software run; no new observation data or physical outcome'}
     (output/'analysis-result.json').write_text(json.dumps(result,indent=2)+'\n')
     graph.unlink();bindings.unlink()
     return result

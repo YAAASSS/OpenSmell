@@ -5,6 +5,20 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Recovered Core dossier to an independent software consumer — 2026-12-17 evening
+
+#85 provides passive analysis-only recovery. The next vertical interoperability
+proof uses the recovered original Core comparison through the installed Node
+experiment CLI and, in the native kit, the compiled actual dry-load host sketch.
+A separate explicitly selected NEW run has fresh IDs, exact original plans and
+an independent receipt; prior analysis/data stay unchanged. No executable comes
+from the artifact and historical values are not new execution measurements.
+Exit: normal installed Node CLI and native-kit gates, complete new receipt,
+byte-identical prior analysis and exact context/plan snapshots. No new mapper or
+archive variant. Close this recovery-to-consumer boundary after proof; next
+hardware readiness remains the bounded manual-bench integration gap described
+below, without unattended physical action.
+
 ## Analysis-only dossier recovery — 2026-12-15
 
 The complete Scent workspace slice is closed (#84); this adoption/recovery slice
