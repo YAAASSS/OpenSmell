@@ -8,13 +8,12 @@
     "expires_at": "2026-12-17T21:00:04.667Z"
   },
   "open_work": {
-    "branch": "autonomous/2026-12-15-analysis-restore",
-    "commit": "95ec4a36f8467e99a515ca17a3ab30f3ffc85ca4",
-    "pr": 85,
-    "url": "https://github.com/YAAASSS/OpenSmell/pull/85",
-    "objective": "Restore exact retained dossier and passive analysis from analysis.json alone",
-    "next_action": "Verify recovered Core dossier through a separate installed Node/native-host trial, publish bounded interop proof and verify final main.",
-    "merged_main": "f008d864f8299c9ce7e67cc2a154567e977a93b6"
+    "branch": "autonomous/2026-12-17-recovered-node-native",
+    "commit": "db935d99738ed7638f3ba51b8acf30c1ccbf22b4",
+    "pr": 86,
+    "previous_merged_pr": 85,
+    "previous_main": "f008d864f8299c9ce7e67cc2a154567e977a93b6",
+    "next_action": "Check installed Node/native proof, exact-head CI and merge; fresh clean main proof then handoff and release."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1207,6 +1206,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "recovery-20261217-1797526804666-1797526937872-24765d6c90dd78"
+    "revision": "recovery-20261217-1797526804666-1797527054474-43b4aba751934"
   }
 }
