@@ -8,12 +8,11 @@
     "expires_at": "2026-12-17T21:00:04.667Z"
   },
   "open_work": {
-    "branch": "autonomous/2026-12-17-recovered-node-native",
-    "commit": "db935d99738ed7638f3ba51b8acf30c1ccbf22b4",
     "pr": 86,
+    "commit": "db935d99738ed7638f3ba51b8acf30c1ccbf22b4",
+    "merged_main": "65cf88b9358b46eb6059099a00920b7f7a7c5fea",
     "previous_merged_pr": 85,
-    "previous_main": "f008d864f8299c9ce7e67cc2a154567e977a93b6",
-    "next_action": "Check installed Node/native proof, exact-head CI and merge; fresh clean main proof then handoff and release."
+    "next_action": "Finish clean-main extracted kit proof and main CI; save Work Markdown and release current lease."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1206,6 +1205,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "recovery-20261217-1797526804666-1797527054474-43b4aba751934"
+    "revision": "recovery-20261217-1797526804666-1797527475426-50c1a97aa90ec"
   }
 }
