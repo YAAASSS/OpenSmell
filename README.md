@@ -1642,6 +1642,11 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+The [independent Node Scent experiment consumer](docs/node-scent-experiments.md)
+loads moved retained Scent dossiers, revalidates XML/projection/literal policies,
+and produces its own software receipts without Python in the consumer.
+
+
 The optional ESP32 source kit can [prepare a movable manual trial packet](examples/developer_kit/BOARD_BUILD.md#prepare-a-movable-manual-trial-packet-without-running-the-board)
 from compiled board artifacts and an SDK plan, with exact bytes, declared duties
 and an unfilled operator record. It does not flash or run a board.

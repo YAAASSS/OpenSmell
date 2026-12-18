@@ -5,6 +5,26 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed independent Node Scent dossier consumer — 2026-12-18 evening
+
+#87 closes the first manual board handoff with main10/10; physical observations
+remain human NOT RUN. The SDK interoperability gap is the independent Node Core
+consumer's prior refusal of Scent dossiers already usable in Python. Its normal
+experiment API/CLI now independently reconstructs the bounded XML projection and
+UUID/source bindings, then verifies literal policies, capabilities, requests and
+all retained trials before transport. Existing execution logic/report schema and
+Core consumers stay unchanged. Parser sources/licenses/integrity are bundled for
+local/offline npm installs, not registry runtime resolution.
+Exit: installed kit CJS/ESM/CLI without Python on consumer PATH; exact source/plan
+retention, namespace/source/policy corruption refusal before connection/output;
+separate completion/Stop/lost-tail and late live mismatch with zero renders;
+Python/Node equal historical analysis CSVs. XML1.0 UTF-8 subset, no full MPEG-V,
+timing/chemical/intensity inference, physical/olfactory or outside adoption claim.
+See [normal entry](node-scent-experiments.md). Close this independent consumer
+slice after proof; no mapper catalogue or XML variants by default. Next evaluate
+a bounded whole-kit adoption entry that makes these independent packages and
+explicit source/plan/receipt boundaries directly reproducible by a new developer.
+
 ## Movable dry-load manual trial packet — 2026-12-18
 
 Recovery-to-independent-consumer #85/86 is closed with main10/10. The observed

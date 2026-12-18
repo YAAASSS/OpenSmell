@@ -1,0 +1,80 @@
+"""Installed independent Node Scent dossiers, explicit software runs and passive joins."""
+import base64,json,shutil
+from pathlib import Path
+
+
+def verify(kit,python,dossier,stop_dossier,observations,bindings,output,run):
+ output=Path(output);output.mkdir();node=Path(shutil.which('node')).resolve();identity='opensmell-node-simulator-001'
+ live=output/'live-incompatible'
+ run([python,'-I','-c',r"""
+import base64,json,sys
+from pathlib import Path
+from opensmell.experimental.scent_plan import prepare_scent_plan,export_scent_plan
+from opensmell.experimental.experiment import prepare_experiment_profiles
+root=Path(sys.argv[1]);graph=(root/'source.osmell').read_bytes();bundle=json.loads((root/'profiles.json').read_bytes())
+last=list(bundle['profiles'])[-1];profile=bundle['profiles'][last]
+prepared=json.loads(base64.b64decode(profile['prepared']['data']));policy=json.loads(base64.b64decode(prepared['policy']['data']))
+policy['capabilities']['channels'].append({'channel':9,'min_intensity':0,'max_intensity':1});policy['commands'][0]['channel']=9
+bundle['profiles'][last]=json.loads(export_scent_plan(prepare_scent_plan(graph,json.dumps(policy).encode())))['profile']['document']
+prepare_experiment_profiles((root/'trials.csv').read_bytes(),graph,json.dumps(bundle).encode(),sys.argv[2])
+""",dossier,live])
+ command=json.dumps([str(node),str(kit/'software/device.cjs')]);script=output/'consumer.cjs'
+ script.write_text(r'''
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {createRequire}=require('node:module');const requireKit=createRequire(path.join(process.argv[2],'package.json'));
+const api=requireKit('@opensmell/graph-reader/experiment');
+const {LifecycleClient,ProcessTransport}=requireKit('@opensmell/lifecycle-client');
+const [kit,dir,longDir,command,id,out,liveDir]=process.argv.slice(2);
+fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-path');
+(async()=>{
+ const esm=await import(pathToFileURL(requireKit.resolve('@opensmell/graph-reader/experiment').replace(/\.cjs$/,'.mjs')).href);
+ const loaded=await api.loadPreparedExperiment(dir),other=await esm.loadPreparedExperiment(dir);
+ assert.deepEqual(loaded.context,other.context);
+ for(const mode of ['complete','stop','lost','live']){
+  let client,renders=0;const sent=[];
+  const report=await api.runPreparedExperiment(mode==='live'?liveDir:mode==='complete'?dir:longDir,async()=>{
+   const t=new ProcessTransport(JSON.parse(command)),exchange=t.exchange.bind(t);
+   t.exchange=req=>{if(req.type==='render'){renders++;sent.push(JSON.parse(JSON.stringify(req)));}return exchange(req);};
+   client=await LifecycleClient.connect(t,{expectedDeviceId:id});return client;
+  },{expectedDeviceId:id,stopRequested:r=>mode==='stop'&&r.steps[0].state==='accepted',
+     onProgress:r=>{if(mode==='lost'&&r.steps[0].state==='accepted')client.close();}});
+  assert.deepEqual(report.steps.map(s=>s.state),mode==='live'?['not_attempted','not_attempted','not_attempted']:mode==='complete'?['completed','completed','completed']:[mode==='stop'?'stopped':'unknown','not_attempted','not_attempted']);
+  assert.equal(renders,mode==='live'?0:mode==='complete'?3:1);
+  const expected=await api.loadPreparedExperiment(mode==='live'?liveDir:mode==='complete'?dir:longDir);
+  assert.deepEqual(sent.map(r=>({commands:r.commands,duration:r.duration})),expected.plans.slice(0,renders).map(b=>{const p=JSON.parse(Buffer.from(b).toString()).plan;return {commands:p.commands,duration:p.duration};}));
+  fs.writeFileSync(path.join(out,mode+'.json'),JSON.stringify(report));
+ }
+})().catch(e=>{console.error(e);process.exitCode=1;});
+''')
+ run([node,script,kit,dossier,stop_dossier,command,identity,output,live])
+ normal=output/'cli-complete.json'
+ cli=[node,kit/'node_modules/@opensmell/graph-reader/experiment-cli.cjs']
+ run([*cli,dossier,'--software-command-json',command,'--expected-device-id',identity,'--output',normal])
+ before=normal.read_bytes();run([*cli,dossier,'--software-command-json',command,'--expected-device-id',identity,'--output',normal],expected=2);assert normal.read_bytes()==before
+ retained=json.loads((output/'complete.json').read_bytes())
+ for index,step in enumerate(retained['steps'],1):assert base64.b64decode(step['input']['data'])==(dossier/f'plan-{index:03d}.json').read_bytes()
+ assert len({s['execution']['execution_id'] for s in retained['steps']})==3
+ # Late actionable corruption with coherent file digest still refuses before
+ # output/client/process; never choose an executable from a retained artifact.
+ bad=output/'stale';shutil.copytree(dossier,bad)
+ p=bad/'plan-003.json';a=json.loads(p.read_bytes());a['plan']['commands'][0]['intensity']=.7;p.write_text(json.dumps(a))
+ import hashlib
+ m=json.loads((bad/'experiment.json').read_bytes());m['files'][p.name]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'byte_count':p.stat().st_size};(bad/'experiment.json').write_text(json.dumps(m))
+ spy=output/'unexpected-child';spy_command=json.dumps([str(node),'-e',"require('node:fs').writeFileSync("+json.dumps(str(spy))+",'bad')"])
+ run([*cli,bad,'--software-command-json',spy_command,'--expected-device-id',identity,'--output',output/'must-not-exist.json'],expected=1)
+ assert not spy.exists() and not (output/'must-not-exist.json').exists()
+ obs=output/'observations.osmell';obs.write_bytes(observations);bound=output/'bindings.csv';bound.write_bytes(bindings)
+ analyses={}
+ for mode in ('complete','stop','lost'):
+  analysis=output/(mode+'-analysis');analyses[mode]=analysis
+  run([python,'-I','-m','opensmell','analyze-experiment',dossier if mode=='complete' else stop_dossier,'--report',output/(mode+'.json'),'--observations',obs,'--bindings',bound,'--output-directory',analysis],expected=0 if mode=='complete' else 3)
+  doc=json.loads((analysis/'analysis.json').read_bytes());assert len(doc['tables']['measurements'])==9
+  expected=['completed']*3 if mode=='complete' else ['stopped' if mode=='stop' else 'unknown','not_attempted','not_attempted']
+  assert [t['receipt_state'] for t in doc['tables']['trials']]==expected
+ result={'result':'passed','installed_node_without_python_on_path':True,'cjs_esm_context_equal':True,
+         'normal_cli_complete':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
+         'stop_lost_halt_after_one_render':True,'late_live_capability_mismatch_zero_renders':True,'late_stale_no_output_or_process':True,
+         'collision_preserved':True,'historical_values_separate':9,'physical_validation':False}
+ (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
+ return result,analyses['complete']

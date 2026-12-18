@@ -291,7 +291,7 @@ def main():
                           "perceptual_entry": "installed CSV/JS/plan from included files; missing versus zero preserved",
                           "caller_graphs": "both origins, changed profiles, passive plans/refusals and explicit both-client/endpoints",
                           "sequence_entry": "two distinct plans completed and cooperative SDK Stop on both software references",
-                          "analysis_only_recovery": scent_proof["analysis_only_recovery"], "offline_installation": args.offline, "sensor_import": sensor_proof, "physical_validation": False}))
+                          "independent_node_scent": scent_proof["independent_node_scent"], "analysis_only_recovery": scent_proof["analysis_only_recovery"], "offline_installation": args.offline, "sensor_import": sensor_proof, "physical_validation": False}))
 
 
 if __name__ == "__main__":
