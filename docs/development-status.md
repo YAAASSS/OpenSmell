@@ -5,6 +5,24 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Movable dry-load manual trial packet — 2026-12-18
+
+Recovery-to-independent-consumer #85/86 is closed with main10/10. The observed
+hardware handoff gap is a separation between compiled board artifacts, an SDK
+plan and manual observations. Optional source-kit prepare_board_trial.py now
+prepares/reinspects a passive fixed-name packet: exact four compiled artifacts,
+source/build/log/inventory/plan, revalidated target duty/duration and blank operator
+record. No process/port/flash; expected electrical duty is not a measurement.
+Exit: actual extracted ESP32 compile, installed wheel/normal script, original
+build/native path deletion, moved exact reinspection, stale/collision refusal and
+separate actual-sketch host transcript with mock GPIO/time. See
+[normal entry](../examples/developer_kit/BOARD_BUILD.md#prepare-a-movable-manual-trial-packet-without-running-the-board).
+Close after this first handoff proof, without more packet/diagnostic variants.
+Next gate for this hardware target is human electrical observation; autonomous
+work should move to a bounded independent whole-kit integration/adoption need
+unless such evidence exposes an actionable software gap. Physical, olfactory and
+independent adoption remain unobserved by this work. SDK/data contracts unchanged.
+
 ## Recovered Core dossier to an independent software consumer — 2026-12-17 evening
 
 #85 provides passive analysis-only recovery. The next vertical interoperability

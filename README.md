@@ -1642,6 +1642,10 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+The optional ESP32 source kit can [prepare a movable manual trial packet](examples/developer_kit/BOARD_BUILD.md#prepare-a-movable-manual-trial-packet-without-running-the-board)
+from compiled board artifacts and an SDK plan, with exact bytes, declared duties
+and an unfilled operator record. It does not flash or run a board.
+
 The active direction covers the installed SDK/CLI, interoperable data, reusable
 adapters and a reproducible ESP32 bench. Local Explorer remains a demo client.
 See [the deliverables and exit criteria](docs/development-status.md#active-direction--developer-kit-and-concrete-prototype-2026-11-10).

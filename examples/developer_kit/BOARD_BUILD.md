@@ -79,3 +79,38 @@ changed configuration refusal. The ordinary three-target compilation and native
 Linux/Windows proofs remain enabled. No separate automation, release or tag is
 created. Keep only the four artifacts, build.json, compile.log and source/kit
 manifests for handoff; intermediate project/.pio work can be large.
+
+## Prepare a movable manual trial packet without running the board
+
+After a successful build, install the kit wheel and prepare an explicit SDK plan
+with the dry-load profile and duration0.1–5 seconds. Then:
+
+```sh
+set -C # POSIX shell: refuse an existing plan file.
+opensmell plan data/multisource_diphenyl_ether.osmell --profile native/hardware/esp32/dry_load_profile.json --resource-id e6ad8ce3-dc6e-5d94-9287-57665d48fc0b --duration 1 > caller-plan.json
+python prepare_board_trial.py prepare --build-directory new-board-build --plan caller-plan.json --output-directory new-trial-packet
+python prepare_board_trial.py inspect --directory new-trial-packet
+```
+
+This passive entry binds the exact four compiled artifacts, build record/log,
+source configuration/sketch/header and original SDK plan. It revalidates the plan
+against embedded source/profile/request and the explicit three-channel dry-load
+capability declaration before output. Channel GPIOs and requested electrical
+duties are listed beside a blank manual-results.md; no current/flow/odor or actual
+PWM value is inferred. No upload, port, process, wire send or automatic run.
+
+Move the packet and inspect it using the same trusted script/installed SDK, even
+after the original build and kit native source tree have gone away. Existing
+outputs and changed build/log/artifact/plan bytes refuse. Unknown original fields
+remain exact bytes. packet.json and fixed file hashes provide consistency, not
+authentication, correct flashing, live capabilities or electrical validation.
+The editable operator record is explicitly outside the hashed inventory and is
+never interpreted as machine-verifiable physical evidence. Keep it with all
+packet files. Late I/O can leave partial output; no durable transaction claim.
+
+The Linux actual-board-build proof exercises this entry from an extracted kit,
+checks exact compiled artifacts, deletes original build/native paths and inspects
+the moved packet with the installed wheel. It separately compiles the actual
+sketch's host harness and checks mock GPIO64/153/0 then deadline zero from the
+retained plan. That transcript is separate software evidence, never execution or
+measurement of the ESP32 binary carried in the packet. Physical results stay NOT RUN.
