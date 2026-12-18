@@ -225,7 +225,7 @@ olfactory measurement and outside adoption remain independent future evidence.
 
 ### Movable build and trial handoff
 
-The optional source kit's [board build guide](../../examples/developer_kit/BOARD_BUILD.md)
+The optional source kit's [board build guide](https://github.com/YAAASSS/OpenSmell/blob/main/examples/developer_kit/BOARD_BUILD.md)
 now includes prepare_board_trial.py. It joins a completed declared build and an
 explicit SDK plan into a passive packet with exact binaries/source/logs, expected
 duties and a blank operator record. Moving/reinspecting it needs no original build
