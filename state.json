@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-18T05:01:00.455Z",
     "expires_at": "2026-12-18T09:01:00.456Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-18-board-trial-packet",
+    "commit": "28cd574eb12f26cb7141f6d1e0670a57dc0cc70a",
+    "pr": 87,
+    "next_action": "Finish full suite and actual extracted ESP32 compile/packet/native-host proof, inspect exact-head CI and merge; clean-main proof and Work handoff."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-17T18:00",
@@ -1005,6 +1010,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570060456-9543a27d9f69a"
+    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570419527-0fc8fbaa7e309"
   }
 }
