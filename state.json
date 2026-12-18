@@ -9,10 +9,10 @@
   },
   "open_work": {
     "branch": "autonomous/2026-12-18-independent-node-scent",
-    "commit": "e17eecbbaf3a00b45c28422a3faaeba8c2f26a16",
+    "commit": "c0b9a7a24241cd1dfd66132723739138003c7165",
     "pr": 88,
     "objective": "Installed independent Node Scent dossier consumer",
-    "next_action": "Final3132-test suite, exact-head CI and merge; rebuild clean main full extracted kit/Node proof, save Work and release lease."
+    "next_action": "Verify bundled Node-only authored starter and final3134-test suite, final-head CI, merge and rebuild main full kit proof; save Work/demo."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -921,6 +921,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-scent-1797613483989-e08b239eacdc8-1797614361135-ada28c8da508f"
+    "revision": "node-scent-1797613483989-e08b239eacdc8-1797614723382-54e2d9643fe3a"
   }
 }
