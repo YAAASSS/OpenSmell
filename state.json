@@ -7,7 +7,13 @@
     "acquired_at": "2026-12-18T17:04:43.990Z",
     "expires_at": "2026-12-18T21:04:43.990Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-18-independent-node-scent",
+    "commit": "e17eecbbaf3a00b45c28422a3faaeba8c2f26a16",
+    "pr": 88,
+    "objective": "Installed independent Node Scent dossier consumer",
+    "next_action": "Final3132-test suite, exact-head CI and merge; rebuild clean main full extracted kit/Node proof, save Work and release lease."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-18T06:00",
@@ -915,6 +921,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-scent-1797613483989-e08b239eacdc8-1797613483990-6a715831935d5"
+    "revision": "node-scent-1797613483989-e08b239eacdc8-1797614361135-ada28c8da508f"
   }
 }
