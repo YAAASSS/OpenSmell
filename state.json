@@ -11,13 +11,14 @@
     "branch": "autonomous/2026-12-18-board-trial-packet",
     "commit": "9f367348c3cb2a55e69fefd9a60fa2f8d33bbd47",
     "pr": 87,
-    "next_action": "Corrected stdout-only plan invocation; actual ESP32 compile succeeded. Recheck full extracted packet/host proof, final-head CI, merge and rebuild main.",
+    "next_action": "Rebuild and run actual board/packet proof from clean main; verify bundle inspection, save Work/bundle, final main CI and release.",
     "checks": {
       "targeted": "22 passed (17 new packet cases, 5 existing build cases)",
       "full": "3100 passed,6 skipped,1 external pytest plugin warning",
       "actual_compile": "passed: actual extracted ESP32 compile, installed-wheel moved packet without original build/native paths, separate actual-sketch mock IO transcript; old stdout --output mistake corrected",
       "scope": "No hardware port/flash/execution; next verify moved packet with installed SDK and separate native host mock GPIO transcript"
-    }
+    },
+    "merged_main": "9777b111ade1379e412c9625f14d39bdc859757a"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1016,6 +1017,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570893210-adab955af3e9d"
+    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797571239610-4ac2fb9f552858"
   }
 }
