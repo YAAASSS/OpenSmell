@@ -461,7 +461,9 @@ are wholly authored software fixtures, not measurements elicited by execution.
 
 ## Consume a retained Scent dossier with Node
 
-After passive preparation, NODE_SCENT_EXPERIMENTS.md shows the same installed
+For a first Node-only software run, use the bundled data/authored-scent-dossier
+and the two locally installed npm packages; no Python preparation is required.
+NODE_SCENT_EXPERIMENTS.md shows the same installed
 Node experiment CLI on the moved source-retaining Scent-literal dossier. The
 independent consumer verifies XML namespaces/projection, explicit policy/commands
 and every trial before transport. No Python is needed in that consumer; source

@@ -15,15 +15,19 @@ UUID/source bindings, then verifies literal policies, capabilities, requests and
 all retained trials before transport. Existing execution logic/report schema and
 Core consumers stay unchanged. Parser sources/licenses/integrity are bundled for
 local/offline npm installs, not registry runtime resolution.
+The ordinary kit also includes a passive authored A/B/A dossier, so the first
+normal Node-only trial needs no Python installation or preparation.
 Exit: installed kit CJS/ESM/CLI without Python on consumer PATH; exact source/plan
 retention, namespace/source/policy corruption refusal before connection/output;
 separate completion/Stop/lost-tail and late live mismatch with zero renders;
 Python/Node equal historical analysis CSVs. XML1.0 UTF-8 subset, no full MPEG-V,
 timing/chemical/intensity inference, physical/olfactory or outside adoption claim.
 See [normal entry](node-scent-experiments.md). Close this independent consumer
-slice after proof; no mapper catalogue or XML variants by default. Next evaluate
-a bounded whole-kit adoption entry that makes these independent packages and
-explicit source/plan/receipt boundaries directly reproducible by a new developer.
+slice after proof; no mapper catalogue or XML variants by default. The bundled Node-only first trial closes that adoption entry too. Next bounded
+SDK candidate is caller-owned passive Scent policy authoring from Node (currently
+preparation still needs Python), returning ordinary offline-plan0.1 independently
+reverified by Python. No new XML dialect or execution engine; close after the
+first public authoring entry/parity proof rather than growing a mapper catalogue.
 
 ## Movable dry-load manual trial packet — 2026-12-18
 

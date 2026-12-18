@@ -185,6 +185,14 @@ def main():
         if lifecycle["filename"] != "opensmell-lifecycle-client-0.1.0-experimental.0.tgz":
             raise ValueError("Unexpected lifecycle package version")
         payloads = {name: (ROOT / source).read_bytes() for name, source in PAYLOADS.items()}
+        # Compile from this checkout in an isolated source worker, not an
+        # accidentally older SDK on the build host. No transport is constructed.
+        fixture=artifacts/'authored-scent-dossier'
+        code="import sys;from pathlib import Path;root=Path(sys.argv[1]);sys.path[:0]=[str(root/'src'),str(root)];from tools.prepare_authored_scent_dossier import prepare;prepare(root,Path(sys.argv[2]))"
+        subprocess.run([sys.executable,'-I','-c',code,ROOT,fixture],cwd=ROOT,check=True)
+        names={'experiment.json','source.osmell','profiles.json','trials.csv','plan-001.json','plan-002.json','plan-003.json'}
+        if {p.name for p in fixture.iterdir()}!=names:raise ValueError('Unexpected authored Scent fixture inventory')
+        payloads.update({'data/authored-scent-dossier/'+n:(fixture/n).read_bytes() for n in sorted(names)})
         payloads.update(native)
         payloads["packages/" + wheels[0].name] = wheels[0].read_bytes()
         payloads["packages/" + packed["filename"]] = (artifacts / packed["filename"]).read_bytes()

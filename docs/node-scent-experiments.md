@@ -6,7 +6,22 @@ Scent-literal dossiers, as well as their existing Core quantitative subset.
 Python remains the preparer; the independent Node consumer needs no Python,
 Explorer or registry/network access. No new execution protocol or mapper inference.
 
-## Normal kit entry
+## Node-only first trial
+
+The kit includes data/authored-scent-dossier, passively compiled at build time
+from its wholly authored XML/declaration and unchanged explicit A/B policies.
+No receipts or observations of an execution are bundled. From the extracted kit:
+
+```sh
+npm install --offline --ignore-scripts --no-save --no-audit --no-fund --package-lock=false ./packages/opensmell-graph-reader-0.1.0-experimental.0.tgz ./packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz
+node node_modules/@opensmell/graph-reader/experiment-cli.cjs data/authored-scent-dossier --software-command-json '["node","software/device.cjs"]' --expected-device-id opensmell-node-simulator-001 --output new-authored-receipt.json
+```
+
+This explicit software run gives A/B/A literal commands CH0=.25, CH0=.75, CH0=.25
+at0.1s each. Source XML intensity is not mapped. Python is not needed for this
+bundled first trial. The dossier can be moved; no build-time source path is needed.
+
+## Caller-owned preparation (Python at preparation only)
 
 Install the kit's local Python wheel and two npm packages as in START_HERE.md.
 Prepare the supplied authored source and explicit A/B/A policy dossier, passively:

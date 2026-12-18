@@ -40,8 +40,8 @@ def main():
         if not npm:
             raise RuntimeError("npm is required")
 
-        def run(command, expected=0):
-            result = subprocess.run([str(x) for x in command], cwd=kit, env=env,
+        def run(command, expected=0, environment=env):
+            result = subprocess.run([str(x) for x in command], cwd=kit, env=environment,
                                     capture_output=True, text=True, timeout=120)
             if result.returncode != expected:
                 raise RuntimeError(f"{command}\n{result.stdout}\n{result.stderr}")

@@ -1,5 +1,5 @@
 """Installed independent Node Scent dossiers, explicit software runs and passive joins."""
-import base64,json,shutil
+import base64,json,shutil,os
 from pathlib import Path
 
 
@@ -51,6 +51,10 @@ fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-
  normal=output/'cli-complete.json'
  cli=[node,kit/'node_modules/@opensmell/graph-reader/experiment-cli.cjs']
  run([*cli,dossier,'--software-command-json',command,'--expected-device-id',identity,'--output',normal])
+ starter=output/'bundled-starter.json';empty=output/'cli-empty-path';empty.mkdir()
+ run([*cli,kit/'data/authored-scent-dossier','--software-command-json',command,'--expected-device-id',identity,'--output',starter],environment={k:v for k,v in {**os.environ,'PATH':str(empty)}.items() if k not in ('PYTHONPATH','PYTHONHOME','NODE_PATH','NODE_OPTIONS')})
+ starter_doc=json.loads(starter.read_bytes());assert starter_doc['status']=='completed'
+ assert [json.loads(base64.b64decode(s['input']['data']))['plan']['commands'] for s in starter_doc['steps']]==[[{'channel':0,'intensity':.25}],[{'channel':0,'intensity':.75}],[{'channel':0,'intensity':.25}]]
  before=normal.read_bytes();run([*cli,dossier,'--software-command-json',command,'--expected-device-id',identity,'--output',normal],expected=2);assert normal.read_bytes()==before
  retained=json.loads((output/'complete.json').read_bytes())
  for index,step in enumerate(retained['steps'],1):assert base64.b64decode(step['input']['data'])==(dossier/f'plan-{index:03d}.json').read_bytes()
@@ -73,7 +77,7 @@ fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-
   expected=['completed']*3 if mode=='complete' else ['stopped' if mode=='stop' else 'unknown','not_attempted','not_attempted']
   assert [t['receipt_state'] for t in doc['tables']['trials']]==expected
  result={'result':'passed','installed_node_without_python_on_path':True,'cjs_esm_context_equal':True,
-         'normal_cli_complete':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
+         'normal_cli_complete':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
          'stop_lost_halt_after_one_render':True,'late_live_capability_mismatch_zero_renders':True,'late_stale_no_output_or_process':True,
          'collision_preserved':True,'historical_values_separate':9,'physical_validation':False}
  (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
