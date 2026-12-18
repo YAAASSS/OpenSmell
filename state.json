@@ -12,7 +12,7 @@
     "commit": "bf427800306e16226b0596c31f31646f8f871373",
     "pr": 88,
     "objective": "Installed independent Node Scent dossier consumer",
-    "next_action": "Rebuild and verify extracted developer kit from clean merged main, save demo and Work handover, confirm main CI then release lease.",
+    "next_action": "Merged; clean-main extracted kit passed and demo saved. Main Windows native host first hello timed out (job155328490047). Retry only that job after run50351161408 completes; current rerun rejected because Linux sibling still running. No code change/deadline expansion warranted yet. Then main CI, final Work/report and release.",
     "merged_main": "0daf2b3b5aef223263f68d0b340135e1df4186e7"
   },
   "last_result": {
@@ -922,6 +922,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-scent-1797613483989-e08b239eacdc8-1797615375167-e723dcae8e3f28"
+    "revision": "node-scent-1797613483989-e08b239eacdc8-1797615539930-0c931e6d55c98"
   }
 }
