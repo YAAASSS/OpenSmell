@@ -7,6 +7,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import venv
 import zipfile
 
 
@@ -53,6 +54,20 @@ def main():
                       source_files=record['source_files'],artifacts=record['artifacts'],
                       collision_preserves_build=True,changed_project_refuses_before_output=True,
                       scope='Actual extracted ESP32 compile; no flash, physical port, firmware execution or electrical/olfactory validation')
+        changed.write_bytes(changed.read_bytes().removesuffix(b'\n; changed\n'))
+        environment=Path(tmp)/'sdk environment'
+        venv.EnvBuilder(with_pip=True,system_site_packages=True).create(environment)
+        python=environment/('Scripts/python.exe' if os.name=='nt' else 'bin/python')
+        def sdk_run(command,expected=0):
+            value=subprocess.run(list(map(str,command)),cwd=kit,env=env,capture_output=True,text=True,timeout=180)
+            if value.returncode!=expected:raise RuntimeError(f'{command}: {value.returncode} {value.stdout[-2000:]} {value.stderr[-2000:]}')
+            return value.stdout
+        wheel,=(kit/'packages').glob('*.whl')
+        sdk_run([python,'-m','pip','install','--no-index','--no-deps','--ignore-installed',wheel])
+        location=sdk_run([python,'-I','-c','import opensmell;print(opensmell.__file__)']).strip()
+        assert Path(location).is_relative_to(environment)
+        from .board_trial_proof import verify as verify_packet
+        result['trial_packet']=verify_packet(kit,python,build,output/'trial-packet',sdk_run)
         save()
     print(json.dumps(result))
 

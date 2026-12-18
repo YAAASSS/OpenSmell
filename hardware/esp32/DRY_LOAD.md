@@ -222,3 +222,12 @@ Node/CLI clients use the same profile. Close after those checks; do not grow a
 new diagnostics UI. Next hardware gate is a **human-recorded electrical dummy-load
 bench**, followed by a separately justified actuator design. Calibrated delivery,
 olfactory measurement and outside adoption remain independent future evidence.
+
+### Movable build and trial handoff
+
+The optional source kit's [board build guide](../../examples/developer_kit/BOARD_BUILD.md)
+now includes prepare_board_trial.py. It joins a completed declared build and an
+explicit SDK plan into a passive packet with exact binaries/source/logs, expected
+duties and a blank operator record. Moving/reinspecting it needs no original build
+paths. This does not flash, execute or validate the physical bench; human evidence
+remains a separate gate.
