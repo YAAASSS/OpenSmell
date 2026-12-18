@@ -15,7 +15,7 @@
     "checks": {
       "targeted": "22 passed (17 new packet cases, 5 existing build cases)",
       "full": "3100 passed,6 skipped,1 external pytest plugin warning",
-      "actual_compile": "running; first-use pinned PlatformIO dependencies downloading",
+      "actual_compile": "passed: actual extracted ESP32 compile, installed-wheel moved packet without original build/native paths, separate actual-sketch mock IO transcript; old stdout --output mistake corrected",
       "scope": "No hardware port/flash/execution; next verify moved packet with installed SDK and separate native host mock GPIO transcript"
     }
   },
@@ -1016,6 +1016,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570805758-e8e94cbcbadf6"
+    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570893210-adab955af3e9d"
   }
 }
