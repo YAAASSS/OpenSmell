@@ -187,3 +187,12 @@ runtime, physical device or new protocol is implied. See the
 
 The [explicit comparison recipe](https://github.com/YAAASSS/OpenSmell/blob/main/docs/quantitative-comparison.md)
 uses two independently retained observation exports and the same installed consumer.
+
+## Retained Scent-literal dossiers
+
+The experiment API/CLI also accepts the existing prepared Scent-literal0.1/0.2
+subset with independent bounded XML1.0/UTF-8 namespace/projection/UUID and literal
+policy verification before transport. See
+https://github.com/YAAASSS/OpenSmell/blob/main/docs/node-scent-experiments.md
+for complete kit commands, limits, vendored parser/license metadata and software
+proof. This is not a new importer, XML conformance or physical-odor claim.

@@ -19,10 +19,12 @@ function run(command, args, cwd, expected = 0) {
 try {
   const packed = JSON.parse(run(npm, ["pack", "--ignore-scripts", "--json", "--pack-destination", work],
                                path.join(root, "packages/javascript")))[0];
-  const files = packed.files.map(item => item.path).sort();
+  const files = packed.files.map(item => item.path).filter(p=>!p.startsWith('vendor/')).sort();
+  assert.ok(packed.files.some(x=>x.path==='vendor/saxes/LICENSE'));
+  assert.ok(packed.files.some(x=>x.path==='vendor/xmlchars/LICENSE'));
   assert.deepEqual(files, ["LICENSE", "README.md", "cli.cjs", "index.cjs", "index.d.ts",
                            "index.mjs", "package.json", "reader.cjs", "planning.cjs", "planning.mjs", "json.cjs", "experiment.cjs", "experiment.mjs", "experiment.d.ts", "experiment-cli.cjs",
-                           "planning.d.ts", "plan-cli.cjs"].sort());
+                           "scent.cjs", "planning.d.ts", "plan-cli.cjs"].sort());
   const archive = path.join(work, packed.filename);
   fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}');
   run(npm, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",

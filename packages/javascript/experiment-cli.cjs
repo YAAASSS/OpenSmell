@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const {runPreparedExperiment}=require('./experiment.cjs');
 async function main(args) {
   if(args.length===1&&args[0]==='--help'){
-    console.log('Usage: opensmell-run-experiment-js DIRECTORY --software-command-json JSON_ARRAY --expected-device-id ID --output NEW_REPORT.json\nExperimental Core quantitative dossier0.1/0.2 software execution only. Exit0 completed,1 invalid/failed/uncertain,2 usage/I/O.');return 0;
+    console.log('Usage: opensmell-run-experiment-js DIRECTORY --software-command-json JSON_ARRAY --expected-device-id ID --output NEW_REPORT.json\nExperimental Core quantitative or retained Scent-literal dossier0.1/0.2 software execution only. Exit0 completed,1 invalid/failed/uncertain,2 usage/I/O.');return 0;
   }
   if(args.length!==7) return 2;
   const opts=Object.create(null);

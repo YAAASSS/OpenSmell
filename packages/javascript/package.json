@@ -50,7 +50,9 @@
     "experiment.cjs",
     "experiment.mjs",
     "experiment.d.ts",
-    "experiment-cli.cjs"
+    "experiment-cli.cjs",
+    "scent.cjs",
+    "vendor"
   ],
   "repository": {
     "type": "git",

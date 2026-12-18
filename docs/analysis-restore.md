@@ -119,9 +119,9 @@ Run from the extracted kit root with its two local npm packages installed.
 The client independently revalidates the restored original dossier/plans and
 assigns fresh request IDs; the original receipt and analysis remain untouched.
 This command is a separate new execution, never part of restoration. Existing
-historical Observations are not measurements of this new run. Unsupported Scent
-or ordinary graph-only dossiers still refuse in the independent Node mapper;
-Python restoration support does not broaden Node planning support.
+historical Observations are not measurements of this new run. Retained Scent-literal dossiers are also supported through the independent
+Node Scent verifier (see NODE_SCENT_EXPERIMENTS.md in the current kit). Other
+ordinary graph-only mappings still refuse; restoration does not infer a mapper.
 
 The existing installed Node and native kit proof gates exercise this normal CLI
 on a recovered Core comparison: unchanged plan snapshots and dossier context,

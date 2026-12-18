@@ -1,5 +1,5 @@
 'use strict';
-// Experimental Node-only quantitative prepared-dossier consumer. No device chosen
+// Experimental Node-only Core quantitative / retained Scent-literal dossier consumer. No device chosen
 // by retained data. All files/CSV/bindings/plans are checked before connect().
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,6 +7,7 @@ const {randomUUID} = require('node:crypto');
 const {performance} = require('node:perf_hooks');
 const {own,NumericToken,object,string,need,sha,parse,encode,number,same} = require('./json.cjs');
 const {planCoreBytes,_projectCoreSelection} = require('./planning.cjs');
+const {KEY:SCENT,scentSelections,planScentProfile}=require('./scent.cjs');
 const CORE = 'org.opensmell.experimental.core-perceptual-selection';
 const CORES = 'org.opensmell.experimental.core-perceptual-selections';
 const TRIAL = 'org.opensmell.experimental.trial';
@@ -103,7 +104,9 @@ async function prepare(directory) {
   const profileName=m.version==='0.2'?'profiles.json':'profile.json';
   const inputs={'trials.csv':read(root,'trials.csv',65536),'source.osmell':read(root,'source.osmell',8*1048576),[profileName]:read(root,profileName,1048576)};
   const records=table(inputs['trials.csv']),graph=parse(inputs['source.osmell']),profiles=parse(inputs[profileName]);
-  const sources=await selections(graph);
+  const isScent=own(graph,SCENT);
+  need(!isScent||!own(graph,CORE)&&!own(graph,CORES),'Ambiguous Scent/Core conventions');
+  const sources=isScent?scentSelections(inputs['source.osmell']):await selections(graph);
   if(m.version==='0.2')need(object(profiles)&&profiles.format==='org.opensmell.experimental.trial-profiles'&&profiles.version==='0.1'&&object(profiles.profiles)&&Object.keys(profiles.profiles).length===records.length&&Object.keys(profiles.profiles).every(id),'Explicit per-trial profile bundle required');
   const ids=new Set(),trials=[],plans=[],files={...inputs};let total=0,size=0;
   for(let i=0;i<records.length;i++) {
@@ -113,7 +116,7 @@ async function prepare(directory) {
     const selected=m.version==='0.2'?profiles.profiles[record.trial_id]:profiles;need(object(selected),'Explicit trial profile required');
     const profileRaw=m.version==='0.2'?Buffer.from(pyCompact(selected)):inputs[profileName];
     const source=sources.get(record.resource_id);need(source,'Trial must select an explicit composed resource ID');
-    const recomputed=parse(await planCoreBytes(source.core,profileRaw,{representationIndex:source.index,duration}));
+    const recomputed=isScent?planScentProfile(inputs['source.osmell'],graph,selected,record.resource_id,duration):parse(await planCoreBytes(source.core,profileRaw,{representationIndex:source.index,duration}));
     need(record.resource_id===recomputed.request.resource_id,'Source selection/trial binding mismatch');
     const name='plan-'+String(i+1).padStart(3,'0')+'.json',b=read(root,name,8*1048576);size+=b.length;need(size<=16*1048576,'Combined plans exceed16MiB');
     const a=parse(b);need(object(a),'Plan artifact object required');

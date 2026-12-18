@@ -458,3 +458,14 @@ normal run-experiment, moved source/policy recovery and separate software receip
 See SCENT_WORKSPACE.md and scent_workspace.py for passive preparation, separately
 supplied receipts and moved reanalysis with exact caller inputs. Included values
 are wholly authored software fixtures, not measurements elicited by execution.
+
+## Consume a retained Scent dossier with Node
+
+For a first Node-only software run, use the bundled data/authored-scent-dossier
+and the two locally installed npm packages; no Python preparation is required.
+NODE_SCENT_EXPERIMENTS.md shows the same installed
+Node experiment CLI on the moved source-retaining Scent-literal dossier. The
+independent consumer verifies XML namespaces/projection, explicit policy/commands
+and every trial before transport. No Python is needed in that consumer; source
+intensity/timing never supplies command values. Completion/Stop/unknown software
+receipts stay separate from the caller's historical observations and measurements.

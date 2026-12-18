@@ -3,9 +3,10 @@
 The locally packed JavaScript SDK adds a Node-only
 @opensmell/graph-reader/experiment CJS/ESM API and opensmell-run-experiment-js CLI.
 Both shared-profile prepared-experiment0.1 and per-trial-profile0.2 dossiers are
-supported **only for an explicit Core perceptual selection projection or its
-revalidated quantitative composition**. See [two-observation comparison](https://github.com/YAAASSS/OpenSmell/blob/main/docs/quantitative-comparison.md).
-Semantic and ordinary graph-only dossiers refuse; no fallback or guessed mapping.
+supported for an explicit Core perceptual selection projection, its
+revalidated quantitative composition, or the independently revalidated retained
+Scent-literal subset in [Node Scent experiments](node-scent-experiments.md). See [two-observation comparison](https://github.com/YAAASSS/OpenSmell/blob/main/docs/quantitative-comparison.md).
+Other semantic and ordinary graph-only dossiers refuse; no fallback or guessed mapping.
 Core/protocol/RFC versions are unchanged.
 
 Prepare a dossier with the installed Python prepare-experiment entry and an
