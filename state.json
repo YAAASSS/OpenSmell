@@ -11,7 +11,13 @@
     "branch": "autonomous/2026-12-18-board-trial-packet",
     "commit": "f5504822f95bb9ccaf75f88135205b26d38ef937",
     "pr": 87,
-    "next_action": "Finish actual compile/packet proof and final-head CI, merge, rebuild clean main and handoff."
+    "next_action": "Finish actual compile/packet proof and final-head CI, merge, rebuild clean main and handoff.",
+    "checks": {
+      "targeted": "22 passed (17 new packet cases, 5 existing build cases)",
+      "full": "3100 passed,6 skipped,1 external pytest plugin warning",
+      "actual_compile": "running; first-use pinned PlatformIO dependencies downloading",
+      "scope": "No hardware port/flash/execution; next verify moved packet with installed SDK and separate native host mock GPIO transcript"
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1010,6 +1016,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570503973-4b9aa9f6f88ac"
+    "revision": "board-handoff-1797570060455-dcd41e6691a3f-1797570555143-b3fe5a3ba0f198"
   }
 }
