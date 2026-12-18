@@ -4,3 +4,11 @@ src/opensmell/quantitative_starter/* -text
 
 # Exact CRLF source record bytes are part of the sensor import/recovery proof.
 examples/synthetic_gas_sensor.dat -text
+
+# Authored Scent policies bind exact XML/declaration bytes across checkout OSes.
+examples/mpegv/authored.xml -text
+examples/mpegv/source.json -text
+examples/mpegv/plan-policy.json -text
+examples/mpegv/plan-policy-b.json -text
+# Preserve pinned third-party source/license bytes and integrity metadata.
+packages/javascript/vendor/** -text
