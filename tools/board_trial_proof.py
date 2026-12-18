@@ -7,9 +7,10 @@ import shutil
 def verify(kit,python,build,output,run):
     output.mkdir()
     plan=output/'caller-plan.json'
-    run([python,'-I','-m','opensmell','plan',kit/'data/multisource_diphenyl_ether.osmell',
+    raw_plan=run([python,'-I','-m','opensmell','plan',kit/'data/multisource_diphenyl_ether.osmell',
          '--profile',kit/'native/hardware/esp32/dry_load_profile.json','--resource-id',
-         'e6ad8ce3-dc6e-5d94-9287-57665d48fc0b','--duration','1','--output',plan])
+         'e6ad8ce3-dc6e-5d94-9287-57665d48fc0b','--duration','1'])
+    with plan.open('xb') as f:f.write(raw_plan.encode('utf-8'))
     original_plan=plan.read_bytes();original_build=(build/'build.json').read_bytes()
     originals={p.name:p.read_bytes() for p in (build/'artifacts').iterdir()}
     target=output/'packet'

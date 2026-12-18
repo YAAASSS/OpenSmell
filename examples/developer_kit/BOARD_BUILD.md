@@ -86,7 +86,8 @@ After a successful build, install the kit wheel and prepare an explicit SDK plan
 with the dry-load profile and duration0.1–5 seconds. Then:
 
 ```sh
-opensmell plan data/multisource_diphenyl_ether.osmell --profile native/hardware/esp32/dry_load_profile.json --resource-id e6ad8ce3-dc6e-5d94-9287-57665d48fc0b --duration 1 --output caller-plan.json
+set -C # POSIX shell: refuse an existing plan file.
+opensmell plan data/multisource_diphenyl_ether.osmell --profile native/hardware/esp32/dry_load_profile.json --resource-id e6ad8ce3-dc6e-5d94-9287-57665d48fc0b --duration 1 > caller-plan.json
 python prepare_board_trial.py prepare --build-directory new-board-build --plan caller-plan.json --output-directory new-trial-packet
 python prepare_board_trial.py inspect --directory new-trial-packet
 ```
