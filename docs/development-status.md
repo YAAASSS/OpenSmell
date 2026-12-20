@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed passive Node Scent authoring — 2026-12-20
+
+The installed `scent-planning` CJS/ESM API and `opensmell-plan-scent-js` CLI now
+turn an existing imported graph plus an explicit caller policy into ordinary
+offline-plan0.1, retaining exact originals. No implicit XML import, fingerprint
+rebinding, transport or measurement. Shared independent XML/policy verifier;
+Python independently reconstructs Node output through its normal frame path.
+Exit: fresh local npm install outside checkout; API/CLI with no Python PATH;
+Python plan/source/policy parity, stale-before-output and collision proof.
+Close this public authoring boundary after that proof; no mapper catalogue.
+Next evaluate a caller-owned trial-table/dossier preparation entry in Node,
+using these existing plans and the existing consumer, to remove the remaining
+Python preparation step. Preserve explicit policy/source selection and separate
+execution; first vertical comparison only, not a second execution engine.
+Hardware electrical observations remain human NOT RUN.
+
 ## Installed independent Node Scent dossier consumer — 2026-12-18 evening
 
 #87 closes the first manual board handoff with main10/10; physical observations

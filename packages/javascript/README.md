@@ -196,3 +196,5 @@ policy verification before transport. See
 https://github.com/YAAASSS/OpenSmell/blob/main/docs/node-scent-experiments.md
 for complete kit commands, limits, vendored parser/license metadata and software
 proof. This is not a new importer, XML conformance or physical-odor claim.
+
+Passive Scent authoring: `require('@opensmell/graph-reader/scent-planning').planScentBytes(graphBytes, policyBytes)` (also ESM), or `opensmell-plan-scent-js GRAPH --policy POLICY --output NEW_FILE`. Returns ordinary offline-plan0.1 with exact original snapshots; no transport or inferred values. See [guide](../../docs/node-scent-experiments.md#passive-node-policy-planning).

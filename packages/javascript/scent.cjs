@@ -1,6 +1,6 @@
 'use strict';
 // Independent bounded MPEG-V2010 projection + literal-policy verification.
-// Private experiment mapper, not an XML importer, XSD validator or device chooser.
+// Shared bounded verifier; not an XML importer, XSD validator or device chooser.
 const {createHash}=require('node:crypto');
 const {SaxesParser}=require('./vendor/saxes/saxes.js');
 const {own,NumericToken,object,string,need,sha,parse,encode,number,same}=require('./json.cjs');
@@ -114,4 +114,24 @@ function planScentProfile(graphRaw,graph,profile,resourceId,duration){
   need(resourceId===selected[0].id&&duration===plan.duration,'Scent request selection/duration differs from policy');
   return norm({request:{resource_id:resourceId,duration},plan});
 }
-module.exports={KEY,scentSelections,planScentProfile};
+function planScentBytes(sourceInput,policyInput){
+  const {bytes}=require('./json.cjs');
+  const source=bytes(sourceInput,1048576),policy=bytes(policyInput,65536),p=parse(policy);
+  need(object(p)&&p.format==='org.opensmell.experimental.scent-plan-policy'&&p.version==='0.1'&&p.source_sha256===sha(source),'Scent policy/source binding mismatch');
+  const selected=[...scentSelections(source).values()].filter(e=>e.source_effect_id===p.effect_id);
+  need(selected.length===1,'Explicit imported effect selection required');
+  const plan=literalPlan(p);
+  const prepared=Buffer.from(encode({format:'org.opensmell.experimental.scent-plan',version:'0.1',source:snapshot(source),policy:snapshot(policy),plan,selection:{effect_id:p.effect_id,scent_uri:p.scent_uri},interpretation:'Caller application policy only; not odor reproduction or execution evidence'})+'\n');
+  need(prepared.length<=2*1048576,'Prepared Scent plan exceeds2MiB');
+  const profile=norm({format:'org.opensmell.experimental.mapping-profile',version:'0.1',mapper:'scent-literal',prepared:snapshot(prepared),capabilities:p.capabilities});
+  const request={resource_id:selected[0].id,duration:plan.duration};
+  // Reuse the consumer's whole reconstruction, including active/URI/value policy.
+  planScentProfile(source,parse(source),profile,request.resource_id,request.duration);
+  const profileRaw=Buffer.from(encode(profile)+'\n');
+  const artifact={format:'org.opensmell.experimental.offline-plan',version:'0.1',status:'planned',execution:'not_attempted',capability_basis:'supplied_profile_not_live_device',
+    source:{input:'retained-scent-graph',sha256:sha(source),document:parse(source)},
+    profile:{input:'derived-scent-profile (Node lossless JSON serialization)',sha256:sha(profileRaw),document:profile},request,plan,
+    limitations:['Explicit caller literal policy only; not source intensity normalization, execution or measured odor.','Interpreted values use the conservative safe binary64 subset. Derived profile digest identifies Node serialization; exact original source/policy bytes are retained.']};
+  const output=Buffer.from(encode(artifact)+'\n');need(output.length<=8*1048576,'Offline plan exceeds8MiB');return Uint8Array.from(output);
+}
+module.exports={KEY,scentSelections,planScentProfile,planScentBytes};

@@ -18,6 +18,31 @@ policy['capabilities']['channels'].append({'channel':9,'min_intensity':0,'max_in
 bundle['profiles'][last]=json.loads(export_scent_plan(prepare_scent_plan(graph,json.dumps(policy).encode())))['profile']['document']
 prepare_experiment_profiles((root/'trials.csv').read_bytes(),graph,json.dumps(bundle).encode(),sys.argv[2])
 """,dossier,live])
+ # Author a NEW plan using the installed Node package; Python independently checks it.
+ graph=(Path(dossier)/'source.osmell').read_bytes()
+ profile=next(iter(json.loads((Path(dossier)/'profiles.json').read_bytes())['profiles'].values()))
+ policy=base64.b64decode(json.loads(base64.b64decode(profile['prepared']['data']))['policy']['data'])
+ (output/'author-graph.osmell').write_bytes(graph);(output/'author-policy.json').write_bytes(policy)
+ author=output/'author.cjs'
+ author.write_text(r'''const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module'),{pathToFileURL}=require('node:url');
+ const kit=process.argv[2],out=process.argv[3],rq=createRequire(path.join(kit,'package.json')),api=rq('@opensmell/graph-reader/scent-planning');
+ require('node:child_process').spawn=()=>{throw Error('passive only')};global.fetch=()=>{throw Error('offline only')};process.env.PATH='';
+ (async()=>{const esm=await import(pathToFileURL(rq.resolve('@opensmell/graph-reader/scent-planning').replace(/cjs$/,'mjs')).href),g=fs.readFileSync(path.join(out,'author-graph.osmell')),p=fs.readFileSync(path.join(out,'author-policy.json'));const b=api.planScentBytes(g,p);assert.deepEqual(b,esm.planScentBytes(g,p));fs.writeFileSync(path.join(out,'author-api.json'),b);})();''')
+ run([node,author,kit,output])
+ author_cli=[node,kit/'node_modules/@opensmell/graph-reader/scent-plan-cli.cjs',output/'author-graph.osmell','--policy',output/'author-policy.json','--output',output/'author-cli.json']
+ run(author_cli,environment={**os.environ,'PATH':''});run(author_cli,expected=2)
+ assert (output/'author-api.json').read_bytes()==(output/'author-cli.json').read_bytes()
+ run([python,'-I','-c',r'''
+import sys,json,base64
+from pathlib import Path
+from opensmell.experimental.frame_export import encode_plan_frame
+from opensmell.experimental.scent_plan import inspect_scent_plan,prepare_scent_plan
+r=Path(sys.argv[1]);raw=(r/'author-api.json').read_bytes();doc=json.loads(raw);p=(r/'author-policy.json').read_bytes();g=(r/'author-graph.osmell').read_bytes()
+prepared=base64.b64decode(doc['profile']['document']['prepared']['data']);v=json.loads(prepared)
+assert base64.b64decode(v['source']['data'])==g and base64.b64decode(v['policy']['data'])==p
+assert inspect_scent_plan(prepared)==inspect_scent_plan(prepare_scent_plan(g,p))
+encode_plan_frame(raw,json.dumps(json.loads(p)['capabilities']).encode())
+''',output])
  command=json.dumps([str(node),str(kit/'software/device.cjs')]);script=output/'consumer.cjs'
  script.write_text(r'''
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');

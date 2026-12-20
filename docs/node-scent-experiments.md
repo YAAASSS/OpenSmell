@@ -21,7 +21,32 @@ This explicit software run gives A/B/A literal commands CH0=.25, CH0=.75, CH0=.2
 at0.1s each. Source XML intensity is not mapped. Python is not needed for this
 bundled first trial. The dossier can be moved; no build-time source path is needed.
 
-## Caller-owned preparation (Python at preparation only)
+## Passive Node policy planning
+
+With the local graph-reader package installed, prepare a NEW ordinary offline-plan0.1:
+
+```sh
+node node_modules/@opensmell/graph-reader/scent-plan-cli.cjs data/authored-scent-dossier/source.osmell --policy data/scent-plan-policy.json --output my-scent-plan.json
+```
+
+The `opensmell-plan-scent-js` bin accepts the same arguments. CJS and ESM expose
+`planScentBytes(graphBytes, policyBytes)` at `@opensmell/graph-reader/scent-planning`,
+returning a fresh Uint8Array synchronously. Invalid inputs throw; no process,
+transport or network is used. CLI validates before exclusive creation; existing
+outputs are never overwritten. Read/usage errors exit2, validation errors exit1.
+Source/policy limits are1MiB/64KiB, prepared2MiB, output8MiB.
+
+This authors a plan from an EXISTING imported graph and caller-owned explicit
+policy, not XML import, policy inference or dossier compilation. The supplied
+policy must match exact graph bytes; no silent fingerprint rebinding. Unknown
+source/policy bytes are retained. The plan's derived profile digest identifies
+Node lossless serialization, which can differ from Python; not authentication.
+The ordinary Python `opensmell encode-frame` path independently reconstructs it.
+Execution and observations remain separate explicit steps. The source intensity
+never supplies command values. The conservative interpreted binary64 subset and
+bounded XML verifier described below apply.
+
+## Caller-owned dossier preparation (Python)
 
 Install the kit's local Python wheel and two npm packages as in START_HERE.md.
 Prepare the supplied authored source and explicit A/B/A policy dossier, passively:
