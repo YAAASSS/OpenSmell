@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-20T17:01:25.585Z",
     "expires_at": "2026-12-20T21:01:25.585Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-20-node-dossier",
+    "commit": "d885bf285dcb923408bfe613f9eee7c4cd24036d",
+    "pr": 90,
+    "next_action": "Finish full suite and extracted installed Node preparation/software/analysis/recovery proof. Inspect final exact-head CI then merge/rebuild clean main."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-20T06:00",
@@ -952,6 +957,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786085585-498342a1124d88"
+    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786375304-c49c22c08fd7c"
   }
 }
