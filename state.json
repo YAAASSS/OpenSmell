@@ -11,7 +11,7 @@
     "branch": "autonomous/2026-12-20-node-scent-authoring",
     "commit": "888d1c9197f4c0b2034f5f9b93aa6d1c0c64ba93",
     "pr": 89,
-    "next_action": "Finish full suite and installed kit proof; check exact-head CI then merge and rebuild clean main."
+    "next_action": "Local3149/6skip,47focused, fresh npm checker and full extracted installed authoring/Python reconstruction proof passed. Wait exact-head CI20 then merge and rebuild clean main."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -994,6 +994,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-scent-author-1797742829780-e258b04a296b6-1797743055595-4d9ecad9dbfb68"
+    "revision": "node-scent-author-1797742829780-e258b04a296b6-1797743167102-af4f76e7ff23f8"
   }
 }
