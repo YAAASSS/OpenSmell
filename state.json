@@ -11,7 +11,7 @@
     "branch": "autonomous/2026-12-20-node-dossier",
     "commit": "d885bf285dcb923408bfe613f9eee7c4cd24036d",
     "pr": 90,
-    "next_action": "Finish full suite and extracted installed Node preparation/software/analysis/recovery proof. Inspect final exact-head CI then merge/rebuild clean main."
+    "next_action": "Local3164/6skip,47focused and full extracted installed Node recipe/CLI -> independent Python load -> software execution/analysis/exact recovery proof passed. Initial restore expected old dossier corrected to capture Node original bytes. Wait final head20CI then merge/rebuild clean main."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -957,6 +957,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786375304-c49c22c08fd7c"
+    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786519657-e292858be97a5"
   }
 }
