@@ -469,3 +469,5 @@ independent consumer verifies XML namespaces/projection, explicit policy/command
 and every trial before transport. No Python is needed in that consumer; source
 intensity/timing never supplies command values. Completion/Stop/unknown software
 receipts stay separate from the caller's historical observations and measurements.
+
+For a custom Node-only Scent comparison, follow `NODE_SCENT_EXPERIMENTS.md`: `prepare_scent_comparison.cjs` passively compiles explicit graph/A/B policies into a new dossier, then the existing installed experiment CLI can run it on the separately chosen software endpoint. No Python in this path; no physical or olfactory result.

@@ -198,3 +198,5 @@ for complete kit commands, limits, vendored parser/license metadata and software
 proof. This is not a new importer, XML conformance or physical-odor claim.
 
 Passive Scent authoring: `require('@opensmell/graph-reader/scent-planning').planScentBytes(graphBytes, policyBytes)` (also ESM), or `opensmell-plan-scent-js GRAPH --policy POLICY --output NEW_FILE`. Returns ordinary offline-plan0.1 with exact original snapshots; no transport or inferred values. See [guide](../../docs/node-scent-experiments.md#passive-node-policy-planning).
+
+Passive dossier preparation: experiment API exports `prepareExperimentProfiles(tableBytes, graphBytes, profilesBytes, newDirectory)` and `prepareScentExperiment(tableBytes, graphBytes, policiesByTrialId, newDirectory)`. CLI `opensmell-prepare-experiment-js TABLE --graph FILE --profiles FILE --output-directory NEW_DIR`. Existing0.2 contract, all-row preflight before exclusive creation, no transport. Parent must exist; late I/O may leave incomplete output. See the [Node comparison recipe](../../docs/node-scent-experiments.md#node-only-caller-owned-aba-preparation-and-run).
