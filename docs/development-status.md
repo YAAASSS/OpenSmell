@@ -5,6 +5,24 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed Node dossier preparation — 2026-12-20 evening
+
+PR89 closes single-plan Node authoring. Existing experiment CJS/ESM API now
+compiles caller CSV/graph/per-trial profiles into ordinary prepared-experiment0.2;
+prepareScentExperiment accepts explicit raw policy bytes per trial. Normal general
+CLI plus copied Node A/B/A recipe removes Python preparation from this first
+custom comparison. Whole consumer preflight runs in memory before output; exact
+sources, original policies, fixed filenames and existing execution rules remain.
+Exit: fresh installed kit without Python PATH; new Node-produced dossier loaded
+independently by Python/Node, original input removal/move, normal CLI, separate
+software completion/Stop/loss and conservative tails, stale/collision rejection.
+Close this first Node preparation-to-consumption comparison after proof; no
+second engine, CSV variants or mapper catalogue by default. Next whole-kit
+candidate: a concise installable onboarding walkthrough spanning source,
+explicit plan, dossier and independent software receipt; choose a concrete
+remaining adoption gap from the normal entry, not another diagnostic layer.
+Hardware electrical observation remains human NOT RUN.
+
 ## Installed passive Node Scent authoring — 2026-12-20
 
 The installed `scent-planning` CJS/ESM API and `opensmell-plan-scent-js` CLI now

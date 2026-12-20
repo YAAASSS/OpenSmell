@@ -98,11 +98,13 @@ async function selections(graph) {
   need(same(graph,parse(Buffer.from(encode(expected)))),'Source composition differs from complete exact selections');
   return byId;
 }
-async function prepare(directory) {
-  const root=fs.realpathSync(directory),manifestRaw=read(root,'experiment.json',1048576),m=parse(manifestRaw);
+async function prepare(directory, supplied) {
+  const root=supplied?null:fs.realpathSync(directory);
+  const input=(name,bound)=>{if(!supplied)return read(root,name,bound);const b=supplied[name];need(b&&b.length<=bound,'Missing/oversized prepared file: '+name);return b;};
+  const manifestRaw=input('experiment.json',1048576),m=parse(manifestRaw);
   need(object(m)&&m.format==='org.opensmell.experimental.prepared-experiment'&&['0.1','0.2'].includes(m.version)&&m.status==='prepared'&&m.execution==='not_attempted'&&m.experimental===true&&m.physical_validation===false,'Prepared experiment0.1/0.2 required');
   const profileName=m.version==='0.2'?'profiles.json':'profile.json';
-  const inputs={'trials.csv':read(root,'trials.csv',65536),'source.osmell':read(root,'source.osmell',8*1048576),[profileName]:read(root,profileName,1048576)};
+  const inputs={'trials.csv':input('trials.csv',65536),'source.osmell':input('source.osmell',8*1048576),[profileName]:input(profileName,1048576)};
   const records=table(inputs['trials.csv']),graph=parse(inputs['source.osmell']),profiles=parse(inputs[profileName]);
   const isScent=own(graph,SCENT);
   need(!isScent||!own(graph,CORE)&&!own(graph,CORES),'Ambiguous Scent/Core conventions');
@@ -118,7 +120,7 @@ async function prepare(directory) {
     const source=sources.get(record.resource_id);need(source,'Trial must select an explicit composed resource ID');
     const recomputed=isScent?planScentProfile(inputs['source.osmell'],graph,selected,record.resource_id,duration):parse(await planCoreBytes(source.core,profileRaw,{representationIndex:source.index,duration}));
     need(record.resource_id===recomputed.request.resource_id,'Source selection/trial binding mismatch');
-    const name='plan-'+String(i+1).padStart(3,'0')+'.json',b=read(root,name,8*1048576);size+=b.length;need(size<=16*1048576,'Combined plans exceed16MiB');
+    const name='plan-'+String(i+1).padStart(3,'0')+'.json',b=input(name,8*1048576);size+=b.length;need(size<=16*1048576,'Combined plans exceed16MiB');
     const a=parse(b);need(object(a),'Plan artifact object required');
     for(const [k,v]of Object.entries({format:'org.opensmell.experimental.offline-plan',version:'0.1',status:'planned',execution:'not_attempted',capability_basis:'supplied_profile_not_live_device'}))need(a[k]===v,'Unexecuted plan required: '+k);
     need(object(a.source)&&Object.keys(a.source).length===3&&a.source.input==='source.osmell'&&a.source.sha256===sha(inputs['source.osmell'])&&same(a.source.document,graph),'Plan source mismatch');
@@ -140,6 +142,54 @@ async function prepare(directory) {
   need(object(m.files)&&Object.keys(m.files).length===Object.keys(files).length&&Object.keys(files).every(k=>own(m.files,k)),'Exact retained file inventory required');
   for(const [name,b]of Object.entries(files)){const entry=m.files[name];need(object(entry)&&entry.sha256===sha(b)&&number(entry.byte_count,'file byte_count',true)===b.length,'File hash/size mismatch: '+name);}
   return {plans,context:{manifest:snapshot(manifestRaw),retained_inputs:Object.fromEntries(Object.entries(inputs).map(([k,b])=>[k,snapshot(b)])),trial_order:trials},total};
+}
+/** Explicit policy bytes per trial; no implicit selection or table generation. */
+async function prepareScentExperiment(tableInput,graphInput,policies,directory) {
+  const {bytes}=require('./json.cjs'),{planScentBytes}=require('./scent.cjs');
+  const tableRaw=bytes(tableInput,65536),graphRaw=bytes(graphInput,1048576);
+  need(object(policies)&&Object.keys(policies).length>=1&&Object.keys(policies).length<=16&&Object.keys(policies).every(id),'Explicit1..16 trial-ID policy byte inputs required');
+  const profiles=Object.fromEntries(Object.entries(policies).map(([k,b])=>[k,parse(planScentBytes(graphRaw,b)).profile.document]));
+  const bundle=Buffer.from(encode({format:'org.opensmell.experimental.trial-profiles',version:'0.1',profiles})+'\n');
+  return prepareExperimentProfiles(tableRaw,graphRaw,bundle,directory);
+}
+/** Passive compiler for the same per-trial0.2 contract consumed below. */
+async function prepareExperimentProfiles(tableInput,graphInput,profilesInput,directory) {
+  const {bytes}=require('./json.cjs');
+  const tableRaw=bytes(tableInput,65536),graphRaw=bytes(graphInput,8*1048576),profilesRaw=bytes(profilesInput,1048576);
+  need(typeof directory==='string'&&directory.length>0,'Explicit new output directory required');
+  const records=table(tableRaw),graph=parse(graphRaw),bundle=parse(profilesRaw);
+  need(object(bundle)&&bundle.format==='org.opensmell.experimental.trial-profiles'&&bundle.version==='0.1'&&object(bundle.profiles),'Explicit trial-profiles0.1 required');
+  const isScent=own(graph,SCENT);
+  need(!isScent||!own(graph,CORE)&&!own(graph,CORES),'Ambiguous Scent/Core conventions');
+  const sources=isScent?scentSelections(graphRaw):await selections(graph);
+  const files={'trials.csv':tableRaw,'source.osmell':graphRaw,'profiles.json':profilesRaw},trials=[];let total=0;
+  for(let i=0;i<records.length;i++) {
+    const record=records[i],selected=bundle.profiles[record.trial_id],text=record.duration.trim();
+    need(/^[+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(text),'Explicit decimal duration required');
+    const duration=Number(text);need(Number.isFinite(duration)&&duration>0,'Positive duration required');total+=duration;need(total<=120,'Total duration exceeds120s');
+    const source=sources.get(record.resource_id);need(source&&object(selected),'Explicit source/profile for every trial required');
+    const profileRaw=Buffer.from(pyCompact(selected));
+    const recomputed=isScent?planScentProfile(graphRaw,graph,selected,record.resource_id,duration):parse(await planCoreBytes(source.core,profileRaw,{representationIndex:source.index,duration}));
+    const name='plan-'+String(i+1).padStart(3,'0')+'.json';
+    const artifact={format:'org.opensmell.experimental.offline-plan',version:'0.1',status:'planned',execution:'not_attempted',capability_basis:'supplied_profile_not_live_device',
+      source:{input:'source.osmell',sha256:sha(graphRaw),document:graph},profile:{input:'profiles.json',sha256:sha(profileRaw),document:selected},
+      request:recomputed.request,plan:recomputed.plan,
+      [TRIAL]:{ordinal:i+1,record,table_sha256:sha(tableRaw)},
+      limitations:['Caller mapping and supplied capabilities; no command, observed execution or odor result.']};
+    files[name]=Buffer.from(encode(artifact)+'\n');trials.push({ordinal:i+1,trial_id:record.trial_id,record,plan_file:name});
+  }
+  const manifest={format:'org.opensmell.experimental.prepared-experiment',version:'0.2',status:'prepared',experimental:true,execution:'not_attempted',physical_validation:false,
+    total_requested_duration:total,trials,files:Object.fromEntries(Object.entries(files).map(([k,b])=>[k,{sha256:sha(b),byte_count:b.length}])),
+    limits:['CSV order is caller design, not randomized or scientifically validated.','Preparation is passive; separate explicit invocation required for execution.','Hashes identify bytes, not authenticity or measured odor.']};
+  files['experiment.json']=Buffer.from(encode(manifest)+'\n');
+  // Reuse the whole consumer preflight in memory, before ANY output mutation.
+  await prepare(null,files);
+  fs.mkdirSync(directory); // exclusive; parent must already exist
+  fs.writeFileSync(path.join(directory,'experiment.json'),' {"status":"incomplete","execution":"not_attempted"}\n',{flag:'wx'});
+  for(const [name,b] of Object.entries(files))if(name!=='experiment.json')fs.writeFileSync(path.join(directory,name),b,{flag:'wx'});
+  fs.writeFileSync(path.join(directory,'experiment.pending'),files['experiment.json'],{flag:'wx'});
+  fs.renameSync(path.join(directory,'experiment.pending'),path.join(directory,'experiment.json'));
+  return JSON.parse(encode(manifest));
 }
 async function loadPreparedExperiment(directory) {
   const p=await prepare(directory);
@@ -192,4 +242,4 @@ async function runPreparedExperiment(directory,connect,{expectedDeviceId,onProgr
   }
   await save();return report;
 }
-module.exports={loadPreparedExperiment,runPreparedExperiment};
+module.exports={loadPreparedExperiment,runPreparedExperiment,prepareExperimentProfiles,prepareScentExperiment};

@@ -62,11 +62,11 @@ def verify(kit,python,output,run):
  assert [t['receipt_state'] for t in stopped['tables']['trials']]==['stopped','not_attempted','not_attempted']
  assert len(stopped['tables']['measurements'])==9
  from .node_scent_proof import verify as verify_node_scent
- node_scent,node_analysis=verify_node_scent(kit,python,workspace/'dossier',stop_workspace/'dossier',original['observations.osmell'],original['bindings.csv'],output/'independent-node',run)
+ node_scent,node_analysis,node_dossier=verify_node_scent(kit,python,workspace/'dossier',stop_workspace/'dossier',original['observations.osmell'],original['bindings.csv'],output/'independent-node',run)
  assert (node_analysis/'measurements.csv').read_bytes()==(direct/'measurements.csv').read_bytes()
  from .analysis_restore_proof import capture,verify as verify_restore
  cases={label:capture(path,workspace/'dossier') for label,path in analyses.items()}
- cases['node-sdk']=capture(node_analysis,workspace/'dossier')
+ cases['node-sdk']=capture(node_analysis,node_dossier)
  cases['stop']=capture(output/'stop-analysis',stop_workspace/'dossier')
  # Only analysis bytes and independent expected-file bytes remain in memory.
  # Remove all original source workspaces, reports and analyses before recovery.

@@ -29,6 +29,7 @@ PAYLOADS = {
     "data/authored-scent-bindings.csv": "examples/mpegv/authored-bindings.csv",
     "SCENT_COMPARISON.md": "docs/scent-comparison.md",
     "prepare_scent_comparison.py": "examples/mpegv/prepare_comparison.py",
+    "prepare_scent_comparison.cjs": "examples/mpegv/prepare_comparison.cjs",
     "data/scent-plan-policy-b.json": "examples/mpegv/plan-policy-b.json",
     "SCENT_PLAN.md": "docs/scent-planning.md",
     "data/scent-plan-policy.json": "examples/mpegv/plan-policy.json",

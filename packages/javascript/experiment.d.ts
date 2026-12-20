@@ -28,3 +28,10 @@ export function runPreparedExperiment(directory:string,connect:()=>Promise<Exper
   onProgress?:(report:ExperimentReport)=>void|Promise<void>;
   stopRequested?:(report:ExperimentReport)=>boolean|Promise<boolean>;
 }):Promise<ExperimentReport>;
+
+/** Passive0.2 compilation. Exact original bytes retained, all trials preflight before
+ * exclusive directory creation. Parent must exist; late I/O can leave incomplete output. */
+export function prepareExperimentProfiles(table:Uint8Array,graph:Uint8Array,profiles:Uint8Array,directory:string):Promise<Record<string,unknown>>;
+
+/** Explicit per-trial raw literal Scent policy bytes; no inferred selection/order. */
+export function prepareScentExperiment(table:Uint8Array,graph:Uint8Array,policies:Record<string,Uint8Array>,directory:string):Promise<Record<string,unknown>>;

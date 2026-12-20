@@ -46,6 +46,46 @@ Execution and observations remain separate explicit steps. The source intensity
 never supplies command values. The conservative interpreted binary64 subset and
 bounded XML verifier described below apply.
 
+## Node-only caller-owned A/B/A preparation and run
+
+With the local graph-reader and lifecycle-client packages installed, use the
+copied recipe from the extracted kit root:
+
+```sh
+node prepare_scent_comparison.cjs data/authored-scent-dossier/source.osmell data/scent-plan-policy.json data/scent-plan-policy-b.json --output-directory my-node-dossier
+node node_modules/@opensmell/graph-reader/experiment-cli.cjs my-node-dossier --software-command-json '["node","software/device.cjs"]' --expected-device-id opensmell-node-simulator-001 --output new-node-receipt.json
+```
+
+This explicit authored A/B/A design is not randomized or scientifically validated.
+The graph must already be imported; policies supply literal values, duration,
+source fingerprint and capabilities. The recipe never rebinds fingerprints or
+chooses a device. Preparation and software execution are separate invocations.
+No Python is needed for either Node step. Policy originals survive inside each
+prepared profile; CSV/graph/profile bundle bytes survive as fixed dossier files.
+
+For caller-owned tables, CJS/ESM `@opensmell/graph-reader/experiment` exports:
+
+- `prepareScentExperiment(tableBytes, graphBytes, policiesByTrialId, newDirectory)`:
+  policiesByTrialId maps each explicit CSV trial ID to its raw policy Uint8Array.
+- `prepareExperimentProfiles(tableBytes, graphBytes, profilesBytes, newDirectory)`:
+  uses the existing trial-profiles0.1 bundle from explicit Core or Scent plans.
+
+The general CLI is `opensmell-prepare-experiment-js TABLE --graph FILE --profiles
+FILE --output-directory NEW_DIR` (or invoke prepare-experiment-cli.cjs via Node).
+No new dossier version or execution engine is introduced: both create existing
+prepared-experiment0.2 with generated fixed plan filenames. Unknown original
+bytes remain retained. General profiles use the existing Node consumer's bounded
+Core quantitative/Scent subset and conservative canonical numeric spelling.
+
+All rows, selections, profiles, recompiled plans,1024-byte frames and combined
+bounds are preflighted in memory before ANY output creation. CSV<=64KiB,
+graph<=8MiB (Scent1MiB),profile bundle<=1MiB,1..16 trials,total<=120s,combined
+plans<=16MiB; policy originals<=64KiB each. A new directory with an existing parent
+is required. Collisions preserve prior files. Later I/O failure can leave an
+incomplete directory; there is no overwrite, cleanup, automatic retry or resume.
+The final manifest replaces an incomplete marker only after fixed files are
+written. Both existing Python and Node loaders revalidate it before execution.
+
 ## Caller-owned dossier preparation (Python)
 
 Install the kit's local Python wheel and two npm packages as in START_HERE.md.
