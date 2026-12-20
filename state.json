@@ -11,7 +11,7 @@
     "branch": "autonomous/2026-12-20-node-scent-authoring",
     "commit": "888d1c9197f4c0b2034f5f9b93aa6d1c0c64ba93",
     "pr": 89,
-    "next_action": "Rebuild and verify clean merged main kit; save Work/demo, check main CI and release.",
+    "next_action": "Merged main2ac0157 matches tested tree; rebuilt full extracted kit passed including no-Python installed authoring/Python verification. Demo saved. Wait main CI, finish Work handoff and release.",
     "merged_main": "2ac0157c724d19096e606382494b0fc2b3817a48"
   },
   "last_result": {
@@ -995,6 +995,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-scent-author-1797742829780-e258b04a296b6-1797743457918-650c06cb88ba4"
+    "revision": "node-scent-author-1797742829780-e258b04a296b6-1797743669470-a36e8fdf1d83f"
   }
 }
