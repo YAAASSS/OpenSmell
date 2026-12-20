@@ -11,7 +11,7 @@
     "branch": "autonomous/2026-12-20-node-dossier",
     "commit": "d885bf285dcb923408bfe613f9eee7c4cd24036d",
     "pr": 90,
-    "next_action": "Rebuild and verify clean merged main kit; save Work/demo, check main CI and release.",
+    "next_action": "Merged main03f5c0a matches tested tree; rebuilt full extracted kit passed, archive saved. Wait main CI, finish Work handoff and release. New Node-produced dossier completion proven; long Stop/loss controls remain existing Python-prepared variants.",
     "merged_main": "03f5c0af953b090c37ec77aa8ffa54f342a97e87"
   },
   "last_result": {
@@ -958,6 +958,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786739533-8e4484e50cb9"
+    "revision": "node-dossier-1797786084245-7e5ef13fdd5b88-1797786896291-b063c585ef6e2"
   }
 }
