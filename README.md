@@ -1642,6 +1642,11 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+The optional source kit now links [Node-prepared Scent comparisons to the actual
+native dry-load software sketch](examples/developer_kit/NATIVE_SCENT.md), with
+separate mock PWM/deadline traces and no physical execution.
+
+
 The [independent Node Scent experiment consumer](docs/node-scent-experiments.md)
 loads moved retained Scent dossiers, revalidates XML/projection/literal policies,
 and produces its own software receipts without Python in the consumer.

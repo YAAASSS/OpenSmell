@@ -76,6 +76,8 @@ def main():
         node=json.loads(run(['node','try_client.cjs',json.dumps([str(host),'--realtime','--simulate-enable']),'opensmell-esp32-dry-load-001','device-plan.json']))
         assert [node[k]['state'] for k in ['completed','stopped','unknown']]==['completed','stopped','unknown']
         (args.output/'node.json').write_text(json.dumps(node,indent=2)+'\n')
+        from .native_scent_proof import verify as verify_scent
+        result['native_scent']=verify_scent(kit,host,compiler,python,Path(shutil.which('node')).resolve(),args.output/'native-scent',env,run)
         result['quantitative']=verify_quantitative(kit,host,compiler,python,Path(shutil.which('node')).resolve(),args.output/'quantitative',env,run)
         node_path=str(compiler.parent) if os.name=='nt' else str(kit/'no-python-on-path')
         assert all(shutil.which(name,path=node_path) is None for name in ('python','python3','py'))
