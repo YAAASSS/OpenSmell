@@ -1,115 +1,103 @@
 {
   "schema_version": 1,
-  "last_completed_brussels_date": "2026-12-20",
-  "last_processed_main_sha": "03f5c0af953b090c37ec77aa8ffa54f342a97e87",
-  "lease": {
-    "owner": "native-scent-1797872188784-cf9c3757bbafc8",
-    "acquired_at": "2026-12-21T16:56:30.354Z",
-    "expires_at": "2026-12-21T20:56:30.355Z"
-  },
-  "open_work": {
-    "branch": "autonomous/2026-12-21-native-scent",
-    "commit": "39387ada3b38f7a20a66b51c8704fd8ee5d49279",
-    "pr": 91,
-    "next_action": "Merged main059a58d matches tested tree; rebuilt full extracted native kit with serial wheel passed, source ZIP saved. Finish main CI, Work+Monday weekly review and release.",
-    "merged_main": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c"
-  },
+  "last_completed_brussels_date": "2026-12-21",
+  "last_processed_main_sha": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
+  "lease": null,
+  "open_work": null,
   "last_result": {
     "session_kind": "scheduled",
-    "slot": "2026-12-20T18:00",
-    "objective": "Installed Node caller dossier preparation with explicit per-trial Core/Scent profiles and Node-only A/B/A recipe",
-    "tested_commit": "d885bf285dcb923408bfe613f9eee7c4cd24036d",
-    "tested_tree": "d88535155cea1e4f835de2dcda10c7076ddd8409",
+    "slot": "2026-12-21T18:00",
+    "objective": "Node-prepared source-retaining Scent comparison to actual native dry-load software sketch",
+    "tested_commit": "39387ada3b38f7a20a66b51c8704fd8ee5d49279",
+    "tested_tree": "92cd50fb92b883d2bd9dbb53257860d45aaa9918",
     "merged": true,
-    "pull_request": 90,
-    "feature": "Existing experiment CJS/ESM API prepares ordinary0.2 dossiers from CSV/graph/profile bytes, or explicit raw Scent policies per trial; general prepare CLI and copied Node A/B/A recipe. All consumer preflight reused in memory before output; exact retained inputs/fixed filenames/exclusive directory/incomplete marker. Existing execution logic unchanged.",
+    "pull_request": 91,
+    "feature": "Optional source kit adds passive prepare_native_scent.cjs, explicit authored native A/B policies and normal guide; reuses installed public planner/dossier API and existing native independent client. Target identity/channel/duration checks before output, no policy rebinding. Compiles actual sketch host with fake GPIO/time only; no SDK/protocol/firmware behavior change.",
     "checks": {
-      "focused": "47 passed, including15 new compiler cases and32 retained Scent consumer cases",
-      "full_suite": "3164 passed,6 optional RDKit skipped;129.18s",
-      "installed_packs": "Fresh offline npm inventory/CJS/ESM/bin passed",
-      "installed_vertical": "Fresh extracted kit: actual Node-only raw policy recipe and general CLI with no Python PATH, independent Python dossier loader/recompilation, existing independent Node software completion/Stop/loss/late-live-zero-render, equal9 historical measurement values, exact analysis-only restoration after original deletion passed",
-      "proof_correction": "First restore check captured old Python dossier; corrected expected independent original-file bytes to actual Node-produced dossier. Exact recovery assertions unchanged.",
+      "focused": "11 passed; packed local npm fixture, target mismatch before output, passive no child/network, exact policy/graph originals incl opaque integer, collision and independent Python reconstruction",
+      "full_suite": "3175 passed,6 optional RDKit skipped;147.97s",
+      "installed_native": "Full extracted native-kit gate passed after explicitly supplying pyserial3.5 wheel; actual g++ host build, no Python on Node prepare/consumer PATH, moved dossier/original input deletion, exact source/policy/plan snapshots, independent Python revalidation, completion/Stop/loss/unarmed and distinctIDs, collision no child",
+      "separate_trace": "Actual sketch compiled for host; separate deterministic replay of all3 exact retained plans, fake PWM_CH0=[64,191,64], zero after each fake-clock deadline. Not telemetry from application receipt runs or execution of ESP32 binary",
+      "setup_correction": "First broad native gate lacked optional PySerial in isolated venv and failed existing owned-PTY step, new Scent path passed. Explicit --serial-wheel rerun passed whole gate; no code/deadline/guard weakening.",
       "pr_ci": {
         "passed": 20,
         "total": 20,
-        "sha": "d885bf285dcb923408bfe613f9eee7c4cd24036d"
+        "sha": "39387ada3b38f7a20a66b51c8704fd8ee5d49279"
       },
       "main_ci": {
         "passed": 10,
         "total": 10,
-        "sha": "03f5c0af953b090c37ec77aa8ffa54f342a97e87",
+        "sha": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
         "observed": [
-          {
-            "name": "compile-and-bench (ubuntu-latest)",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078129/job/156305056668"
-          },
-          {
-            "name": "Portable Python / JavaScript interoperability",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056307"
-          },
-          {
-            "name": "Clean offline kit / Linux x86_64 CPython 3.12",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056246"
-          },
-          {
-            "name": "Optional RDKit molecular interoperability / Python 3.12",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056237"
-          },
-          {
-            "name": "compile-and-bench (windows-2025)",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078129/job/156305056236"
-          },
-          {
-            "name": "Python 3.12",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056217"
-          },
-          {
-            "name": "Python 3.10",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056198"
-          },
-          {
-            "name": "Optional actual LSL marker interoperability / Python 3.12",
-            "status": "completed",
-            "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056089"
-          },
           {
             "name": "Python 3.11",
             "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305056022"
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295323"
           },
           {
             "name": "Python 3.13",
             "status": "completed",
             "conclusion": "success",
-            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50655078109/job/156305055783"
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295178"
+          },
+          {
+            "name": "Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295004"
+          },
+          {
+            "name": "Python 3.10",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294988"
+          },
+          {
+            "name": "Clean offline kit / Linux x86_64 CPython 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294986"
+          },
+          {
+            "name": "Optional RDKit molecular interoperability / Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294920"
+          },
+          {
+            "name": "Portable Python / JavaScript interoperability",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294857"
+          },
+          {
+            "name": "Optional actual LSL marker interoperability / Python 3.12",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294450"
+          },
+          {
+            "name": "compile-and-bench (windows-2025)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356670/job/156959294355"
+          },
+          {
+            "name": "compile-and-bench (ubuntu-latest)",
+            "status": "completed",
+            "conclusion": "success",
+            "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356670/job/156959293794"
           }
         ]
       },
-      "clean_main": "Clean merged main matched tested tree; rebuilt full extracted installed kit passed with Node-produced dossier completion, independent Python loading, equal historical analysis and exact recovery",
-      "stop_loss_scope": "Existing long Python-prepared control dossiers; not claimed newly prepared by Node"
+      "clean_main": "Clean merged main matched tested tree; rebuilt full extracted native kit passed with explicit serial-wheel, actual g++ host build and new native Scent proof repeated"
     },
     "limitations": [
-      "Experimental per-trial0.2 preparation only; imported graph required, no Node XML importer or new protocol/engine",
-      "Existing Core quantitative and bounded direct untimed XML1.0 UTF-8 Scent subset with conservative numeric/canonical spelling; all original unknown bytes retained",
-      "Existing parent/new exclusive output directory required; late IO may leave incomplete folder; no overwrite/automatic cleanup/retry/resume",
-      "CSV order caller design, not randomized/scientific validity; source intensity/timing/chemistry/capabilities never inferred",
-      "No physical port/flash/board command/electrical/olfactory or outside adoption evidence; human hardware gate NOT RUN"
+      "Experimental host build only; fake time/enable/PWM. No electrical/flow/odor or outside adoption evidence, no physical port/command/flash/diffusion",
+      "Already imported graph required; raw XML import still Python. Original caller raw policies retained, no source intensity/timing/chemical inference or automatic target selection",
+      "Trusted explicit compiler/program, no sandbox or bit-identical build guarantee; hashes/inventory not authentication",
+      "New outputs/parent required; late IO may leave incomplete output, no automatic overwrite/cleanup/retry/resume"
     ],
     "platform_blocker": null,
     "coordination": {
@@ -119,194 +107,44 @@
       "renewed": false,
       "existing_automation_unchanged": true
     },
-    "commit": "03f5c0af953b090c37ec77aa8ffa54f342a97e87",
+    "commit": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
     "main_artifacts": {
-      "archive_sha256": "6f9915659d29ce1d57c127efdecf2ec8428fe4e22d64199549b678e3fbe0b163",
-      "bytes": 552405,
+      "archive_sha256": "fd28a79d232543af1d5e6281bac78b164be7398a24388807d10a50c4242fad0b",
+      "bytes": 743056,
       "source": {
         "repository": "https://github.com/YAAASSS/OpenSmell",
-        "checkout_commit": "03f5c0af953b090c37ec77aa8ffa54f342a97e87",
+        "checkout_commit": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
         "checkout_dirty": false,
         "artifact_relation": "Built locally from this checkout; hashes identify included artifacts, not a signed build."
       },
+      "host_build": {
+        "result": "built",
+        "physical_validation": false,
+        "inventory_sha256": "1be0d3455cd6d57b79e6e11a035e9b6daf3404a5bea83f1f193dddf3691d3f2c",
+        "dependency": {
+          "name": "ArduinoJson",
+          "version": "7.2.1",
+          "commit": "f9fe8557f13d8949eafd49ebd93a2929c4e5065f",
+          "source": "https://github.com/bblanchon/ArduinoJson",
+          "selection": "committed src/ and LICENSE.txt blobs"
+        },
+        "compiler": "/usr/bin/x86_64-linux-gnu-g++-14",
+        "executable_sha256": "1040013e307cd405b3e3ddd98ba94c082271df925cd7d81479718c0f880d1be8"
+      },
       "packages": {
-        "packages/opensmell-0.1.0-py3-none-any.whl": "ce9c6252c870511fa30b1aedeefb3d0fb933fc6e46eb1e06fedd974828a92d12",
+        "packages/opensmell-0.1.0-py3-none-any.whl": "585e02493c9f22897cba85b02df55149d56d9336d7666281dcae095ce304ee15",
         "packages/opensmell-graph-reader-0.1.0-experimental.0.tgz": "8f6241244d06c8af437377b6e1cda57802831687ac5b6d03dacb0ddc1ef3a06b",
         "packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz": "d82b610296e189b431c703856b4127ae39e9040eb6249ec643ebe4f46bbc53e4"
       }
     },
-    "demo_library_file_id": "libfile_fde3_f-7d5dfff1aecc8191a26eeec11416b73b_44ff1f20787081919dd91de18843de02",
-    "handoff_library_file_id": "libfile_fde3_f-9d83998a81c08191be210ccd40385d03_44ff1f20787081919dd91de18843de02",
-    "handoff_sha256": "a3ad6404950cb5a7d4fdf33c59ea02fe9dd9c7bfeb8331466087c072dcdd0dc2",
-    "lease_acquired_at": "2026-12-20T17:01:25.585Z",
-    "completed_at": "2026-12-20T17:17:23.752Z",
-    "elapsed_under_lease_minutes": 15.96945
+    "demo_library_file_id": "libfile_fde3_f-57ae0f657a60819195bfa5464c189b5b_44ff1f20787081919dd91de18843de02",
+    "handoff_library_file_id": "libfile_fde3_f-c6a98b6ea0d4819191b526b029ee3602_44ff1f20787081919dd91de18843de02",
+    "handoff_sha256": "d6f458882edfbd9cdcfb50e79e26d0e5dd00e8207e064a4b7972085281269830",
+    "lease_acquired_at": "2026-12-21T16:56:30.354Z",
+    "completed_at": "2026-12-21T17:15:16.450Z",
+    "elapsed_under_lease_minutes": 18.768283333333333
   },
   "recent_sessions": [
-    {
-      "session_kind": "scheduled",
-      "slot": "2026-12-13T18:00",
-      "objective": "Retained Scent policy export into normal offline sequence/dossier consumers and reproducible A/B/A software comparison",
-      "commit": "ead8205110b93b38edbaf47ce29cd2b03b40f1c6",
-      "tested_commit": "7d774fcc60a4f0436afc1ce4a88b9bb941b411fe",
-      "tested_tree": "0093f4d1f020ffcb74012f7f2a12a09e45c63291",
-      "merged": true,
-      "pull_request": "https://github.com/YAAASSS/OpenSmell/pull/83",
-      "feature": "Installed export-scent-plan/API outputs existing offline-plan0.1 with full prepared snapshot-backed scent-literal mapping profile. Existing planner/frame/sequence/dossier consumers revalidate source, policy, selected effect/URI, literal duration/capabilities before lazy transport. SDK-only copied A/B/A recipe composes ordinary prepared-experiment0.2 with two explicit policies on one source. Exact caller policy bytes retained separately from derived profile JSON fingerprint. RFC0015 extension documented but remains Draft; no new executor/protocol.",
-      "checks": {
-        "prior_main82": {
-          "passed": 10,
-          "total": 10
-        },
-        "focused": {
-          "passed": 49,
-          "new_cases": 12,
-          "scope": "Existing source/policy/transport cases plus12 new; repeated after final provenance correction"
-        },
-        "local_full": {
-          "passed": 3053,
-          "skipped": 6,
-          "seconds": 152.85,
-          "warnings": 1,
-          "scope": "Final corrected tree; optional RDKit absent, pinned scientific requirements installed; external anyio pytest warning"
-        },
-        "head_ci": {
-          "passed": 20,
-          "total": 20,
-          "sha": "7d774fcc60a4f0436afc1ce4a88b9bb941b411fe"
-        },
-        "installed_extracted_kit": true,
-        "fresh_main": {
-          "passed": true,
-          "clean": true,
-          "tree_matches_tested": true,
-          "archive_sha256": "35b10758e4c9df76432b81a494ec954c0a46836e843c66099f0ec8a026d811fb",
-          "archive_bytes": 465845,
-          "wheel_sha256": "f1622e0e17893427bd2a69ba70e42ecee82da2c6ef00f5f4bfc46a32f8f861cc",
-          "complete_extracted_installed_verifier": true,
-          "normal_run_sequence": true,
-          "normal_run_experiment": true,
-          "python_client_python_node_endpoints_completed": true,
-          "ABA_intensities": [
-            0.25,
-            0.75,
-            0.25
-          ],
-          "three_distinct_execution_ids": true,
-          "moved_removed_sources_recovered": true,
-          "explicit_5s_stop_and_unattempted_tails": true,
-          "stale_collision_refused": true
-        },
-        "targeted_injected_loss_unattempted_tail": true,
-        "preflight_invalid_last_step_no_transport": true,
-        "main_ci": {
-          "passed": 10,
-          "total": 10,
-          "sha": "ead8205110b93b38edbaf47ce29cd2b03b40f1c6",
-          "runs": [
-            "49140107359",
-            "49140107314"
-          ],
-          "observed": [
-            {
-              "name": "Python 3.13",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804380"
-            },
-            {
-              "name": "Portable Python / JavaScript interoperability",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804362"
-            },
-            {
-              "name": "Python 3.11",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804301"
-            },
-            {
-              "name": "Python 3.12",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804287"
-            },
-            {
-              "name": "Optional RDKit molecular interoperability / Python 3.12",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804253"
-            },
-            {
-              "name": "Python 3.10",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804248"
-            },
-            {
-              "name": "Optional actual LSL marker interoperability / Python 3.12",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804236"
-            },
-            {
-              "name": "compile-and-bench (windows-2025)",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107314/job/151162804083"
-            },
-            {
-              "name": "compile-and-bench (ubuntu-latest)",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107314/job/151162804025"
-            },
-            {
-              "name": "Clean offline kit / Linux x86_64 CPython 3.12",
-              "status": "completed",
-              "conclusion": "success",
-              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/job/151162804011"
-            }
-          ]
-        }
-      },
-      "limitations": [
-        "Historical untimed MPEG-V2010 subset; no full/new-edition conformance. Caller literal policy only, no source intensity/time/vocabulary inference, chemical/perceptual equivalence or Observation.",
-        "Node is independent software endpoint driven by installed Python client for this dossier proof. Independent JS Core dossier mapper is not extended; no Node Scent mapping/adoption claim.",
-        "Source1MiB/policy64KiB/prepared2MiB, existing offline8MiB,combined16MiB,profile bundle1MiB,dossier1..16,total120s. Valid large upstream inputs may exceed downstream bounds and refuse without stripping.",
-        "Exact unknown source/policy bytes retained; derived profile SHA identifies generated profile JSON, original policy SHA remains separate; consistency not authentication. Exclusive outputs not durable transactions.",
-        "Local installed proof inherits dependencies; no new closed offline target/dependency/job/automation or RFC maturity/protocol promotion.",
-        "Software completion/Stop/lost-reply uncertainty are not electrical/olfactory measurements. No physical command/flash/diffusion/spend/tag/release or independent adoption evidence from this session."
-      ],
-      "next_direction_evidence": {
-        "file": "src/opensmell/experimental/trial_analysis.py",
-        "observation": "analyze_experiment composes load_prepared_experiment and prepare_steps without mapper-specific filtering; likely reusable, not yet exercised for this new dossier. Prove normal installed explicit supplied Observation/binding analysis before adding API."
-      },
-      "platform_blocker": null,
-      "lease_acquired_at": "2026-12-13T17:05:30.564Z",
-      "coordination": {
-        "protocol": "contents-blob-cas-v1",
-        "single_agent": true,
-        "remote_owner_confirmed": true,
-        "renewed": false,
-        "code_ref_update_expected_parent_force_false_succeeded": true,
-        "existing_automation_unchanged": true
-      },
-      "main_artifacts": [
-        {
-          "id": 16686349626,
-          "name": "opensmell-local-developer-kit",
-          "digest": "sha256:db9dc53489e10a0fc2d68292c0556222fe9abe60608bf0cacd1e41d540c7605a",
-          "expired": false,
-          "expires_at": "2026-12-27T17:26:33Z",
-          "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/49140107359/artifacts/16686349626"
-        }
-      ],
-      "handoff_library_file_id": "libfile_fde3_f-38f796022c3881919ed206debd0b47f4_44ff1f20787081919dd91de18843de02",
-      "completed_at": "2026-12-13T17:29:02.188Z",
-      "elapsed_under_lease_minutes": 23.5
-    },
     {
       "session_kind": "scheduled",
       "slot": "2026-12-14T06:00",
@@ -927,9 +765,149 @@
       "lease_acquired_at": "2026-12-20T17:01:25.585Z",
       "completed_at": "2026-12-20T17:17:23.752Z",
       "elapsed_under_lease_minutes": 15.96945
+    },
+    {
+      "session_kind": "scheduled",
+      "slot": "2026-12-21T18:00",
+      "objective": "Node-prepared source-retaining Scent comparison to actual native dry-load software sketch",
+      "tested_commit": "39387ada3b38f7a20a66b51c8704fd8ee5d49279",
+      "tested_tree": "92cd50fb92b883d2bd9dbb53257860d45aaa9918",
+      "merged": true,
+      "pull_request": 91,
+      "feature": "Optional source kit adds passive prepare_native_scent.cjs, explicit authored native A/B policies and normal guide; reuses installed public planner/dossier API and existing native independent client. Target identity/channel/duration checks before output, no policy rebinding. Compiles actual sketch host with fake GPIO/time only; no SDK/protocol/firmware behavior change.",
+      "checks": {
+        "focused": "11 passed; packed local npm fixture, target mismatch before output, passive no child/network, exact policy/graph originals incl opaque integer, collision and independent Python reconstruction",
+        "full_suite": "3175 passed,6 optional RDKit skipped;147.97s",
+        "installed_native": "Full extracted native-kit gate passed after explicitly supplying pyserial3.5 wheel; actual g++ host build, no Python on Node prepare/consumer PATH, moved dossier/original input deletion, exact source/policy/plan snapshots, independent Python revalidation, completion/Stop/loss/unarmed and distinctIDs, collision no child",
+        "separate_trace": "Actual sketch compiled for host; separate deterministic replay of all3 exact retained plans, fake PWM_CH0=[64,191,64], zero after each fake-clock deadline. Not telemetry from application receipt runs or execution of ESP32 binary",
+        "setup_correction": "First broad native gate lacked optional PySerial in isolated venv and failed existing owned-PTY step, new Scent path passed. Explicit --serial-wheel rerun passed whole gate; no code/deadline/guard weakening.",
+        "pr_ci": {
+          "passed": 20,
+          "total": 20,
+          "sha": "39387ada3b38f7a20a66b51c8704fd8ee5d49279"
+        },
+        "main_ci": {
+          "passed": 10,
+          "total": 10,
+          "sha": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
+          "observed": [
+            {
+              "name": "Python 3.11",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295323"
+            },
+            {
+              "name": "Python 3.13",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295178"
+            },
+            {
+              "name": "Python 3.12",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959295004"
+            },
+            {
+              "name": "Python 3.10",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294988"
+            },
+            {
+              "name": "Clean offline kit / Linux x86_64 CPython 3.12",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294986"
+            },
+            {
+              "name": "Optional RDKit molecular interoperability / Python 3.12",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294920"
+            },
+            {
+              "name": "Portable Python / JavaScript interoperability",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294857"
+            },
+            {
+              "name": "Optional actual LSL marker interoperability / Python 3.12",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356861/job/156959294450"
+            },
+            {
+              "name": "compile-and-bench (windows-2025)",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356670/job/156959294355"
+            },
+            {
+              "name": "compile-and-bench (ubuntu-latest)",
+              "status": "completed",
+              "conclusion": "success",
+              "url": "https://github.com/YAAASSS/OpenSmell/actions/runs/50854356670/job/156959293794"
+            }
+          ]
+        },
+        "clean_main": "Clean merged main matched tested tree; rebuilt full extracted native kit passed with explicit serial-wheel, actual g++ host build and new native Scent proof repeated"
+      },
+      "limitations": [
+        "Experimental host build only; fake time/enable/PWM. No electrical/flow/odor or outside adoption evidence, no physical port/command/flash/diffusion",
+        "Already imported graph required; raw XML import still Python. Original caller raw policies retained, no source intensity/timing/chemical inference or automatic target selection",
+        "Trusted explicit compiler/program, no sandbox or bit-identical build guarantee; hashes/inventory not authentication",
+        "New outputs/parent required; late IO may leave incomplete output, no automatic overwrite/cleanup/retry/resume"
+      ],
+      "platform_blocker": null,
+      "coordination": {
+        "protocol": "contents-blob-cas-v1",
+        "single_agent": true,
+        "remote_owner_confirmed": true,
+        "renewed": false,
+        "existing_automation_unchanged": true
+      },
+      "commit": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
+      "main_artifacts": {
+        "archive_sha256": "fd28a79d232543af1d5e6281bac78b164be7398a24388807d10a50c4242fad0b",
+        "bytes": 743056,
+        "source": {
+          "repository": "https://github.com/YAAASSS/OpenSmell",
+          "checkout_commit": "059a58d6ba522decbf38aa3f0c735c8f1a213c1c",
+          "checkout_dirty": false,
+          "artifact_relation": "Built locally from this checkout; hashes identify included artifacts, not a signed build."
+        },
+        "host_build": {
+          "result": "built",
+          "physical_validation": false,
+          "inventory_sha256": "1be0d3455cd6d57b79e6e11a035e9b6daf3404a5bea83f1f193dddf3691d3f2c",
+          "dependency": {
+            "name": "ArduinoJson",
+            "version": "7.2.1",
+            "commit": "f9fe8557f13d8949eafd49ebd93a2929c4e5065f",
+            "source": "https://github.com/bblanchon/ArduinoJson",
+            "selection": "committed src/ and LICENSE.txt blobs"
+          },
+          "compiler": "/usr/bin/x86_64-linux-gnu-g++-14",
+          "executable_sha256": "1040013e307cd405b3e3ddd98ba94c082271df925cd7d81479718c0f880d1be8"
+        },
+        "packages": {
+          "packages/opensmell-0.1.0-py3-none-any.whl": "585e02493c9f22897cba85b02df55149d56d9336d7666281dcae095ce304ee15",
+          "packages/opensmell-graph-reader-0.1.0-experimental.0.tgz": "8f6241244d06c8af437377b6e1cda57802831687ac5b6d03dacb0ddc1ef3a06b",
+          "packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz": "d82b610296e189b431c703856b4127ae39e9040eb6249ec643ebe4f46bbc53e4"
+        }
+      },
+      "demo_library_file_id": "libfile_fde3_f-57ae0f657a60819195bfa5464c189b5b_44ff1f20787081919dd91de18843de02",
+      "handoff_library_file_id": "libfile_fde3_f-c6a98b6ea0d4819191b526b029ee3602_44ff1f20787081919dd91de18843de02",
+      "handoff_sha256": "d6f458882edfbd9cdcfb50e79e26d0e5dd00e8207e064a4b7972085281269830",
+      "lease_acquired_at": "2026-12-21T16:56:30.354Z",
+      "completed_at": "2026-12-21T17:15:16.450Z",
+      "elapsed_under_lease_minutes": 18.768283333333333
     }
   ],
-  "next_objective": "PR90 closes the first installed Node custom comparison preparation -> consumption boundary. Public per-trial Core/Scent prepareExperimentProfiles/prepareScentExperiment CJS/ESM API and general CLI, copied Node A/B/A raw-policy recipe; exact source/profile/CSV/policy snapshots, all-plan in-memory consumer preflight before exclusive output, independent Python reconstruction, actual Node software receipts/analysis/exact restoration passed. Local3164/6optional skips,47focused; no new execution engine/version/dependency. Do not extend CSV/XML/mapper variants or diagnostics by default. Next evaluate one whole-kit integration proof from a Node-prepared explicit dossier to the actual compiled native firmware software bench with explicit target capabilities, using normal installed consumer and a reproducible source-to-plan-to-native transcript; close after first usable target path, not more packet variants. Hardware electrical observation remains human NOT RUN; no physical port/command/flash/diffusion or adoption claim.",
+  "next_objective": "PR91 closes the first Node-prepared explicit Scent dossier -> actual compiled dry-load native software sketch path, with target-specific passive recipe/policies, moved exact source/policy retention, independent Python loading, actual completion/Stop/loss/unarmed states, separate fake PWM64/191/64->zero transcript. No more native packet/diagnostic/mapper variants by default. Next bounded installed data entry to evaluate: Node import of caller raw untimed MPEG-V2010 XML plus explicit declaration/effect IDs into the existing retained graph convention, which still requires Python today. Reuse existing bounded namespace/source verifier, preserve original XML/declaration/unknowns and refuse unsupported timing; no new dialect, inference or full-conformance claim. Aim installed CLI/API -> independently Python-revalidated graph -> existing Node plan/dossier/native software recipe, then close after first source-to-dossier path. Human electrical/olfactory validation and independent adoption remain NOT RUN; no autonomous board commands or flash.",
   "automation": {
     "id": "39cc72697e048191a1ba0d3e3e9d787c",
     "title": "OpenSmell — développement autonome quotidien",
@@ -946,14 +924,20 @@
   },
   "active_product_milestone": {
     "goal": "Installable OpenSmell developer kit spanning data, SDK, device integration and reproducible hardware bench",
-    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved. PR63 closes multi-observation source-retaining quantitative composition plus installed comparison recipe, portable Python/Node execution, actual publisher and native Linux/Windows proofs. PR64 fixes two demonstrated archive guide links. Final main9280f2f CI10/10; no physical/adoption evidence. PR65 accepts installed Node application receipts in passive analyze-experiment, preserving exact dossier/source/plan snapshots, correlation, noncomplete states and explicit one-use historical observations. PR66 exposes a persistent quantitative comparison in normal try_kit.py: passive editable inputs/dossier/README, optional fixed Python/Node simulation and separate equal historical analysis views, moved/reanalyzed workspace. Ordinary/clean/native Linux+Windows and all main checks pass; electrical/olfactory and independent adoption remain unobserved. PR67 closes the normal persistent caller comparison path: explicit graph/profile/two Observation-result-odor selections, exact sources/unknowns/choices, ordinary portable A/B/A dossier, optional fixed Python/Node software execution and identical historical analysis, moved/reanalyzed/reprepared. Caller CH1 and fresh pinned local scientific source proofs plus six20s software trials pass; exact-head20/20, main10/10 and rebuilt-main ordinary/native checks pass. No physical or independent adoption evidence. PR68 closes direct prepared quantitative CSV/source declaration input to the normal persistent comparison kit: two explicit record/result/odor triples, exact whole CSV/declaration/unknowns/choices and fixed A/B/A dossier, optional fixed Python/Node software execution and identical historical analysis, moved/recovered/reanalyzed and deliberate changed-CSV reimport without changing old plans. Added reusable actual pinned-workbook CSV proof, exercised on final archive and rebuilt clean main. Local2756 tests plus exact-head20/20 and main10/10 pass; native Linux/Windows and existing offline/firmware gates retained. No physical or independent adoption evidence. PR69/70 close installed caller-selected electronic sensor import, exact selected-source recovery and source-token/provenance CSV. Actual UCI/Python/Node/pandas, ordinary/native, exact-head20/20 per PR and main10/10 proofs pass. Full source fingerprint only; selected source retained, no inferred units/chemistry or hardware claims. PR71 closes an optional real scikit-learn sensor-class baseline from explicit retained train/test graph+CSV inputs, train-only preprocessing, exact source/model/metrics and moved reanalysis. Synthetic and separately supplied12/12 UCI proofs pass (6 correct; tiny illustrative split, no tuning). Local2818 tests, final-head18/18 and main10/10 pass; rebuilt main repeated both installed proofs. Scientific wheels remain optional and separate from SDK closure; no physical/adoption evidence. PR72/73 close an optional real numeric LSL acquisition path from explicit stream/channel/unit expectations to a self-contained raw-timestamp/full-metadata record and moved passive inspect/CSV without pylsl/SDK. Actual separate owned source/receiver proofs cover4 complete,2 partial,wrong-unit/duplicate/absent/stale/collision; signed zero and duplicate/regressing stamps, unknown XML and absent units retained. Native util.LostError classification corrected with failing-before regression and actual pinned exception-class injection. Final local2845 passed/3 existing optional skips;72 exact-head20/20 and main10/10,73 exact-head16/16 and final main8/8; final rebuilt-main actual proof passed. No clock/physical/adoption evidence inferred. PR74 closes explicit retained numeric sample/channel/property/unit/origin projection through installed generic SDK models, moved source-retaining graph/CSV/exact capture recovery and installed independent Node intact transfer. Numeric application result remains opaque to perceptual analysis, stimulus unspecified. Local2872 passed/3 existing optional skips;60 focused including27 new;exact-head20/20,main10/10 and rebuilt-main actual separate LSL/installed SDK/Node proof passed. Separate passive SDK install with pylsl absent validates/exports. No physical/adoption/clock-mapping claims. PR75 closes an explicit numeric Observation/trial association example using unchanged installed SDK dossier/receipt/one-use ID checks. Exact original dossier/receipt/graph/bindings retained in movable self-contained bundle; numeric values and receipt states stay separate, ordinary SDK numeric result remains opaque. Actual separate LSL, installed Python/Node receipts with equal CSV[2,0,0], actual Stop and owned software second-reply loss/unknown/unattempted tail, ambiguous exclusion, moved identical reanalysis and stale/collision checks pass. Separate installed consumer with pylsl absent passes. Local2896 passed/3 existing optional skips;140 focused including24 new;final head18/18 and main10/10; rebuilt-main actual proof passed. No clock/causal/physical/adoption claim. Numeric acquisition-to-experiment link closed; next is a portable Node scientific model consumer. PR76 closes copied Node scientific sensor model inference and new-vector CommonJS API, preserving exact baseline sources/unknowns and moved outputs. Actual synthetic2/2 and public12/12 Python agreement (6/12 source classes correct), Node-only PATH and no-child execution pass from clean merged main kit. Local2923 passed/6 optional RDKit skips;49 targeted including30 new;exact-head20/20 and main10/10. Public acquisition pinned and corpus absent from kit/CI. No physical/adoption claim; next explicit authored mixture composition. PR78 delivers installed authored relative mass-parts composition from2..8 supplied Core sources, exact original byte recovery, whole reserved-convention validation and independently installed Node opaque transfer. Local2947 passed/6 optional skips,24 targeted,exact-head20/20; clean merged main wheel inspection/recovery passed. DraftRFC0019/unregistered scheme, no chemical/olfactory/device claim. Main CI ongoing at handoff; check final result first. PR79 delivers passive installed mixture/Observation association with exact original sources, unchanged original resources/context/results, separate unknown resources and whole reconstruction/stale/ref/collision guards. Local2970 passed/6 optional skips,47 focused(23 new),actual installed wheel/npm plus opaque sensor and clean merged-main complete verifier pass;head20/20. Prior78 main10/10 confirmed. DraftRFC0019 only, no presentation/measurement/chemical/physical/adoption claim. Final79 main CI pending at handoff; check first. PR80 closes a runnable mixture adoption entry: packaged wholly authored component/Observation/choices, installed init/prepare workspace and extracted try_kit --mixture, moved/edited reprepare with unchanged old artifact, explicit optional Node opaque check. Caller replacements not relabeled synthetic. Local2984 passed/6 optional skips plus final15 starter cases,head20/20; fresh clean main ZIP/full installed extracted proof passed. Prior79 main10/10 confirmed;80 main CI ongoing at handoff. No new physical/adoption/chemical outcome. Next investigate primary documented bounded MPEG-V interoperability, no fabricated conformance. PR81 closes passive installed untimed MPEG-V2010 Scent import/inspect/full exact XML+declaration recovery, unregistered effect-description resources, normal kit entry and installed independent Node opaque transfer. Authored/recovered instance accepted by actual unmodified public ISO/MPEG7/MPEG21/W3C local XSDs through pinned optional lxml6.1.1; schema-valid timing deliberately refused. Local3019 passed/6 optional skips,34 focused,exact-head20/20,main10/10,clean rebuilt-main ordinary kit and actual XSD+installed wheel/npm proof passed. No full conformance, newer-edition, physical or external-adoption claim; no external XSD redistribution/new SDK dependency. PR82 closes installed source-retaining literal single-effect Scent application planning with explicit SHA/effect/URI/activation, values/duration/capabilities policy, exact source/policy recovery and passive full reconstruction. Actual installed Python/Node examples consume identical plan and independently observe software completion; ordinary/clean-kit gates carry proof. Local3041 passed/6 optional skips,22 focused,final-head18/18 and main10/10; rebuilt clean main full extracted proof passed. No XML intensity/time/vocabulary inference, Core/protocol/RFC promotion or physical/adoption claim. Existing sequence/dossier loader integration remains the next explicit gap. PR83 closes source-retaining Scent policy export into existing offline-plan0.1 and ordinary sequence/dossier consumers via a fully snapshot-backed scent-literal profile. Existing planner/frame/sequence/load/recompile paths verify source, policy, selected effect/URI, literal duration/capabilities before transport. Copied SDK-only A/B/A recipe uses prepared-experiment0.2 with two policies on one source; actual installed Python client/Python+Node software endpoints prove distinct completion IDs, moved exact policies, explicit5s Stop/unattempted tails, stale/collision rejection. Injected lost reply remains unknown with unattempted tail. Derived profile JSON hash separated from original policy bytes; RFC0015 remains Draft. Local3053 passed/6 optional skips,49 focused(12 new),final-head20/20 and main10/10; rebuilt clean main full extracted proof passed. No source intensity/time/vocabulary inference, new execution engine/protocol, physical/olfactory/adoption claim. Next prove existing passive analysis with explicitly supplied observations/bindings; JS Core dossier mapper Scent support not claimed. PR84 closes the first retained Scent/explicit supplied Observation analysis workspace using copied installed-SDK-only recipe and unchanged compiler/analysis APIs. Five exact caller inputs preserved; preparation passive/no saved receipt; existing run-experiment separately requested; reanalysis recompiles source/policies against dossier, then calls existing analysis. Actual installed Python/Node endpoints yield equal nine-value measurement CSVs, direct analyze-experiment equals recipe, two moved reanalyses equal, caller replacement provenance and old results preserved; Stop/loss states stay beside supplied values, one-use ambiguous joins excluded, stale/collision refusal verified. Wholly authored fixtures not acquired/elicited measurements. Local3063 passed/6 optional skips,36 focused(10 new),head20/20 and main10/10; rebuilt clean main full extracted proof passed. No new SDK format/API/runtime module, physical/olfactory/adoption or RFC/protocol promotion claim. First full Scent path closed; next general-kit adoption candidate is exact passive restoration/reanalysis from one existing retained trial-analysis artifact. PR85 adds installed restore-analysis and exact original dossier/receipt/data/plan recovery from retained trial-analysis0.1 with passive revalidation; PR86 proves recovered Core dossier through a separate independent installed Node/native-host run with fresh IDs, exact plans and prior analysis unchanged. Local3083 passed/6 skips after documented scientific pins; both PR20/20, final main10/10, clean main extracted kit passed. Downloadable declared synthetic analysis demo and Work saved. No physical/adoption evidence. PR87 closes passive prepare/inspect board trial packets from actual compiled ESP32 dry-load builds and SDK plans, exact artifacts/source/log/inventory and declared GPIO/duties with an unfilled operator record. Actual extracted board compile, installed moved packet after build/native path deletion, independent recipient demo and separate mock IO actual-sketch transcript pass. Local3100 passed/6 skips, final head20/20 and main10/10; rebuilt clean main proof passed. Initial stdout-only CLI proof command mistake corrected before merge. Downloadable kit+passive packet bundle and Work saved. No physical/electrical/olfactory or outside adoption claim. PR88 closes installed independent Node Scent dossier consumption and a bundled Node-only first A/B/A trial. Retained XML/policy/UUID/plan independent preflight; CJS/ESM/CLI with no Python consumer; exact sent values, completion/Stop/loss/late-live-zero-render and historical analysis/recovery proof passed. Local3134 passed/6 optional skips,34 focused; final head18/18 and main10/10 (initial Windows native startup deadline passed same-commit targeted retry); fresh clean main full extracted kit passed. Vendor sources/licenses/integrities and CRLF byte preservation retained. Demo+Work saved. No physical/olfactory/adoption evidence. PR89 closes installed passive Node Scent authoring CJS/ESM/CLI into ordinary offline-plan0.1. Exact graph/policy originals, shared independent XML/policy validation and installed no-Python authoring/Python reconstruction/frame parity proof passed. Local3149 passed/6optional skips,47focused, final head20/20 and main10/10; rebuilt clean main full extracted kit passed. Demo+Work saved. No physical/olfactory/adoption evidence. PR90 closes installed Node custom per-trial Core/Scent dossier preparation and copied raw-policy A/B/A recipe into existing0.2. Exact original inputs, whole consumer preflight before creation and Node-only installed CLI/API -> independent Python loading -> new dossier Node completion/analysis/exact recovery passed; long Stop/loss controls remain existing Python-prepared variants. Local3164/6optional skips,47focused, final head20/20 and main10/10; rebuilt clean main full extracted kit passed. Initial restore proof expected old Python originals, corrected to independently captured Node dossier bytes. Demo+Work saved. No physical/olfactory/adoption evidence.",
-    "next": "PR90 closes the first installed Node custom comparison preparation -> consumption boundary. Public per-trial Core/Scent prepareExperimentProfiles/prepareScentExperiment CJS/ESM API and general CLI, copied Node A/B/A raw-policy recipe; exact source/profile/CSV/policy snapshots, all-plan in-memory consumer preflight before exclusive output, independent Python reconstruction, actual Node software receipts/analysis/exact restoration passed. Local3164/6optional skips,47focused; no new execution engine/version/dependency. Do not extend CSV/XML/mapper variants or diagnostics by default. Next evaluate one whole-kit integration proof from a Node-prepared explicit dossier to the actual compiled native firmware software bench with explicit target capabilities, using normal installed consumer and a reproducible source-to-plan-to-native transcript; close after first usable target path, not more packet variants. Hardware electrical observation remains human NOT RUN; no physical port/command/flash/diffusion or adoption claim."
+    "delivered": "Experimental whole kit spans installed data/SDK/interop, cohort/Core/analysis, reusable adapters/sequences/explicit dossiers, semantic/quantitative wheel starters, clean Linux+Windows targets and native source bench. PR56 adds installed pinned scientific workbook preparation with1..100 caller-selected observations, historical default parity/provenance, actual clean public dataset->cohort/table/plan/software proof, and normal extracted kit entry. Human electrical/olfactory and independent adoption remain unobserved. PR57 installed Node-only Core quantitative API/CLI and PR58 standalone installed Node software-cycle consumer delivered; byte/provenance and separately observed software receipts verified, kit entry included. PR59 accepts retained observation Core in installed Node quantitative planning with full graph/export structural consistency, exact source retention and actual synthetic/pinned publisher Node/Python proofs. PR60 delivers installed Node Core-quantitative prepared dossier0.1/0.2 loader/API/CLI with preflight-all, exact retained bytes, per-trial policies and distinct software execution/cancellation/uncertainty; moved/extracted kit guide and actual installed proofs pass. PR61 connects moved explicit CH0 quantitative dossiers to the actual compiled native sketch through installed Node CLI/API with halted tails and separate mock PWM replay. PR62 adds a runnable extracted ESP32 compile-only entry, source/binary hashes, four retained artifacts and logs for a future manual bench; actual Linux/head/main board builds and native Linux/Windows proofs pass. Main10/10 green; human electrical/olfactory and independent adoption remain unobserved. PR63 closes multi-observation source-retaining quantitative composition plus installed comparison recipe, portable Python/Node execution, actual publisher and native Linux/Windows proofs. PR64 fixes two demonstrated archive guide links. Final main9280f2f CI10/10; no physical/adoption evidence. PR65 accepts installed Node application receipts in passive analyze-experiment, preserving exact dossier/source/plan snapshots, correlation, noncomplete states and explicit one-use historical observations. PR66 exposes a persistent quantitative comparison in normal try_kit.py: passive editable inputs/dossier/README, optional fixed Python/Node simulation and separate equal historical analysis views, moved/reanalyzed workspace. Ordinary/clean/native Linux+Windows and all main checks pass; electrical/olfactory and independent adoption remain unobserved. PR67 closes the normal persistent caller comparison path: explicit graph/profile/two Observation-result-odor selections, exact sources/unknowns/choices, ordinary portable A/B/A dossier, optional fixed Python/Node software execution and identical historical analysis, moved/reanalyzed/reprepared. Caller CH1 and fresh pinned local scientific source proofs plus six20s software trials pass; exact-head20/20, main10/10 and rebuilt-main ordinary/native checks pass. No physical or independent adoption evidence. PR68 closes direct prepared quantitative CSV/source declaration input to the normal persistent comparison kit: two explicit record/result/odor triples, exact whole CSV/declaration/unknowns/choices and fixed A/B/A dossier, optional fixed Python/Node software execution and identical historical analysis, moved/recovered/reanalyzed and deliberate changed-CSV reimport without changing old plans. Added reusable actual pinned-workbook CSV proof, exercised on final archive and rebuilt clean main. Local2756 tests plus exact-head20/20 and main10/10 pass; native Linux/Windows and existing offline/firmware gates retained. No physical or independent adoption evidence. PR69/70 close installed caller-selected electronic sensor import, exact selected-source recovery and source-token/provenance CSV. Actual UCI/Python/Node/pandas, ordinary/native, exact-head20/20 per PR and main10/10 proofs pass. Full source fingerprint only; selected source retained, no inferred units/chemistry or hardware claims. PR71 closes an optional real scikit-learn sensor-class baseline from explicit retained train/test graph+CSV inputs, train-only preprocessing, exact source/model/metrics and moved reanalysis. Synthetic and separately supplied12/12 UCI proofs pass (6 correct; tiny illustrative split, no tuning). Local2818 tests, final-head18/18 and main10/10 pass; rebuilt main repeated both installed proofs. Scientific wheels remain optional and separate from SDK closure; no physical/adoption evidence. PR72/73 close an optional real numeric LSL acquisition path from explicit stream/channel/unit expectations to a self-contained raw-timestamp/full-metadata record and moved passive inspect/CSV without pylsl/SDK. Actual separate owned source/receiver proofs cover4 complete,2 partial,wrong-unit/duplicate/absent/stale/collision; signed zero and duplicate/regressing stamps, unknown XML and absent units retained. Native util.LostError classification corrected with failing-before regression and actual pinned exception-class injection. Final local2845 passed/3 existing optional skips;72 exact-head20/20 and main10/10,73 exact-head16/16 and final main8/8; final rebuilt-main actual proof passed. No clock/physical/adoption evidence inferred. PR74 closes explicit retained numeric sample/channel/property/unit/origin projection through installed generic SDK models, moved source-retaining graph/CSV/exact capture recovery and installed independent Node intact transfer. Numeric application result remains opaque to perceptual analysis, stimulus unspecified. Local2872 passed/3 existing optional skips;60 focused including27 new;exact-head20/20,main10/10 and rebuilt-main actual separate LSL/installed SDK/Node proof passed. Separate passive SDK install with pylsl absent validates/exports. No physical/adoption/clock-mapping claims. PR75 closes an explicit numeric Observation/trial association example using unchanged installed SDK dossier/receipt/one-use ID checks. Exact original dossier/receipt/graph/bindings retained in movable self-contained bundle; numeric values and receipt states stay separate, ordinary SDK numeric result remains opaque. Actual separate LSL, installed Python/Node receipts with equal CSV[2,0,0], actual Stop and owned software second-reply loss/unknown/unattempted tail, ambiguous exclusion, moved identical reanalysis and stale/collision checks pass. Separate installed consumer with pylsl absent passes. Local2896 passed/3 existing optional skips;140 focused including24 new;final head18/18 and main10/10; rebuilt-main actual proof passed. No clock/causal/physical/adoption claim. Numeric acquisition-to-experiment link closed; next is a portable Node scientific model consumer. PR76 closes copied Node scientific sensor model inference and new-vector CommonJS API, preserving exact baseline sources/unknowns and moved outputs. Actual synthetic2/2 and public12/12 Python agreement (6/12 source classes correct), Node-only PATH and no-child execution pass from clean merged main kit. Local2923 passed/6 optional RDKit skips;49 targeted including30 new;exact-head20/20 and main10/10. Public acquisition pinned and corpus absent from kit/CI. No physical/adoption claim; next explicit authored mixture composition. PR78 delivers installed authored relative mass-parts composition from2..8 supplied Core sources, exact original byte recovery, whole reserved-convention validation and independently installed Node opaque transfer. Local2947 passed/6 optional skips,24 targeted,exact-head20/20; clean merged main wheel inspection/recovery passed. DraftRFC0019/unregistered scheme, no chemical/olfactory/device claim. Main CI ongoing at handoff; check final result first. PR79 delivers passive installed mixture/Observation association with exact original sources, unchanged original resources/context/results, separate unknown resources and whole reconstruction/stale/ref/collision guards. Local2970 passed/6 optional skips,47 focused(23 new),actual installed wheel/npm plus opaque sensor and clean merged-main complete verifier pass;head20/20. Prior78 main10/10 confirmed. DraftRFC0019 only, no presentation/measurement/chemical/physical/adoption claim. Final79 main CI pending at handoff; check first. PR80 closes a runnable mixture adoption entry: packaged wholly authored component/Observation/choices, installed init/prepare workspace and extracted try_kit --mixture, moved/edited reprepare with unchanged old artifact, explicit optional Node opaque check. Caller replacements not relabeled synthetic. Local2984 passed/6 optional skips plus final15 starter cases,head20/20; fresh clean main ZIP/full installed extracted proof passed. Prior79 main10/10 confirmed;80 main CI ongoing at handoff. No new physical/adoption/chemical outcome. Next investigate primary documented bounded MPEG-V interoperability, no fabricated conformance. PR81 closes passive installed untimed MPEG-V2010 Scent import/inspect/full exact XML+declaration recovery, unregistered effect-description resources, normal kit entry and installed independent Node opaque transfer. Authored/recovered instance accepted by actual unmodified public ISO/MPEG7/MPEG21/W3C local XSDs through pinned optional lxml6.1.1; schema-valid timing deliberately refused. Local3019 passed/6 optional skips,34 focused,exact-head20/20,main10/10,clean rebuilt-main ordinary kit and actual XSD+installed wheel/npm proof passed. No full conformance, newer-edition, physical or external-adoption claim; no external XSD redistribution/new SDK dependency. PR82 closes installed source-retaining literal single-effect Scent application planning with explicit SHA/effect/URI/activation, values/duration/capabilities policy, exact source/policy recovery and passive full reconstruction. Actual installed Python/Node examples consume identical plan and independently observe software completion; ordinary/clean-kit gates carry proof. Local3041 passed/6 optional skips,22 focused,final-head18/18 and main10/10; rebuilt clean main full extracted proof passed. No XML intensity/time/vocabulary inference, Core/protocol/RFC promotion or physical/adoption claim. Existing sequence/dossier loader integration remains the next explicit gap. PR83 closes source-retaining Scent policy export into existing offline-plan0.1 and ordinary sequence/dossier consumers via a fully snapshot-backed scent-literal profile. Existing planner/frame/sequence/load/recompile paths verify source, policy, selected effect/URI, literal duration/capabilities before transport. Copied SDK-only A/B/A recipe uses prepared-experiment0.2 with two policies on one source; actual installed Python client/Python+Node software endpoints prove distinct completion IDs, moved exact policies, explicit5s Stop/unattempted tails, stale/collision rejection. Injected lost reply remains unknown with unattempted tail. Derived profile JSON hash separated from original policy bytes; RFC0015 remains Draft. Local3053 passed/6 optional skips,49 focused(12 new),final-head20/20 and main10/10; rebuilt clean main full extracted proof passed. No source intensity/time/vocabulary inference, new execution engine/protocol, physical/olfactory/adoption claim. Next prove existing passive analysis with explicitly supplied observations/bindings; JS Core dossier mapper Scent support not claimed. PR84 closes the first retained Scent/explicit supplied Observation analysis workspace using copied installed-SDK-only recipe and unchanged compiler/analysis APIs. Five exact caller inputs preserved; preparation passive/no saved receipt; existing run-experiment separately requested; reanalysis recompiles source/policies against dossier, then calls existing analysis. Actual installed Python/Node endpoints yield equal nine-value measurement CSVs, direct analyze-experiment equals recipe, two moved reanalyses equal, caller replacement provenance and old results preserved; Stop/loss states stay beside supplied values, one-use ambiguous joins excluded, stale/collision refusal verified. Wholly authored fixtures not acquired/elicited measurements. Local3063 passed/6 optional skips,36 focused(10 new),head20/20 and main10/10; rebuilt clean main full extracted proof passed. No new SDK format/API/runtime module, physical/olfactory/adoption or RFC/protocol promotion claim. First full Scent path closed; next general-kit adoption candidate is exact passive restoration/reanalysis from one existing retained trial-analysis artifact. PR85 adds installed restore-analysis and exact original dossier/receipt/data/plan recovery from retained trial-analysis0.1 with passive revalidation; PR86 proves recovered Core dossier through a separate independent installed Node/native-host run with fresh IDs, exact plans and prior analysis unchanged. Local3083 passed/6 skips after documented scientific pins; both PR20/20, final main10/10, clean main extracted kit passed. Downloadable declared synthetic analysis demo and Work saved. No physical/adoption evidence. PR87 closes passive prepare/inspect board trial packets from actual compiled ESP32 dry-load builds and SDK plans, exact artifacts/source/log/inventory and declared GPIO/duties with an unfilled operator record. Actual extracted board compile, installed moved packet after build/native path deletion, independent recipient demo and separate mock IO actual-sketch transcript pass. Local3100 passed/6 skips, final head20/20 and main10/10; rebuilt clean main proof passed. Initial stdout-only CLI proof command mistake corrected before merge. Downloadable kit+passive packet bundle and Work saved. No physical/electrical/olfactory or outside adoption claim. PR88 closes installed independent Node Scent dossier consumption and a bundled Node-only first A/B/A trial. Retained XML/policy/UUID/plan independent preflight; CJS/ESM/CLI with no Python consumer; exact sent values, completion/Stop/loss/late-live-zero-render and historical analysis/recovery proof passed. Local3134 passed/6 optional skips,34 focused; final head18/18 and main10/10 (initial Windows native startup deadline passed same-commit targeted retry); fresh clean main full extracted kit passed. Vendor sources/licenses/integrities and CRLF byte preservation retained. Demo+Work saved. No physical/olfactory/adoption evidence. PR89 closes installed passive Node Scent authoring CJS/ESM/CLI into ordinary offline-plan0.1. Exact graph/policy originals, shared independent XML/policy validation and installed no-Python authoring/Python reconstruction/frame parity proof passed. Local3149 passed/6optional skips,47focused, final head20/20 and main10/10; rebuilt clean main full extracted kit passed. Demo+Work saved. No physical/olfactory/adoption evidence. PR90 closes installed Node custom per-trial Core/Scent dossier preparation and copied raw-policy A/B/A recipe into existing0.2. Exact original inputs, whole consumer preflight before creation and Node-only installed CLI/API -> independent Python loading -> new dossier Node completion/analysis/exact recovery passed; long Stop/loss controls remain existing Python-prepared variants. Local3164/6optional skips,47focused, final head20/20 and main10/10; rebuilt clean main full extracted kit passed. Initial restore proof expected old Python originals, corrected to independently captured Node dossier bytes. Demo+Work saved. No physical/olfactory/adoption evidence. PR91 closes source-retaining Node-prepared Scent A/B/A -> actual dry-load native host sketch using installed public APIs/client and target-specific passive policies/guide. Moved original-input deletion, independent Python loading, actual completion/Stop/loss/unarmed states and separate fake PWM64/191/64->zero trace pass. Local3175/6optional skips,11focused, head20/20 and main10/10; rebuilt clean main full extracted native proof passed. Initial broad verification omitted isolated optional serial wheel; explicit supply restored existing PTY gate. SDK/protocol/firmware unchanged; no physical/electrical/olfactory/adoption evidence. Source kit+Work with Monday weekly review saved.",
+    "next": "PR91 closes the first Node-prepared explicit Scent dossier -> actual compiled dry-load native software sketch path, with target-specific passive recipe/policies, moved exact source/policy retention, independent Python loading, actual completion/Stop/loss/unarmed states, separate fake PWM64/191/64->zero transcript. No more native packet/diagnostic/mapper variants by default. Next bounded installed data entry to evaluate: Node import of caller raw untimed MPEG-V2010 XML plus explicit declaration/effect IDs into the existing retained graph convention, which still requires Python today. Reuse existing bounded namespace/source verifier, preserve original XML/declaration/unknowns and refuse unsupported timing; no new dialect, inference or full-conformance claim. Aim installed CLI/API -> independently Python-revalidated graph -> existing Node plan/dossier/native software recipe, then close after first source-to-dossier path. Human electrical/olfactory validation and independent adoption remain NOT RUN; no autonomous board commands or flash."
   },
-  "session_slot": "2026-12-21T18:00",
-  "last_completed_slot": "2026-12-20T18:00",
-  "last_weekly_review_brussels_date": "2026-12-14",
+  "session_slot": null,
+  "last_completed_slot": "2026-12-21T18:00",
+  "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797873073602-237880340a3be8"
+    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797873316451-22aaf392ca50f"
+  },
+  "weekly_review": {
+    "date": "2026-12-21",
+    "period": "2026-12-14/2026-12-21",
+    "summary": "Retained Scent/Observation analysis and exact recovery; installed independent Node Scent consumption, passive plans and custom dossier preparation; reproducible manual ESP32 packet; now source-retaining Node comparison to actual native host sketch with distinct receipts and separate fake PWM/deadline trace. No electrical/olfactory or outside adoption evidence. Next evaluate installed raw source XML import in Node without new dialect/inference; physical bench stays human NOT RUN.",
+    "handoff_library_file_id": "libfile_fde3_f-c6a98b6ea0d4819191b526b029ee3602_44ff1f20787081919dd91de18843de02"
   }
 }
