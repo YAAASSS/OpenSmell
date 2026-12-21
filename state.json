@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-21T16:56:30.354Z",
     "expires_at": "2026-12-21T20:56:30.355Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-21-native-scent",
+    "commit": "39387ada3b38f7a20a66b51c8704fd8ee5d49279",
+    "pr": 91,
+    "next_action": "Finish full suite/native-kit gate with explicit serial-wheel; verify exact head CI then merge/rebuild clean main, save Work with Monday weekly review."
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-20T18:00",
@@ -948,6 +953,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797872190355-cd6fa23d2bbf18"
+    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797872509418-b965487cd4a8e8"
   }
 }
