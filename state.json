@@ -11,7 +11,7 @@
     "branch": "autonomous/2026-12-21-native-scent",
     "commit": "39387ada3b38f7a20a66b51c8704fd8ee5d49279",
     "pr": 91,
-    "next_action": "Finish full suite/native-kit gate with explicit serial-wheel; verify exact head CI then merge/rebuild clean main, save Work with Monday weekly review."
+    "next_action": "Local3175/6skip,11focused and full extracted actual-sketch native kit (explicit serial-wheel) passed, including Node preparation/consumer/Python revalidation/new separate fakePWM64/191/64->zero. Wait exact head20CI then merge/rebuild clean main; Work includes Monday weekly review."
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -953,6 +953,6 @@
   "last_weekly_review_brussels_date": "2026-12-14",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797872509418-b965487cd4a8e8"
+    "revision": "native-scent-1797872188784-cf9c3757bbafc8-1797872551665-bbaf0d93dd4978"
   }
 }
