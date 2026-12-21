@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Node-prepared Scent to native dry-load software bench — 2026-12-21
+
+PR90 closes Node comparison preparation. The optional source kit now carries
+prepare_native_scent.cjs plus explicit authored A/B policies for the dry-load
+software target. Existing installed Node compiler/client runs ordinary0.2;
+identity/channel/duration checks happen before output. No automatic rebinding.
+Exit: extracted kit, actual compiled sketch host, Node-only prepare/consumer,
+moved dossier after original input deletion, independent Python reconstruction;
+complete/Stop/loss/unarmed states; separate exact-plan fake PWM/deadline trace.
+See [normal entry](../examples/developer_kit/NATIVE_SCENT.md). Close this first
+source/Node/target integration after proof; no more packet/mapper variants.
+The next hardware gate remains human electrical observation, NOT RUN. Next
+independent whole-kit candidate is a normal installable user entry for an
+explicit source-to-native trial, guided by a demonstrated remaining integration
+gap; do not extend diagnostics to fill sessions or claim outside adoption.
+
 ## Installed Node dossier preparation — 2026-12-20 evening
 
 PR89 closes single-plan Node authoring. Existing experiment CJS/ESM API now

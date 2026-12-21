@@ -25,7 +25,7 @@ def native_payloads(directory):
                  'dependency':{'name':'ArduinoJson','version':'7.2.1','commit':PIN,'source':'https://github.com/bblanchon/ArduinoJson','selection':'committed src/ and LICENSE.txt blobs'},
                  'files':{p:{'sha256':hashlib.sha256(b).hexdigest(),'byte_length':len(b)} for p,b in sorted(result.items())}}
     result['native/inventory.json']=(json.dumps(inventory,indent=2)+'\n').encode()
-    for name in ('prepare_board_trial.py', 'prepare_native_quantitative.py', 'try_native_experiment.cjs', 'NATIVE_QUANTITATIVE.md', 'board_bench.py', 'BOARD_BUILD.md'):
+    for name in ('prepare_native_scent.cjs','native-scent-policy-a.json','native-scent-policy-b.json','NATIVE_SCENT.md','prepare_board_trial.py', 'prepare_native_quantitative.py', 'try_native_experiment.cjs', 'NATIVE_QUANTITATIVE.md', 'board_bench.py', 'BOARD_BUILD.md'):
         result[name] = (ROOT/'examples/developer_kit'/name).read_bytes()
     result['native_trial.py']=(ROOT/'examples/firmware_lifecycle/try_native.py').read_bytes()
     result['native_bench.py']=(ROOT/'examples/developer_kit/native_bench.py').read_bytes()

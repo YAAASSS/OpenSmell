@@ -1,0 +1,40 @@
+{
+  "format": "org.opensmell.experimental.scent-plan-policy",
+  "version": "0.1",
+  "source_sha256": "98d8f584db087b464972459fd94b969f0eb094aec1c97226685b6e80f1b77045",
+  "effect_id": "authored_a",
+  "scent_uri": "urn:example:authored-scent-a",
+  "value_policy": "literal-commands-ignore-source-intensity",
+  "duration": 1.0,
+  "commands": [
+    {
+      "channel": 0,
+      "intensity": 0.75
+    }
+  ],
+  "capabilities": {
+    "protocol_version": "0.1",
+    "type": "capabilities",
+    "device_id": "opensmell-esp32-dry-load-001",
+    "channels": [
+      {
+        "channel": 0,
+        "min_intensity": 0.0,
+        "max_intensity": 1.0
+      },
+      {
+        "channel": 1,
+        "min_intensity": 0.0,
+        "max_intensity": 1.0
+      },
+      {
+        "channel": 2,
+        "min_intensity": 0.0,
+        "max_intensity": 1.0
+      }
+    ],
+    "min_duration": 0.1,
+    "max_duration": 5.0
+  },
+  "provenance": "Wholly authored native software A/B/A fixture; literal PWM fractions, no measured odor or physical delivery"
+}

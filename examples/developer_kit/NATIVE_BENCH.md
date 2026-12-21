@@ -68,3 +68,7 @@ PWM evidence; no physical action or Python runtime in the Node consumer.
 For actual ESP32 compilation from this archive (separate PlatformIO toolchain),
 follow [BOARD_BUILD.md](BOARD_BUILD.md). The new directory retains four built
 artifacts, source/binary hashes and logs; no upload or physical result is implied.
+
+For retained Scent sources and explicit literal A/B policies prepared entirely
+with Node, follow NATIVE_SCENT.md. The ordinary installed consumer targets this
+same native executable; separate replay traces remain fake GPIO/time only.
