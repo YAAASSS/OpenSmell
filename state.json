@@ -11,9 +11,25 @@
     "branch": "autonomous/2026-12-22-node-scent-import",
     "commit": "1ea8377532790c5c64b19c9c2878a38719d28d67",
     "pull_request": 92,
-    "action": "Verify clean main identical tree, rebuild full kit, repeat extracted gate and save Work; await main CI, then release",
+    "action": "Save verified ZIP/Work, await main CI, then release",
     "objective": "Installed Node raw XML source-to-dossier entry",
-    "merged_main": "2d4c241f4c34ccf501004c755b879f96930955aa"
+    "merged_main": "2d4c241f4c34ccf501004c755b879f96930955aa",
+    "clean_main_verified": true,
+    "artifact": {
+      "archive_sha256": "acace7422aeed25cc48dcce055ae72d328180bb8eb4f83ec7edec8819dc84bf1",
+      "bytes": 554770,
+      "source": {
+        "repository": "https://github.com/YAAASSS/OpenSmell",
+        "checkout_commit": "2d4c241f4c34ccf501004c755b879f96930955aa",
+        "checkout_dirty": false,
+        "artifact_relation": "Built locally from this checkout; hashes identify included artifacts, not a signed build."
+      },
+      "packages": {
+        "packages/opensmell-0.1.0-py3-none-any.whl": "d3bfdc124e3e15f2a0d699daf062298f959ecb59472e5f0019e9e062d0671303",
+        "packages/opensmell-graph-reader-0.1.0-experimental.0.tgz": "0006949cbe1459523ca0a062ece1df5721ca7f9e99b6219e756dbb0d9c619254",
+        "packages/opensmell-lifecycle-client-0.1.0-experimental.0.tgz": "d82b610296e189b431c703856b4127ae39e9040eb6249ec643ebe4f46bbc53e4"
+      }
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -943,7 +959,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-import-2026-12-22T05:03:57.066Z-fuczizbpab5-1797916494083-rgf0vnkmu7n"
+    "revision": "node-import-2026-12-22T05:03:57.066Z-fuczizbpab5-1797916618916-ui2hnrhz6us"
   },
   "weekly_review": {
     "date": "2026-12-21",
