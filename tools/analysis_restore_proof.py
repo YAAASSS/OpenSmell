@@ -45,6 +45,24 @@ subprocess.Popen=forbidden;socket.socket=forbidden
 r=restore_analysis(Path(sys.argv[1]).read_bytes(),sys.argv[2])
 assert r['status']=='restored' and r['execution']=='not_attempted' and not r['physical_validation']
 ''',source,output/(label+'-api')])
+        # Normal installed sharing entry, then move the HTML alone and recover
+        # the exact source without any original input paths or SDK in the viewer.
+        page=output/(label+'.html')
+        render=[python,'-I','-m','opensmell','render-analysis',source,'--output',page]
+        run(render);before=page.read_bytes();run(render,expected=2);assert page.read_bytes()==before
+        source.unlink();moved=output/(label+'-moved.html');page.rename(moved)
+        from html.parser import HTMLParser
+        class Reader(HTMLParser):
+            original=None
+            def handle_starttag(self,tag,attrs):
+                assert tag not in ('script','iframe','img')
+                for key,value in attrs:
+                    assert not key.startswith('on')
+                    if key=='href':
+                        assert value.startswith('data:application/json;base64,')
+                        self.original=base64.b64decode(value.split(',',1)[1])
+        reader=Reader();reader.feed(moved.read_text());assert reader.original==case['raw']
+        source.write_bytes(reader.original)
         results[label]={'analysis_status':doc['status'],'dossier_version':json.loads(case['dossier']['experiment.json'])['version'],
                         'receipt_states':[t['receipt_state'] for t in doc['tables']['trials']]}
     # Altering derived tables, or omitting original plans even with a refreshed
@@ -64,6 +82,6 @@ assert r['status']=='restored' and r['execution']=='not_attempted' and not r['ph
         assert not target.exists()
     result={'result':'passed','cases':results,'exact_original_files_and_csv':True,
             'passive_cli_api_reanalysis':True,'missing_originals_and_stale_refused':True,
-            'collision_preserved':True,'physical_validation':False}
+            'standalone_html_exact_original_after_move':True,'collision_preserved':True,'physical_validation':False}
     (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')
     return result

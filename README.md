@@ -1642,6 +1642,10 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+[Share a revalidated trial analysis as standalone HTML](docs/analysis-html.md),
+with exact original-source download and distinct software receipt/observation
+states. Recipients need only a browser to read the view.
+
 The installed [Node Scent source entry](docs/node-scent-experiments.md#import-caller-xml-with-node-passive)
 now imports explicit raw untimed XML/declarations into retained graphs, then
 prepares ordinary dossiers and software trials without Python in that path.
