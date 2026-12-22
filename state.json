@@ -11,8 +11,13 @@
     "branch": "autonomous/2026-12-22-shareable-analysis",
     "commit": "c36b5d0f923fe71f64b9d7bc49a3ca330b0d81a8",
     "pull_request": 93,
-    "action": "Rebuild and verify clean main kit; render/save synthetic demo and Work, await main CI, release",
-    "merged_main": "805e01c8b09ab1a47634d548f47de0a2cce0d3e8"
+    "action": "Main kit/installed demo passed; await main CI, finish/save Work then release",
+    "merged_main": "805e01c8b09ab1a47634d548f47de0a2cce0d3e8",
+    "clean_main_verified": true,
+    "artifacts": {
+      "kit": "libfile_fde3_f-cf03d4f7e6488191a94c708abb758942_44ff1f20787081919dd91de18843de02",
+      "demo": "libfile_fde3_f-8eb5a986cea8819187f3cc8a86874a3d_44ff1f20787081919dd91de18843de02"
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -928,7 +933,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "html-2026-12-22T17:05:18.177Z-0qmn35e60dee-1797959747837-0.49389468491950217"
+    "revision": "html-2026-12-22T17:05:18.177Z-0qmn35e60dee-1797959955219-0.4447382853496119"
   },
   "weekly_review": {
     "date": "2026-12-21",
