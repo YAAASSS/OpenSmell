@@ -5,6 +5,25 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed Node raw Scent source entry — 2026-12-22 morning
+
+PR91 closes the first Node/native software integration. The remaining Node-only
+entry gap was raw XML import, previously requiring Python. Installed scent-import
+CJS/ESM and opensmell-import-scent-js now share the bounded consumer projection,
+retaining exact XML/declaration/unknowns and explicit effect order. No new dialect,
+source interpretation, mapping engine or policy rebinding. The normal kit guide
+connects raw XML -> graph -> existing Node comparison -> ordinary software receipt.
+Exit: fresh packed SDK outside checkout, CJS/ESM/CLI without Python PATH; Python
+independently reconstructs/equates graph and recovers originals after input
+removal/move; timing/DTD/namespace/ambiguity/size/collision refusals before output;
+normal extracted kit completes the new source-to-dossier-to-receipt path.
+Close this first installed source entry after proof; no XML variants or mapper
+catalogue by default. Next evaluate one bounded caller-owned external data example
+through this now complete installed entry, with documented provenance/rights and
+explicit source-to-command limits. Do not fetch/invent measurements or claim
+outside adoption. Hardware's next gate remains human electrical observation,
+NOT RUN; software may continue independently.
+
 ## Node-prepared Scent to native dry-load software bench — 2026-12-21
 
 PR90 closes Node comparison preparation. The optional source kit now carries

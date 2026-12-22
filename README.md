@@ -1642,6 +1642,12 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+The installed [Node Scent source entry](docs/node-scent-experiments.md#import-caller-xml-with-node-passive)
+now imports explicit raw untimed XML/declarations into retained graphs, then
+prepares ordinary dossiers and software trials without Python in that path.
+Original sources survive independent Python reconstruction; policies remain
+explicit and source-bound. No physical or olfactory result is implied.
+
 The optional source kit now links [Node-prepared Scent comparisons to the actual
 native dry-load software sketch](examples/developer_kit/NATIVE_SCENT.md), with
 separate mock PWM/deadline traces and no physical execution.

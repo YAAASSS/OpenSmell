@@ -200,3 +200,20 @@ proof. This is not a new importer, XML conformance or physical-odor claim.
 Passive Scent authoring: `require('@opensmell/graph-reader/scent-planning').planScentBytes(graphBytes, policyBytes)` (also ESM), or `opensmell-plan-scent-js GRAPH --policy POLICY --output NEW_FILE`. Returns ordinary offline-plan0.1 with exact original snapshots; no transport or inferred values. See [guide](../../docs/node-scent-experiments.md#passive-node-policy-planning).
 
 Passive dossier preparation: experiment API exports `prepareExperimentProfiles(tableBytes, graphBytes, profilesBytes, newDirectory)` and `prepareScentExperiment(tableBytes, graphBytes, policiesByTrialId, newDirectory)`. CLI `opensmell-prepare-experiment-js TABLE --graph FILE --profiles FILE --output-directory NEW_DIR`. Existing0.2 contract, all-row preflight before exclusive creation, no transport. Parent must exist; late I/O may leave incomplete output. See the [Node comparison recipe](../../docs/node-scent-experiments.md#node-only-caller-owned-aba-preparation-and-run).
+
+## Passive source import (experimental)
+
+CJS/ESM `@opensmell/graph-reader/scent-import` exports synchronous
+`importScentBytes(xmlBytes, declarationBytes, effectIds): Uint8Array`.
+The `opensmell-import-scent-js XML --source DECLARATION_JSON --effect ID
+[--effect ID ...] --output NEW_FILE` bin produces the existing retained
+MPEG-V2010 flat untimed Scent graph, usable by scent-planning/experiment.
+Choose1..16 distinct direct SEM Effect IDs and declare nonblank source_name,
+license,reference. Exact XML/declaration bytes and unselected unknowns survive;
+no timing/DTD/entities/schema fetching, intensity inference, device choice,
+transport or XSD conformance claim. XML256KiB/declaration64KiB/graph1MiB;
+CLI validates before exclusive write (exit0 imported,1 invalid,2 usage/I/O).
+Output is newly owned; existing output is preserved. New I/O failures may leave
+partial files. Author explicit policies against the actual resulting source
+fingerprint; existing policies are never rebound. The developer kit guide
+NODE_SCENT_EXPERIMENTS.md gives the Node-only raw XML -> dossier -> software run.

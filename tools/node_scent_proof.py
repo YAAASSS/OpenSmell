@@ -18,8 +18,31 @@ policy['capabilities']['channels'].append({'channel':9,'min_intensity':0,'max_in
 bundle['profiles'][last]=json.loads(export_scent_plan(prepare_scent_plan(graph,json.dumps(policy).encode())))['profile']['document']
 prepare_experiment_profiles((root/'trials.csv').read_bytes(),graph,json.dumps(bundle).encode(),sys.argv[2])
 """,dossier,live])
+ # Raw XML entry through the installed CJS/ESM API and CLI, no Python on PATH.
+ source_xml=(kit/'data/authored-scent.xml').read_bytes();source_decl=(kit/'data/authored-scent-source.json').read_bytes()
+ (output/'import.xml').write_bytes(source_xml);(output/'import-source.json').write_bytes(source_decl)
+ importer=output/'import.cjs'
+ importer.write_text(r'''const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module'),{pathToFileURL}=require('node:url');
+ const kit=process.argv[2],out=process.argv[3],rq=createRequire(path.join(kit,'package.json')),api=rq('@opensmell/graph-reader/scent-import');
+ require('node:child_process').spawn=()=>{throw Error('passive only')};require('node:net').connect=()=>{throw Error('offline only')};global.fetch=()=>{throw Error('offline only')};process.env.PATH='';
+ (async()=>{const esm=await import(pathToFileURL(rq.resolve('@opensmell/graph-reader/scent-import').replace(/cjs$/,'mjs')).href),xml=fs.readFileSync(path.join(out,'import.xml')),decl=fs.readFileSync(path.join(out,'import-source.json')),ids=['authored_a','authored_b'];const b=api.importScentBytes(xml,decl,ids);assert.deepEqual(b,esm.importScentBytes(xml,decl,ids));fs.writeFileSync(path.join(out,'import-api.osmell'),b);})();''')
+ run([node,importer,kit,output])
+ import_cli=[node,kit/'node_modules/@opensmell/graph-reader/scent-import-cli.cjs',output/'import.xml','--source',output/'import-source.json','--effect','authored_a','--effect','authored_b','--output',output/'import-cli.osmell']
+ run(import_cli,environment={**os.environ,'PATH':''});run(import_cli,expected=2)
+ imported=output/'imported-source.osmell';(output/'import-cli.osmell').rename(imported)
+ assert imported.read_bytes()==(output/'import-api.osmell').read_bytes()==(Path(dossier)/'source.osmell').read_bytes()
+ (output/'import.xml').unlink();(output/'import-source.json').unlink()
+ run([python,'-I','-c',r'''
+import sys
+from pathlib import Path
+from opensmell.experimental.mpegv import import_mpegv_scent,inspect_mpegv_scent,extract_mpegv_source
+kit=Path(sys.argv[1]);g=Path(sys.argv[2]).read_bytes();x=(kit/'data/authored-scent.xml').read_bytes();d=(kit/'data/authored-scent-source.json').read_bytes()
+assert extract_mpegv_source(g)==x and extract_mpegv_source(g,'declaration')==d
+assert g==import_mpegv_scent(x,d,effect_ids=['authored_a','authored_b'])
+assert inspect_mpegv_scent(g)['physical_validation'] is False
+''',kit,imported])
  # Author a NEW plan using the installed Node package; Python independently checks it.
- graph=(Path(dossier)/'source.osmell').read_bytes()
+ graph=imported.read_bytes()
  profile=next(iter(json.loads((Path(dossier)/'profiles.json').read_bytes())['profiles'].values()))
  policy=base64.b64decode(json.loads(base64.b64decode(profile['prepared']['data']))['policy']['data'])
  (output/'author-graph.osmell').write_bytes(graph);(output/'author-policy.json').write_bytes(policy)
@@ -45,7 +68,7 @@ encode_plan_frame(raw,json.dumps(json.loads(p)['capabilities']).encode())
 ''',output])
  # Normal Node-only recipe: original policies -> new0.2 dossier -> both loaders.
  node_dossier=output/'node-prepared'
- run([node,kit/'prepare_scent_comparison.cjs',kit/'data/authored-scent-dossier/source.osmell',kit/'data/scent-plan-policy.json',kit/'data/scent-plan-policy-b.json','--output-directory',node_dossier],environment={**os.environ,'PATH':''})
+ run([node,kit/'prepare_scent_comparison.cjs',imported,kit/'data/scent-plan-policy.json',kit/'data/scent-plan-policy-b.json','--output-directory',node_dossier],environment={**os.environ,'PATH':''})
  run([python,'-I','-c',"from opensmell.experimental.experiment_run import load_prepared_experiment;import sys;load_prepared_experiment(sys.argv[1])",node_dossier])
  # Exercise normal installed general CLI on exact retained inputs too.
  general=output/'general-prepared'
@@ -113,7 +136,7 @@ fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-
   expected=['completed']*3 if mode=='complete' else ['stopped' if mode=='stop' else 'unknown','not_attempted','not_attempted']
   assert [t['receipt_state'] for t in doc['tables']['trials']]==expected
  result={'result':'passed','installed_node_without_python_on_path':True,'cjs_esm_context_equal':True,
-         'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
+         'raw_xml_installed_import_api_cli_python_revalidation':True,'raw_xml_to_node_dossier':True,'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
          'stop_lost_halt_after_one_render':True,'late_live_capability_mismatch_zero_renders':True,'late_stale_no_output_or_process':True,
          'collision_preserved':True,'historical_values_separate':9,'physical_validation':False}
  (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')

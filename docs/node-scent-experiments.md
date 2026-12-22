@@ -3,7 +3,7 @@
 The installed @opensmell/graph-reader/experiment CJS/ESM API and
 opensmell-run-experiment-js CLI now accept existing prepared-experiment0.1/0.2
 Scent-literal dossiers, as well as their existing Core quantitative subset.
-Python remains the preparer; the independent Node consumer needs no Python,
+Node can import raw XML, prepare and consume this bounded subset without Python,
 Explorer or registry/network access. No new execution protocol or mapper inference.
 
 ## Node-only first trial
@@ -20,6 +20,50 @@ node node_modules/@opensmell/graph-reader/experiment-cli.cjs data/authored-scent
 This explicit software run gives A/B/A literal commands CH0=.25, CH0=.75, CH0=.25
 at0.1s each. Source XML intensity is not mapped. Python is not needed for this
 bundled first trial. The dossier can be moved; no build-time source path is needed.
+
+## Import caller XML with Node (passive)
+
+The installed `@opensmell/graph-reader/scent-import` CJS/ESM entry exposes
+`importScentBytes(xmlBytes, declarationBytes, effectIds)`, returning a fresh
+Uint8Array synchronously. Choose1..16 distinct explicit ASCII effect IDs; the
+original UTF-8 XML and declaration JSON are retained byte for byte, including
+unselected/unknown content. Declaration requires nonblank source_name, license
+and reference strings; that declaration is caller supplied, not verified rights
+or authority. No process, transport, schema download or network is used.
+
+From the extracted kit with its local npm packages installed, this complete
+source-to-dossier path needs no Python:
+
+```sh
+node node_modules/@opensmell/graph-reader/scent-import-cli.cjs data/authored-scent.xml --source data/authored-scent-source.json --effect authored_a --effect authored_b --output my-source.osmell
+node prepare_scent_comparison.cjs my-source.osmell data/scent-plan-policy.json data/scent-plan-policy-b.json --output-directory my-scent-dossier
+node node_modules/@opensmell/graph-reader/experiment-cli.cjs my-scent-dossier --software-command-json '["node","software/device.cjs"]' --expected-device-id opensmell-node-simulator-001 --output my-software-receipt.json
+```
+
+The installed `opensmell-import-scent-js` bin accepts the same import arguments.
+Imports are passive; only the last, separately requested command runs a software
+endpoint. Move the dossier and remove the original input paths: exact XML,
+declaration and policies survive for independent Python revalidation/extraction.
+The authored example policies already bind the exact resulting graph. For your
+own XML/declaration/selection, inspect the graph and deliberately author policies
+with its SHA-256, effect IDs, exact scent URIs, literal commands, capabilities
+and duration. Existing policies refuse a different fingerprint; no automatic
+rebinding, target selection or interpretation of source intensity occurs.
+For example, print the fingerprint of your actual bytes with:
+
+```sh
+node -e 'console.log(require("node:crypto").createHash("sha256").update(require("node:fs").readFileSync(process.argv[1])).digest("hex"))' my-source.osmell
+```
+
+This shares the independent consumer's existing bounded MPEG-V2010 flat untimed
+Scent projection: namespace-aware direct SEM Effect/ScentType selection, explicit
+activate/absolute scent URI, no timing, selected extensions/children, DTD/entities
+or external resolution. It is not full MPEG-V/XSD conformance, a chemical resolver,
+source intensity mapping or evidence of odor reproduction. XML<=256KiB,
+declaration<=64KiB, output<=1MiB; depth32,nodes4096,namespace scope/attributes64.
+CLI validation precedes exclusive output creation; existing paths are preserved.
+Exit0 imported,1 invalid/unsupported,2 usage/I/O. A late I/O error can leave a
+partial new file; it never overwrites or retries. CJS/ESM throw on invalid input.
 
 ## Passive Node policy planning
 

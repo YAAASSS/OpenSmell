@@ -24,11 +24,19 @@ try {
   assert.ok(packed.files.some(x=>x.path==='vendor/xmlchars/LICENSE'));
   assert.deepEqual(files, ["LICENSE", "README.md", "cli.cjs", "index.cjs", "index.d.ts",
                            "index.mjs", "package.json", "reader.cjs", "planning.cjs", "planning.mjs", "json.cjs", "experiment.cjs", "experiment.mjs", "experiment.d.ts", "experiment-cli.cjs",
-                           "prepare-experiment-cli.cjs", "scent.cjs", "scent-planning.cjs", "scent-planning.mjs", "scent-planning.d.ts", "scent-plan-cli.cjs", "planning.d.ts", "plan-cli.cjs"].sort());
+                           "scent-import.cjs", "scent-import.mjs", "scent-import.d.ts", "scent-import-cli.cjs", "prepare-experiment-cli.cjs", "scent.cjs", "scent-planning.cjs", "scent-planning.mjs", "scent-planning.d.ts", "scent-plan-cli.cjs", "planning.d.ts", "plan-cli.cjs"].sort());
   const archive = path.join(work, packed.filename);
   fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}');
   run(npm, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
             "--package-lock=false", archive], work);
+  fs.copyFileSync(path.join(root,'examples/mpegv/authored.xml'),path.join(work,'scent.xml'));
+  fs.copyFileSync(path.join(root,'examples/mpegv/source.json'),path.join(work,'source.json'));
+  const importBin=process.platform==='win32'?path.join(work,'node_modules/@opensmell/graph-reader/scent-import-cli.cjs'):path.join(work,'node_modules/.bin/opensmell-import-scent-js');
+  const importArgs=['scent.xml','--source','source.json','--effect','authored_a','--effect','authored_b','--output','imported.osmell'];
+  const importRun=expected=>process.platform==='win32'?run(process.execPath,[importBin,...importArgs],work,expected):run(importBin,importArgs,work,expected);
+  assert.equal(JSON.parse(importRun(0)).status,'imported');
+  const imported=fs.readFileSync(path.join(work,'imported.osmell'));importRun(2);
+  assert.deepEqual(fs.readFileSync(path.join(work,'imported.osmell')),imported);
   for (const name of ["beta_pinene", "diphenyl_ether"])
     fs.copyFileSync(path.join(root, "examples/multisource_" + name + ".osmell"),
                     path.join(work, name + ".osmell"));
