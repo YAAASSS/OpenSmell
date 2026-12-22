@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Shareable verified analysis — 2026-12-22 evening
+
+PR92 closes Node raw source entry. Existing pinned OdorNet/Keller external trials
+already cover a first external-source path; another dialect is not the next need.
+Choose portable scientific review: installed render-analysis turns a fully
+restorable trial-analysis0.1 into a standalone passive HTML view. Whole known
+analysis is independently recomputed before output. Values, receipt states,
+missing/null units, coverage and source context stay separate; the complete exact
+original analysis is downloadable, including all retained sources/unknown fields.
+Exit: installed CLI outside checkout, moved HTML alone, exact recovered source,
+Python/Node receipts and partial states, stale/missing-original and collision
+refusals; full kit gate. No JS/network, new execution or physical/olfactory claim.
+Close this first shareable view after proof, not another report/dashboard family.
+Next focus is adoption readiness: a bounded independent developer walkthrough
+against the whole kit, choosing a demonstrated integration gap; external adoption
+still needs an observed outside user, hardware human observations remain NOT RUN.
+
 ## Installed Node raw Scent source entry — 2026-12-22 morning
 
 PR91 closes the first Node/native software integration. The remaining Node-only

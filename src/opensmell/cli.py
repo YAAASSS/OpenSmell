@@ -279,6 +279,20 @@ def _observation_core_command(args):
         print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr); return 1
 
 
+def _render_analysis_command(args):
+    from .experimental.analysis_html import render_analysis_html, MAX_BYTES
+    import csv
+    try:
+        with Path(args.file).open("rb") as source:raw=source.read(MAX_BYTES+1)
+        output=render_analysis_html(raw)
+        with Path(args.output).open("xb") as target:target.write(output)
+        print(json.dumps({"status":"rendered","execution":"not_attempted","physical_validation":False,"byte_count":len(output)}));return 0
+    except OSError as error:
+        print(json.dumps({"status":"error","error":str(error)}),file=sys.stderr);return 2
+    except (OpenSmellError,ValueError,TypeError,KeyError,RecursionError,OverflowError,csv.Error) as error:
+        print(json.dumps({"status":"invalid","error":str(error)}),file=sys.stderr);return 1
+
+
 def _restore_analysis_command(args):
     from .experimental.analysis_restore import restore_analysis, MAX_BYTES
     import csv
@@ -952,6 +966,9 @@ def main(argv: list[str] | None = None) -> int:
     observation_source = commands.add_parser("extract-observation-source", help="Recover exact original graph from a consistent selected observation Core export")
     observation_source.add_argument("file", help="Exported Core file or stdin (-); max4MiB")
     observation_source.add_argument("--output", help="New graph file; stdout when omitted")
+    view = commands.add_parser("render-analysis",help="Render revalidated retained analysis as standalone passive HTML")
+    view.add_argument("file",help="Complete restorable trial-analysis0.1 JSON; max8MiB")
+    view.add_argument("--output",required=True,help="New HTML file; no overwrite")
     restore = commands.add_parser("restore-analysis",help="Recover exact retained experiment inputs/plans and passively recompute analysis; never replay")
     restore.add_argument("file",help="Existing trial-analysis0.1 JSON; max256MiB")
     restore.add_argument("--output-directory",required=True,help="New restored dossier/sources/analysis folder; never overwrite")
@@ -1049,6 +1066,8 @@ def main(argv: list[str] | None = None) -> int:
         return _prepare_experiment_command(args)
     if args.command in {"export-observation-core", "extract-observation-source"}:
         return _observation_core_command(args)
+    if args.command == "render-analysis":
+        return _render_analysis_command(args)
     if args.command == "restore-analysis":
         return _restore_analysis_command(args)
     if args.command == "analyze-experiment":
