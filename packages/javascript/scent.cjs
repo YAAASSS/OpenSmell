@@ -1,6 +1,6 @@
 'use strict';
 // Independent bounded MPEG-V2010 projection + literal-policy verification.
-// Shared bounded verifier; not an XML importer, XSD validator or device chooser.
+// Shared source projection; not an XSD validator or device chooser.
 const {createHash}=require('node:crypto');
 const {SaxesParser}=require('./vendor/saxes/saxes.js');
 const {own,NumericToken,object,string,need,sha,parse,encode,number,same}=require('./json.cjs');
@@ -44,12 +44,9 @@ function xmlTree(raw){
   parser.on('text',chars);parser.on('cdata',chars);parser.on('closetag',()=>stack.pop());
   parser.write(text).close();need(root,'XML root required');return root;
 }
-function scentSelections(raw){
-  need(raw.length<=1048576,'Scent graph exceeds1MiB');const graph=parse(raw),c=graph[KEY];
-  need(object(graph)&&!own(graph,'opensmell')&&object(c)&&c.version==='0.1'&&c.profile==='mpegv2010-flat-untimed-scent','Scent projection0.1 required');
-  const xml=recover(c.xml,262144),decl=recover(c.declaration,65536),d=parse(decl);
+function projectScent(xml,decl,ids){
+  const d=parse(decl);
   need(object(d)&&['source_name','license','reference'].every(k=>string(d[k])&&Array.from(d[k]).some(ch=>!pySpace.test(ch))),'Explicit source declaration required');
-  const ids=c.effect_ids;
   need(Array.isArray(ids)&&ids.length>=1&&ids.length<=16&&new Set(ids).size===ids.length&&ids.every(x=>whole(/[A-Za-z_][A-Za-z0-9_.-]{0,127}/,x)),'Explicit distinct effect IDs required');
   const root=xmlTree(xml);
   need(root.tag==='{'+SEDL+'}SEM'&&Object.keys(root.attrs).every(k=>k==='{'+XSI+'}schemaLocation'),'Untimed SEM root required');
@@ -72,10 +69,25 @@ function scentSelections(raw){
     }
     return {id:uuid('https://opensmell.org/experimental/mpegv2010/'+sha(xml)+'/'+sha(decl)+'/'+identity),type:TYPE,type_version:'0.1',source_effect_id:identity,attributes:a,timing:'absent',intensity_unit:'unspecified',interpretation:'Source intent only; no command, measured odor or chemical identity'};
   });
-  const expected={format:'org.opensmell.experimental.generic-resource-graph',version:'0.1',resources,
+  return {format:'org.opensmell.experimental.generic-resource-graph',version:'0.1',resources,
     [KEY]:{version:'0.1',profile:'mpegv2010-flat-untimed-scent',effect_ids:ids,xml:snapshot(xml),declaration:snapshot(decl)}};
+}
+function importScentBytes(xmlInput,declarationInput,effectIds){
+  const {bytes}=require('./json.cjs');
+  const xml=bytes(xmlInput,262144),decl=bytes(declarationInput,65536);
+  // Only projected strings and snapshot byte counts are serialized here. Opaque
+  // declaration fields remain in their exact original snapshot, never rounded.
+  const doc=projectScent(xml,decl,effectIds);
+  const output=Buffer.from(JSON.stringify(doc,null,2).replace(/[\u0080-\uffff]/g,ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'))+'\n');
+  need(output.length<=1048576,'Scent graph exceeds1MiB');return Uint8Array.from(output);
+}
+function scentSelections(raw){
+  need(raw.length<=1048576,'Scent graph exceeds1MiB');const graph=parse(raw);
+  need(object(graph)&&!own(graph,'opensmell'),'Scent projection required');const c=graph[KEY];
+  need(object(c)&&c.version==='0.1'&&c.profile==='mpegv2010-flat-untimed-scent','Scent projection0.1 required');
+  const expected=projectScent(recover(c.xml,262144),recover(c.declaration,65536),c.effect_ids);
   for(const k of ['format','version','resources',KEY])need(same(graph[k],norm(expected[k])),'Scent projection/source differs: '+k);
-  return new Map(resources.map(r=>[r.id,r]));
+  return new Map(expected.resources.map(r=>[r.id,r]));
 }
 function literalPlan(p){
   const caps=p.capabilities;
@@ -134,4 +146,4 @@ function planScentBytes(sourceInput,policyInput){
     limitations:['Explicit caller literal policy only; not source intensity normalization, execution or measured odor.','Interpreted values use the conservative safe binary64 subset. Derived profile digest identifies Node serialization; exact original source/policy bytes are retained.']};
   const output=Buffer.from(encode(artifact)+'\n');need(output.length<=8*1048576,'Offline plan exceeds8MiB');return Uint8Array.from(output);
 }
-module.exports={KEY,scentSelections,planScentProfile,planScentBytes};
+module.exports={importScentBytes,KEY,scentSelections,planScentProfile,planScentBytes};

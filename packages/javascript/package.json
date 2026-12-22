@@ -32,6 +32,11 @@
       "types": "./scent-planning.d.ts",
       "import": "./scent-planning.mjs",
       "require": "./scent-planning.cjs"
+    },
+    "./scent-import": {
+      "types": "./scent-import.d.ts",
+      "import": "./scent-import.mjs",
+      "require": "./scent-import.cjs"
     }
   },
   "bin": {
@@ -39,7 +44,8 @@
     "opensmell-plan-core-js": "./plan-cli.cjs",
     "opensmell-run-experiment-js": "./experiment-cli.cjs",
     "opensmell-plan-scent-js": "./scent-plan-cli.cjs",
-    "opensmell-prepare-experiment-js": "./prepare-experiment-cli.cjs"
+    "opensmell-prepare-experiment-js": "./prepare-experiment-cli.cjs",
+    "opensmell-import-scent-js": "./scent-import-cli.cjs"
   },
   "files": [
     "index.cjs",
@@ -64,7 +70,11 @@
     "scent-planning.mjs",
     "scent-planning.d.ts",
     "scent-plan-cli.cjs",
-    "prepare-experiment-cli.cjs"
+    "prepare-experiment-cli.cjs",
+    "scent-import.cjs",
+    "scent-import.mjs",
+    "scent-import.d.ts",
+    "scent-import-cli.cjs"
   ],
   "repository": {
     "type": "git",
