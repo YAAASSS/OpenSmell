@@ -21,6 +21,7 @@ from .npm_command import npm_command
 ROOT = Path(__file__).resolve().parents[1]
 # Explicit allowlist; external datasets, caches and arbitrary checkout files are excluded.
 PAYLOADS = {
+    "NODE_TRIAL_ANALYSIS.md": "docs/node-trial-analysis.md",
     "NODE_SCENT_WORKSPACE.md": "docs/node-scent-workspace.md",
     "ANALYSIS_HTML.md": "docs/analysis-html.md",
     "NODE_SCENT_EXPERIMENTS.md": "docs/node-scent-experiments.md",

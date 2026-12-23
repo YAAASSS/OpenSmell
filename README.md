@@ -1642,6 +1642,10 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+[Analyze supplied quantitative observations with the installed Node SDK](docs/node-trial-analysis.md),
+using explicit trial associations and Node software receipts. Existing0.1 analysis
+artifacts retain originals and can be independently revalidated by Python.
+
 [Start an editable Scent workspace from the installed Node package](docs/node-scent-workspace.md),
 then passively prepare and separately run the supplied software simulator.
 No repository fixtures or Python are required in that path.

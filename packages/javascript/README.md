@@ -232,3 +232,19 @@ separately, choosing copied device.cjs and explicit software identity. Creation
 requires a new directory and existing parent; late IO may leave incomplete output,
 never overwrite/retry. Creation hashes are informational, not edited-file validity.
 See generated README and docs/node-scent-workspace.md for full flow and limits.
+
+## Independent passive trial analysis (experimental)
+
+CJS/ESM @opensmell/graph-reader/analysis exports async analyzeExperiment(directory,
+reportBytes,observationsBytes,bindingsBytes):Promise<Uint8Array>. Installed bin:
+opensmell-analyze-experiment-js DOSSIER --report FILE --observations FILE
+--bindings FILE --output NEW_FILE. Existing trial-analysis0.1, exact originals;
+Node receipt0.1 and untargeted valid perceptual0.1 Observations/stimuli only.
+Unsupported resource/version/scheme/target/invalid measurement refuses before
+output; opaque fields inside supported contracts stay retained losslessly.
+No Python, process, transport, network, statistics, normalization or acquisition.
+Report8MiB/observations1MiB/bindings64KiB/output32MiB;4096 resources/bindings,
+16384 numeric rows, conservative safe interpreted numbers. Exit0 joined,3 partial,
+1 invalid/unsupported,2 usage/I/O; exclusive file, possible late-I/O partial NEW
+file, no overwrite/retry. Complete receipt is software state, not measured odor.
+See NODE_TRIAL_ANALYSIS.md in the kit for the normal source-to-analysis path.
