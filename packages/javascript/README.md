@@ -217,3 +217,18 @@ Output is newly owned; existing output is preserved. New I/O failures may leave
 partial files. Author explicit policies against the actual resulting source
 fingerprint; existing policies are never rebound. The developer kit guide
 NODE_SCENT_EXPERIMENTS.md gives the Node-only raw XML -> dossier -> software run.
+
+## Installed Scent workspace (experimental)
+
+`@opensmell/graph-reader/scent-workspace` exports CJS/ESM initScentWorkspace(directory)
+and async prepareScentWorkspace(directory,effectIds,newDirectory). The installed
+opensmell-init-scent-js NEW_DIRECTORY copies editable authored XML/declaration,
+CSV, literal A/B policies, README and existing independent software endpoint.
+It never imports/plans/runs. opensmell-prepare-scent-js WORKSPACE --effect ID
+[--effect ID ...] --output-directory NEW_DIR passively compiles fixed a1/b/a2
+choices with policy-a/policy-b/policy-a via existing APIs. No source fingerprint
+rebinding or executable selection from metadata. Run the normal experiment CLI
+separately, choosing copied device.cjs and explicit software identity. Creation
+requires a new directory and existing parent; late IO may leave incomplete output,
+never overwrite/retry. Creation hashes are informational, not edited-file validity.
+See generated README and docs/node-scent-workspace.md for full flow and limits.

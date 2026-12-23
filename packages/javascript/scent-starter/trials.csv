@@ -1,0 +1,4 @@
+trial_id,resource_id,duration,caller_condition
+a1,urn:uuid:4b4b139c-5b7b-5f36-88c0-51ac2eba7629,0.1,authored-A
+b,urn:uuid:4b4b139c-5b7b-5f36-88c0-51ac2eba7629,0.1,authored-B
+a2,urn:uuid:4b4b139c-5b7b-5f36-88c0-51ac2eba7629,0.1,authored-A-repeat

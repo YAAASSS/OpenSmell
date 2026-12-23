@@ -68,7 +68,16 @@ encode_plan_frame(raw,json.dumps(json.loads(p)['capabilities']).encode())
 ''',output])
  # Normal Node-only recipe: original policies -> new0.2 dossier -> both loaders.
  node_dossier=output/'node-prepared'
- run([node,kit/'prepare_scent_comparison.cjs',imported,kit/'data/scent-plan-policy.json',kit/'data/scent-plan-policy-b.json','--output-directory',node_dossier],environment={**os.environ,'PATH':''})
+ starter=output/'installed-starter'
+ run([node,kit/'node_modules/@opensmell/graph-reader/scent-workspace-cli.cjs',starter],environment={**os.environ,'PATH':''})
+ run([node,kit/'node_modules/@opensmell/graph-reader/scent-workspace-cli.cjs',starter],expected=2)
+ prepare=[node,kit/'node_modules/@opensmell/graph-reader/scent-prepare-cli.cjs',starter,'--effect','authored_a','--effect','authored_b','--output-directory',output/'starter-prepared']
+ run(prepare,environment={**os.environ,'PATH':''});run(prepare,expected=2)
+ # Keep explicitly selected software code, remove every editable source path,
+ # then move the ordinary prepared dossier before the existing complete/Stop/loss proof.
+ starter_device=output/'starter-device.cjs';starter_device.write_bytes((starter/'device.cjs').read_bytes())
+ assert (output/'starter-prepared/source.osmell').read_bytes()==imported.read_bytes()
+ shutil.rmtree(starter);(output/'starter-prepared').rename(node_dossier)
  run([python,'-I','-c',"from opensmell.experimental.experiment_run import load_prepared_experiment;import sys;load_prepared_experiment(sys.argv[1])",node_dossier])
  # Exercise normal installed general CLI on exact retained inputs too.
  general=output/'general-prepared'
@@ -77,7 +86,7 @@ encode_plan_frame(raw,json.dumps(json.loads(p)['capabilities']).encode())
  for name in ('trials.csv','source.osmell','profiles.json'):assert (general/name).read_bytes()==(node_dossier/name).read_bytes()
  run([python,'-I','-c',"from opensmell.experimental.experiment_run import load_prepared_experiment;import sys;load_prepared_experiment(sys.argv[1])",general])
  dossier=node_dossier  # existing actual complete/Stop/loss/analysis proof consumes Node-produced dossier
- command=json.dumps([str(node),str(kit/'software/device.cjs')]);script=output/'consumer.cjs'
+ command=json.dumps([str(node),str(starter_device)]);script=output/'consumer.cjs'
  script.write_text(r'''
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
@@ -136,7 +145,7 @@ fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-
   expected=['completed']*3 if mode=='complete' else ['stopped' if mode=='stop' else 'unknown','not_attempted','not_attempted']
   assert [t['receipt_state'] for t in doc['tables']['trials']]==expected
  result={'result':'passed','installed_node_without_python_on_path':True,'cjs_esm_context_equal':True,
-         'raw_xml_installed_import_api_cli_python_revalidation':True,'raw_xml_to_node_dossier':True,'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
+         'raw_xml_installed_import_api_cli_python_revalidation':True,'raw_xml_to_node_dossier':True,'installed_starter_without_repository_assets':True,'starter_sources_removed_dossier_moved':True,'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
          'stop_lost_halt_after_one_render':True,'late_live_capability_mismatch_zero_renders':True,'late_stale_no_output_or_process':True,
          'collision_preserved':True,'historical_values_separate':9,'physical_validation':False}
  (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')

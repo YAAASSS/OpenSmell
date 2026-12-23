@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Authored software fixture, not a normative test vector or observed odor. -->
+<SEM xmlns="urn:mpeg:mpeg-v:2010:01-SEDL-NS"
+     xmlns:sev="urn:mpeg:mpeg-v:2010:01-SEV-NS"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Effect xsi:type="sev:ScentType" id="authored_a" activate="true"
+          scent="urn:example:authored-scent-a" intensity-value="0.50" intensity-range="0 1"/>
+  <Effect xsi:type="sev:ScentType" id="authored_b" activate="false"
+          scent="urn:example:authored-scent-b" intensity-value="-0.0" intensity-range="0 10"/>
+</SEM>
