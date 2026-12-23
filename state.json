@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-23T17:04:08.326Z",
     "expires_at": "2026-12-23T21:04:08.326Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-23-node-passive-analysis",
+    "commit": "ba7d81578c9bc386ddf3b46a31f0d7fc10febcea",
+    "pull_request": 95,
+    "action": "Await full/installed proof and exact-head CI; fix/merge, rebuild clean main, standalone Node-before-Python recipient proof, save Work and release"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-23T06:00",
@@ -1284,7 +1289,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-analysis-2026-12-23T17:04:08.326Z-d9sf8boilri-1798045448326-0.13716929279709522"
+    "revision": "node-analysis-2026-12-23T17:04:08.326Z-d9sf8boilri-1798045995138-0.001098384557203902"
   },
   "weekly_review": {
     "date": "2026-12-21",
