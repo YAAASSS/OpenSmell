@@ -6,6 +6,12 @@ there. The archive contains only the declared synthetic CSV fixture, source
 manifest, illustrative profile, software endpoint, local packages and trial scripts.
 No external corpus, board command, flashing or odor diffusion is included.
 
+For the installed Node-only Scent starter, install the two local npm packs as
+below, then use `npx --no-install opensmell-init-scent-js my-scent`. Follow the
+created README or NODE_SCENT_WORKSPACE.md: initialization only copies authored
+inputs, a separate command prepares, and a third explicitly runs software.
+No kit script/fixture paths or Python are needed for that Node path.
+
 For the **Python-only quantitative walkthrough**, install the local wheel and its
 normal dependencies (or use the optional clean offline installer below), then:
 

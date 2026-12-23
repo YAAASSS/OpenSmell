@@ -24,7 +24,7 @@ try {
   assert.ok(packed.files.some(x=>x.path==='vendor/xmlchars/LICENSE'));
   assert.deepEqual(files, ["LICENSE", "README.md", "cli.cjs", "index.cjs", "index.d.ts",
                            "index.mjs", "package.json", "reader.cjs", "planning.cjs", "planning.mjs", "json.cjs", "experiment.cjs", "experiment.mjs", "experiment.d.ts", "experiment-cli.cjs",
-                           "scent-import.cjs", "scent-import.mjs", "scent-import.d.ts", "scent-import-cli.cjs", "prepare-experiment-cli.cjs", "scent.cjs", "scent-planning.cjs", "scent-planning.mjs", "scent-planning.d.ts", "scent-plan-cli.cjs", "planning.d.ts", "plan-cli.cjs"].sort());
+                           "scent-import.cjs", "scent-import.mjs", "scent-import.d.ts", "scent-import-cli.cjs", "scent-workspace.cjs","scent-workspace.mjs","scent-workspace.d.ts","scent-workspace-cli.cjs","scent-prepare-cli.cjs","scent-starter/README.md","scent-starter/trials.csv","scent-starter/source.xml","scent-starter/device.cjs","scent-starter/source.json","scent-starter/policy-b.json","scent-starter/policy-a.json", "prepare-experiment-cli.cjs", "scent.cjs", "scent-planning.cjs", "scent-planning.mjs", "scent-planning.d.ts", "scent-plan-cli.cjs", "planning.d.ts", "plan-cli.cjs"].sort());
   const archive = path.join(work, packed.filename);
   fs.writeFileSync(path.join(work, "package.json"), '{"private":true,"type":"module"}');
   run(npm, ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund",
@@ -37,6 +37,11 @@ try {
   assert.equal(JSON.parse(importRun(0)).status,'imported');
   const imported=fs.readFileSync(path.join(work,'imported.osmell'));importRun(2);
   assert.deepEqual(fs.readFileSync(path.join(work,'imported.osmell')),imported);
+  function starterBin(file,bin,args,expected=0){return process.platform==='win32'?run(process.execPath,[path.join(work,'node_modules/@opensmell/graph-reader',file),...args],work,expected):run(path.join(work,'node_modules/.bin',bin),args,work,expected);}
+  starterBin('scent-workspace-cli.cjs','opensmell-init-scent-js',['starter']);
+  starterBin('scent-workspace-cli.cjs','opensmell-init-scent-js',['starter'],2);
+  starterBin('scent-prepare-cli.cjs','opensmell-prepare-scent-js',['starter','--effect','authored_a','--effect','authored_b','--output-directory','prepared']);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(work,'prepared/experiment.json'))).version,'0.2');
   for (const name of ["beta_pinene", "diphenyl_ether"])
     fs.copyFileSync(path.join(root, "examples/multisource_" + name + ".osmell"),
                     path.join(work, name + ".osmell"));

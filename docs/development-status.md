@@ -5,6 +5,22 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Installed Node Scent workspace — 2026-12-23 morning
+
+PR93 closes the first sharing view. A fresh installed Node walkthrough still
+required copied kit scripts/fixtures. The graph-reader package now initializes
+an editable authored XML/declaration/CSV/A/B policy/software starter and prepares
+it through existing importer/compiler APIs. Initialization, passive preparation
+and explicit software execution remain three separate invocations. No new mapper,
+protocol, runtime engine or source interpretation; fingerprints never rebound.
+Exit: fresh offline npm packs outside checkout, CJS/ESM/actual bins; no Python
+PATH for Node path; original input removal and dossier move; exact source/policy
+recovery and independent Python reconstruction, complete/Stop/loss/stale/collision.
+Close this first installed starter after proof, not another template catalogue.
+Next whole-kit candidate: a concrete external integration/adoption exercise using
+the now self-contained installed path; choose only an observed remaining gap.
+Independent adoption and human electrical/olfactory observations remain NOT RUN.
+
 ## Shareable verified analysis — 2026-12-22 evening
 
 PR92 closes Node raw source entry. Existing pinned OdorNet/Keller external trials

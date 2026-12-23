@@ -1642,6 +1642,10 @@ continuity, publication and unattended-work limits.
 
 ### Current product milestone — usable developer kit
 
+[Start an editable Scent workspace from the installed Node package](docs/node-scent-workspace.md),
+then passively prepare and separately run the supplied software simulator.
+No repository fixtures or Python are required in that path.
+
 [Share a revalidated trial analysis as standalone HTML](docs/analysis-html.md),
 with exact original-source download and distinct software receipt/observation
 states. Recipients need only a browser to read the view.
