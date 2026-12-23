@@ -11,8 +11,13 @@
     "branch": "autonomous/2026-12-23-node-passive-analysis",
     "commit": "ba7d81578c9bc386ddf3b46a31f0d7fc10febcea",
     "pull_request": 95,
-    "action": "Rebuild and verify clean main kit; standalone Node receipt/analysis before Python revalidation, save kit/analysis/Work, await main CI, release",
-    "merged_main": "271228260ab58ad3793c0094e0217294b4eedead"
+    "action": "Await main CI, finish/save Work, release; full clean-main kit and Node-before-Python recipient analysis passed",
+    "merged_main": "271228260ab58ad3793c0094e0217294b4eedead",
+    "clean_main_verified": true,
+    "artifacts": {
+      "kit": "libfile_fde3_f-932a4490a14081919f5d765195b8bf96_44ff1f20787081919dd91de18843de02",
+      "example": "libfile_fde3_f-1423df450db48191a0579ac6529cc2a9_44ff1f20787081919dd91de18843de02"
+    }
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1290,7 +1295,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-analysis-2026-12-23T17:04:08.326Z-d9sf8boilri-1798046408317-0.8172127466908972"
+    "revision": "node-analysis-2026-12-23T17:04:08.326Z-d9sf8boilri-1798046692838-0.26654252569765136"
   },
   "weekly_review": {
     "date": "2026-12-21",
