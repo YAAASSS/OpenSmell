@@ -11,7 +11,8 @@
     "branch": "autonomous/2026-12-23-installed-node-starter",
     "commit": "706f8f6a98e853486c0bbdc075719c9c9ecdd956",
     "pull_request": 94,
-    "action": "Await full/installed proof and exact-head CI; fix/merge, rebuild clean main, save Work and release"
+    "action": "Rebuild and verify clean main kit; installed custom policy proof, save kit/Work, await main CI, release",
+    "merged_main": "d28cc505d8381ad6fa0fffd62f1bd637b44bddea"
   },
   "last_result": {
     "session_kind": "scheduled",
@@ -1175,7 +1176,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-starter-2026-12-23T05:04:24.669Z-rev782232p-1798002594613-0.2940171509480505"
+    "revision": "node-starter-2026-12-23T05:04:24.669Z-rev782232p-1798003026143-0.3743653285774574"
   },
   "weekly_review": {
     "date": "2026-12-21",
