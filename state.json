@@ -7,7 +7,12 @@
     "acquired_at": "2026-12-23T05:04:24.669Z",
     "expires_at": "2026-12-23T09:04:24.669Z"
   },
-  "open_work": null,
+  "open_work": {
+    "branch": "autonomous/2026-12-23-installed-node-starter",
+    "commit": "706f8f6a98e853486c0bbdc075719c9c9ecdd956",
+    "pull_request": 94,
+    "action": "Await full/installed proof and exact-head CI; fix/merge, rebuild clean main, save Work and release"
+  },
   "last_result": {
     "session_kind": "scheduled",
     "slot": "2026-12-22T18:00",
@@ -1170,7 +1175,7 @@
   "last_weekly_review_brussels_date": "2026-12-21",
   "coordination_write": {
     "protocol": "contents-blob-cas-v1",
-    "revision": "node-starter-2026-12-23T05:04:24.669Z-rev782232p-1798002264670-0.38484154438851637"
+    "revision": "node-starter-2026-12-23T05:04:24.669Z-rev782232p-1798002594613-0.2940171509480505"
   },
   "weekly_review": {
     "date": "2026-12-21",
