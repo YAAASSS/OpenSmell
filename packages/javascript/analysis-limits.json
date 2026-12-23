@@ -1,0 +1,16 @@
+{
+  "observation": [
+    "Known perceptual0.1 numeric projection only; no normalization, joining, imputation or aggregation.",
+    "Absent measurements produce no numeric row; zero remains zero; source unit/scale retained without conversion.",
+    "Categorical payloads stay opaque and separate from numerical values.",
+    "Context and original bytes preserve unknown fields and rejected payloads; partial is not full validation.",
+    "Source declarations are unauthenticated; no device acceptance, physical execution or measured odor result is established."
+  ],
+  "analysis": [
+    "Passive explicit ID join; no transport, retry, normalization, imputation, statistics or efficacy claim.",
+    "Each observation may bind once; repeats/ambiguous associations are retained but excluded from joined rows.",
+    "Receipt state, source observation and measured odor outcome remain distinct. Reports and observations are unauthenticated.",
+    "Units/scales and missing/null unit presence are retained. No measurement is generated for absence.",
+    "Joined only denotes complete coverage in this projection, not scientific validity or physical verification."
+  ]
+}

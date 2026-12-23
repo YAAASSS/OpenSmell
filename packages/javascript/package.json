@@ -42,6 +42,11 @@
       "types": "./scent-workspace.d.ts",
       "import": "./scent-workspace.mjs",
       "require": "./scent-workspace.cjs"
+    },
+    "./analysis": {
+      "types": "./analysis.d.ts",
+      "import": "./analysis.mjs",
+      "require": "./analysis.cjs"
     }
   },
   "bin": {
@@ -52,7 +57,8 @@
     "opensmell-prepare-experiment-js": "./prepare-experiment-cli.cjs",
     "opensmell-import-scent-js": "./scent-import-cli.cjs",
     "opensmell-init-scent-js": "./scent-workspace-cli.cjs",
-    "opensmell-prepare-scent-js": "./scent-prepare-cli.cjs"
+    "opensmell-prepare-scent-js": "./scent-prepare-cli.cjs",
+    "opensmell-analyze-experiment-js": "./analysis-cli.cjs"
   },
   "files": [
     "index.cjs",
@@ -87,7 +93,12 @@
     "scent-workspace.mjs",
     "scent-workspace.d.ts",
     "scent-workspace-cli.cjs",
-    "scent-prepare-cli.cjs"
+    "scent-prepare-cli.cjs",
+    "analysis.cjs",
+    "analysis.mjs",
+    "analysis.d.ts",
+    "analysis-cli.cjs",
+    "analysis-limits.json"
   ],
   "repository": {
     "type": "git",

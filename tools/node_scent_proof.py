@@ -144,8 +144,19 @@ fs.mkdirSync(path.join(out,'empty-path'));process.env.PATH=path.join(out,'empty-
   doc=json.loads((analysis/'analysis.json').read_bytes());assert len(doc['tables']['measurements'])==9
   expected=['completed']*3 if mode=='complete' else ['stopped' if mode=='stop' else 'unknown','not_attempted','not_attempted']
   assert [t['receipt_state'] for t in doc['tables']['trials']]==expected
+  # New independent installed Node passive analysis, same existing0.1 artifact.
+  node_analysis=output/(mode+'-node-analysis.json')
+  analyze_cli=[node,kit/'node_modules/@opensmell/graph-reader/analysis-cli.cjs',dossier if mode=='complete' else stop_dossier,'--report',output/(mode+'.json'),'--observations',obs,'--bindings',bound,'--output',node_analysis]
+  run(analyze_cli,expected=0 if mode=='complete' else 3,environment={**os.environ,'PATH':''})
+  assert json.loads(node_analysis.read_bytes())==doc
+  before=node_analysis.read_bytes();run(analyze_cli,expected=2);assert node_analysis.read_bytes()==before
+  restored=output/(mode+'-node-restored')
+  run([python,'-I','-m','opensmell','restore-analysis',node_analysis,'--output-directory',restored])
+  for name in ('trials.csv','measurements.csv'):assert (restored/'analysis'/name).read_bytes()==(analysis/name).read_bytes()
+  run([python,'-I','-m','opensmell','render-analysis',node_analysis,'--output',output/(mode+'-node-review.html')])
+
  result={'result':'passed','installed_node_without_python_on_path':True,'cjs_esm_context_equal':True,
-         'raw_xml_installed_import_api_cli_python_revalidation':True,'raw_xml_to_node_dossier':True,'installed_starter_without_repository_assets':True,'starter_sources_removed_dossier_moved':True,'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
+         'raw_xml_installed_import_api_cli_python_revalidation':True,'raw_xml_to_node_dossier':True,'installed_starter_without_repository_assets':True,'starter_sources_removed_dossier_moved':True,'independent_node_analysis_python_full_parity':True,'node_analysis_restored_csv_equal':True,'node_analysis_normal_html':True,'normal_cli_complete':True,'node_preparation_python_revalidation':True,'bundled_authored_starter_no_python':True,'original_plan_bytes':True,'sent_values_match_retained_literal_plans':True,'distinct_execution_ids':True,
          'stop_lost_halt_after_one_render':True,'late_live_capability_mismatch_zero_renders':True,'late_stale_no_output_or_process':True,
          'collision_preserved':True,'historical_values_separate':9,'physical_validation':False}
  (output/'result.json').write_text(json.dumps(result,indent=2)+'\n')

@@ -5,6 +5,23 @@ The broader roadmap remains in the [README](../README.md#roadmap).
 Operational checkpoints and the short session log live in `state.json` on the
 `automation/control` branch; follow its pending PR before starting new work.
 
+## Independent installed Node passive analysis — 2026-12-23 evening
+
+PR94 closes the installed first editable Scent workspace. Its scientific loop
+still returned to Python for analysis after the Node receipt. Installed analysis
+CJS/ESM and opensmell-analyze-experiment-js now independently join Node0.1 receipts,
+explicit CSV bindings and a bounded untargeted perceptual0.1 Observation profile.
+They emit existing trial-analysis0.1 with exact inputs and Python parity; no new
+report family, statistics, acquisition or source interpretation. Unsupported
+resources/schemes/targets/invalid numeric rows refuse, never silently disappear.
+Exit: fresh installed SDK, no Python PATH/process/socket for analysis, actual
+Node completion/Stop/link-loss receipts -> entire known artifact parity with
+Python -> normal restore-analysis exact originals/CSV -> existing HTML renderer;
+ambiguity/missing/zero/null and stale/collision rejection. Close this first
+supported scientific-loop slice after proof. Extend only for a demonstrated
+caller contract gap, not speculative representation catalogues. Physical and
+independent adoption evidence remain NOT RUN; SDK/data interop is the active axis.
+
 ## Installed Node Scent workspace — 2026-12-23 morning
 
 PR93 closes the first sharing view. A fresh installed Node walkthrough still
